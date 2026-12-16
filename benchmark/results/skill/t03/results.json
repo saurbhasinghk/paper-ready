@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:18",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t03_two_group_skewed_outliers\\data.csv"
+  },
+  "input": {
+    "n_rows": 60,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "cortisol"
+    ]
+  },
+  "design": {
+    "type": "two_independent",
+    "group": "group",
+    "outcome": "cortisol",
+    "levels": [
+      "Control",
+      "Stress"
+    ],
+    "n_per_group": {
+      "Control": 30,
+      "Stress": 30
+    },
+    "n_total": 60
+  },
+  "data_profile": {
+    "n_rows": 60,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "cortisol"
+    ],
+    "missing": {
+      "group": 0,
+      "cortisol": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "group": {
+        "kind": "categorical",
+        "n_unique": 2,
+        "top_values": {
+          "Control": 30,
+          "Stress": 30
+        }
+      },
+      "cortisol": {
+        "kind": "numeric",
+        "n": 60,
+        "mean": 7.8658333333333355,
+        "sd": 9.703944382668366,
+        "sem": 1.2527738328865865,
+        "median": 4.58,
+        "q1": 3.115,
+        "q3": 7.0925,
+        "iqr": 3.9775,
+        "min": 1.51,
+        "max": 55.93,
+        "skew": 3.2326378046652544,
+        "n_outliers_iqr": 9,
+        "outlier_values": [
+          17.5,
+          13.5,
+          36.87,
+          38.71,
+          23.7,
+          55.93,
+          20.36,
+          14.5
+        ]
+      }
+    }
+  },
+  "descriptives": {
+    "Control": {
+      "n": 30,
+      "mean": 5.144,
+      "sd": 3.4631843031004546,
+      "sem": 0.6322880545353091,
+      "median": 4.57,
+      "q1": 3.105,
+      "q3": 5.77,
+      "iqr": 2.6649999999999996,
+      "min": 1.57,
+      "max": 17.5,
+      "skew": 2.1184691251319077,
+      "n_outliers_iqr": 3,
+      "outlier_values": [
+        17.5,
+        10.24,
+        13.5
+      ]
+    },
+    "Stress": {
+      "n": 30,
+      "mean": 10.587666666666669,
+      "sd": 12.816351808457853,
+      "sem": 2.339934996804832,
+      "median": 4.595000000000001,
+      "q1": 3.4074999999999998,
+      "q3": 12.21,
+      "iqr": 8.802500000000002,
+      "min": 1.51,
+      "max": 55.93,
+      "skew": 2.2820896013173715,
+      "n_outliers_iqr": 3,
+      "outlier_values": [
+        36.87,
+        38.71,
+        55.93
+      ]
+    }
+  },
+  "assumptions": {
+    "normality": {
+      "Control": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.7843693183403263,
+        "p_value": 3.4466213754471925e-05,
+        "normal": false,
+        "n": 30,
+        "note": null
+      },
+      "Stress": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.6819105036358595,
+        "p_value": 8.600723195725601e-07,
+        "normal": false,
+        "n": 30,
+        "note": null
+      }
+    },
+    "variance": {
+      "test": "Brown-Forsythe (Levene, median-centred)",
+      "statistic": 5.427896046029277,
+      "p_value": 0.02331984010852835,
+      "equal_var": false,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "Mann-Whitney U test",
+    "short_name": "Mann-Whitney U",
+    "statistic_name": "U",
+    "statistic": 372.0,
+    "df": null,
+    "p_value": 0.2518808246619123,
+    "significant": false,
+    "alpha": 0.05,
+    "alternative": "two-sided",
+    "n1": 30,
+    "n2": 30
+  },
+  "effect_size": {
+    "name": "rank-biserial correlation r",
+    "value": -0.17333333333333334,
+    "ci_low": -0.44461111111111107,
+    "ci_high": 0.11561111111111114,
+    "ci_method": "bootstrap percentile (1000 resamples)"
+  },
+  "mean_difference": {
+    "value": -5.443666666666669,
+    "ci_low": -10.373842908521546,
+    "ci_high": -0.513490424811792,
+    "ci_method": "t distribution (95%)",
+    "direction": "Control - Stress"
+  },
+  "sensitivity": {
+    "name": "Welch's t-test (sensitivity)",
+    "statistic": -2.245869332627464,
+    "df": 33.21251146674212,
+    "p_value": 0.03148283398618738
+  },
+  "posthoc": [],
+  "multiplicity": {
+    "method": "none (single primary test)",
+    "n_comparisons": 0
+  },
+  "decision_path": [
+    "设计识别：2 个独立组（group: Control / Stress），结局变量 cortisol；双侧检验，α = 0.05",
+    "正态性（Shapiro-Wilk）：Control: W=0.784, p=0.000；Stress: W=0.682, p=0.000；→ 至少一组偏离正态",
+    "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.023 → 方差不齐",
+    "检验选择：至少一组偏离正态 → Mann-Whitney U 检验（秩和检验）；效应量 rank-biserial r。",
+    "多重比较：单次主检验，无需校正。"
+  ],
+  "caveats": [
+    "Mann-Whitney U 检验的是两组分布/随机优势（P(X>Y)），不只是中位数差异；报告时应说明这一含义。",
+    "IQR 规则检出离群点（Control: 3 个；Stress: 3 个）；请确认是否为录入错误，勿无故删除。"
+  ],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t03\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t03\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t03\\figure1.svg"
+    },
+    "caption": "图 1. Control 与 Stress 的 cortisol 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 30/30）。Mann-Whitney U test：p = 0.252；rank-biserial correlation r = -0.173（95% CI [-0.445, 0.116]）。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "warn",
+        "detail": "未提供单位，请用 --unit 指定"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 9,
+      "warn": 1,
+      "fail": 0,
+      "na": 0,
+      "compliance": 0.9
+    },
+    "used_colors": [
+      "#0072B2",
+      "#000000",
+      "#D55E00",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。连续变量以中位数 [四分位距]（median [IQR]）及均值 ± 标准差共同描述。先以 Shapiro-Wilk 检验评估正态性、Brown-Forsythe Levene 检验评估方差齐性；由于至少一组偏离正态，两组间比较采用Mann-Whitney U test（非参数检验），并以 rank-biserial r 作为效应量（bootstrap 95% CI）。双侧检验，α = 0.05。",
+    "results_zh": "在 cortisol 上，Control 组（mean ± SD = 5.14 ± 3.46，n = 30；median [IQR] = 4.57 [3.1, 5.77]）与 Stress 组（mean ± SD = 10.6 ± 12.8，n = 30；median [IQR] = 4.6 [3.41, 12.2]）相比，U = 372, p = 0.252，rank-biserial correlation r = -0.173（95% CI [-0.445, 0.116]），均值差 = -5.44（95% CI [-10.4, -0.513]）；在 α = 0.05 水平下，差异无统计学意义（不拒绝 H0；不等于证明两组完全相同）。敏感性分析（Welch's t-test (sensitivity)）：-2.25，p = 0.031。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). Continuous variables are reported as median [IQR] and mean ± SD. Normality was assessed with the Shapiro-Wilk test and homogeneity of variance with the Brown-Forsythe Levene test. Because at least one group deviated from normality, groups were compared using Mann-Whitney U test (a non-parametric test); the effect size is the rank-biserial correlation with a bootstrap 95% CI. Tests were two-sided with α = 0.05.",
+    "results_en": "For cortisol, the Control group (mean ± SD = 5.14 ± 3.46, n = 30) was compared with the Stress group (mean ± SD = 10.6 ± 12.8, n = 30): U = 372, p = 0.252; rank-biserial correlation r = -0.173 (95% CI [-0.445, 0.116]); mean difference = -5.44 (95% CI [-10.4, -0.513]). At α = 0.05, the difference was not statistically significant (this does not prove the groups are identical). Sensitivity analysis (Welch's t-test (sensitivity)): statistic = -2.25, p = 0.031."
+  },
+  "traceability": {
+    "checked": 34,
+    "matched": 34,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

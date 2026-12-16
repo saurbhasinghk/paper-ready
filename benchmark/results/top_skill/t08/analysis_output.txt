@@ -1,0 +1,62 @@
+========================================================================
+DATA OVERVIEW
+========================================================================
+N = 60, groups = 3, missing latency = 0
+           n    mean      sd  median     q1      q3     iqr   min    max   skew
+group                                                                          
+Ctrl      20   3.788   2.434   3.505  1.812   5.375   3.562  0.62   9.51  0.592
+LowDose   20   7.694   8.004   5.540  2.213   9.545   7.332  0.69  28.41  1.726
+HighDose  20  12.568  11.662   9.620  3.957  17.438  13.480  0.64  47.12  1.530
+
+========================================================================
+ASSUMPTION CHECKS
+========================================================================
+Shapiro-Wilk Ctrl    : W = 0.941, p = 0.2516
+Shapiro-Wilk LowDose : W = 0.783, p = 0.0004852
+Shapiro-Wilk HighDose: W = 0.853, p = 0.006008
+Levene (median-centered): F(2,57) = 5.364, p = 0.0073
+IQR outlier screen (no observations removed):
+   group  n_IQR_outliers  lower_fence  upper_fence
+    Ctrl               0       -3.531       10.719
+ LowDose               2       -8.786       20.544
+HighDose               1      -16.262       37.658
+
+========================================================================
+PRIMARY: KRUSKAL-WALLIS
+========================================================================
+H(2) = 8.580, p = 0.0137
+epsilon-squared = 0.115; eta2_H = H/(N-1) = 0.145
+Bootstrap 95% CI for epsilon-squared: [0.000, 0.327]
+
+========================================================================
+POST-HOC: DUNN'S TEST (Holm-adjusted, 3-pair family)
+========================================================================
+Mean ranks: {'Ctrl': 22.35, 'LowDose': 30.62, 'HighDose': 38.52}
+Ctrl vs LowDose     : z = -1.498, p_raw = 0.1340, p_Holm = 0.2681
+Ctrl vs HighDose    : z = -2.929, p_raw = 0.0034, p_Holm = 0.0102
+LowDose vs HighDose : z = -1.430, p_raw = 0.1526, p_Holm = 0.2681
+
+Rank-biserial correlations (Mann-Whitney; positive = first-named group higher):
+Ctrl vs LowDose     : U = 145.0, p_MWU = 0.1404, r_rb = -0.275
+Ctrl vs HighDose    : U = 92.0, p_MWU = 0.0036, r_rb = -0.540
+LowDose vs HighDose : U = 147.5, p_MWU = 0.1595, r_rb = -0.262
+MWU p (Holm): {'Ctrl vs LowDose': 0.2808, 'Ctrl vs HighDose': 0.0109, 'LowDose vs HighDose': 0.2808}
+
+========================================================================
+SENSITIVITY: WELCH ANOVA + GAMES-HOWELL
+========================================================================
+Welch ANOVA: F(2, 28.42) = 7.063, p = 0.0032
+
+Games-Howell pairwise (df = Welch-Satterthwaite per pair; Hedges' g):
+Ctrl     vs LowDose : diff = -3.91, t(22.5) = -2.09, p_GH = 0.1149, Hedges g = -0.65
+Ctrl     vs HighDose: diff = -8.78, t(20.7) = -3.30, p_GH = 0.0094, Hedges g = -1.02
+LowDose  vs HighDose: diff = -4.87, t(33.6) = -1.54, p_GH = 0.2851, Hedges g = -0.48
+
+========================================================================
+BOOTSTRAP 95% CIs FOR MEDIAN DIFFERENCES (20,000 resamples)
+========================================================================
+Ctrl     - LowDose : median diff = -2.04, 95% CI [-5.52, +1.83]
+Ctrl     - HighDose: median diff = -6.12, 95% CI [-11.90, -0.48]
+LowDose  - HighDose: median diff = -4.08, 95% CI [-10.62, +2.09]
+
+Saved figure1.png / figure1.pdf / figure1.svg to C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\top_skill\t08

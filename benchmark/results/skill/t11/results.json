@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:51",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t11_small_n\\data.csv"
+  },
+  "input": {
+    "n_rows": 6,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "score"
+    ]
+  },
+  "design": {
+    "type": "two_independent",
+    "group": "group",
+    "outcome": "score",
+    "levels": [
+      "Control",
+      "Drug"
+    ],
+    "n_per_group": {
+      "Control": 3,
+      "Drug": 3
+    },
+    "n_total": 6
+  },
+  "data_profile": {
+    "n_rows": 6,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "score"
+    ],
+    "missing": {
+      "group": 0,
+      "score": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "group": {
+        "kind": "categorical",
+        "n_unique": 2,
+        "top_values": {
+          "Control": 3,
+          "Drug": 3
+        }
+      },
+      "score": {
+        "kind": "numeric",
+        "n": 6,
+        "mean": 13.249999999999998,
+        "sd": 2.5696303236068805,
+        "sem": 1.0490471867366122,
+        "median": 13.2,
+        "q1": 11.325,
+        "q3": 14.924999999999999,
+        "iqr": 3.5999999999999996,
+        "min": 10.1,
+        "max": 16.8,
+        "skew": 0.1637977211072783,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      }
+    }
+  },
+  "descriptives": {
+    "Control": {
+      "n": 3,
+      "mean": 11.133333333333333,
+      "sd": 1.1060440015358044,
+      "sem": 0.6385748020222676,
+      "median": 11.0,
+      "q1": 10.55,
+      "q3": 11.65,
+      "iqr": 1.0999999999999996,
+      "min": 10.1,
+      "max": 12.3,
+      "skew": 0.53459053449043,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "Drug": {
+      "n": 3,
+      "mean": 15.366666666666667,
+      "sd": 1.357694123627754,
+      "sem": 0.7838650677536568,
+      "median": 15.2,
+      "q1": 14.649999999999999,
+      "q3": 16.0,
+      "iqr": 1.3500000000000014,
+      "min": 14.1,
+      "max": 16.8,
+      "skew": 0.5440827930197618,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    }
+  },
+  "assumptions": {
+    "normality": {
+      "Control": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9891008174386918,
+        "p_value": 0.8002483284602546,
+        "normal": true,
+        "n": 3,
+        "note": null
+      },
+      "Drug": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9886980108499095,
+        "p_value": 0.796576886398457,
+        "normal": true,
+        "n": 3,
+        "note": null
+      }
+    },
+    "variance": {
+      "test": "Brown-Forsythe (Levene, median-centred)",
+      "statistic": 0.07485029940119747,
+      "p_value": 0.7979472044693193,
+      "equal_var": true,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "Student's independent samples t-test",
+    "short_name": "Student t",
+    "statistic_name": "t",
+    "statistic": -4.1870660060632465,
+    "df": 4.0,
+    "p_value": 0.013839204276175533,
+    "significant": true,
+    "alpha": 0.05,
+    "alternative": "two-sided"
+  },
+  "effect_size": {
+    "name": "Hedges' g",
+    "value": -2.7349800624554805,
+    "ci_low": -8.432182872126338,
+    "ci_high": -2.0489626542292387,
+    "ci_method": "bootstrap percentile (1000 resamples)",
+    "cohens_d": -3.41872507806935
+  },
+  "mean_difference": {
+    "value": -4.233333333333334,
+    "ci_low": -7.040458321328199,
+    "ci_high": -1.4262083453384702,
+    "ci_method": "t distribution (95%)",
+    "direction": "Control - Drug"
+  },
+  "sensitivity": {
+    "name": "Welch's t-test (sensitivity)",
+    "statistic": -4.1870660060632465,
+    "df": 3.8429232368818935,
+    "p_value": 0.015046139190873517
+  },
+  "posthoc": [],
+  "multiplicity": {
+    "method": "none (single primary test)",
+    "n_comparisons": 0
+  },
+  "decision_path": [
+    "设计识别：2 个独立组（group: Control / Drug），结局变量 score；双侧检验，α = 0.05",
+    "正态性（Shapiro-Wilk）：Control: W=0.989, p=0.800；Drug: W=0.989, p=0.797；→ 假定正态",
+    "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.798 → 方差齐",
+    "检验选择：两组独立 + 正态 + 方差齐 → Student t 检验；效应量 Hedges' g。",
+    "多重比较：单次主检验，无需校正。"
+  ],
+  "caveats": [
+    "每组样本量偏小（n = 3/3），正态性检验功效低、效应量 CI 不稳定；结论需谨慎并可考虑精确检验/更大样本。"
+  ],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t11\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t11\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t11\\figure1.svg"
+    },
+    "caption": "图 1. Control 与 Drug 的 score 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 3/3）。Student's independent samples t-test：p = 0.014；Hedges' g = -2.73（95% CI [-8.43, -2.05]）。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "pass",
+        "detail": "已提供单位"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 10,
+      "warn": 0,
+      "fail": 0,
+      "na": 0,
+      "compliance": 1.0
+    },
+    "used_colors": [
+      "#0072B2",
+      "#000000",
+      "#D55E00",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。连续变量以均值 ± 标准差（mean ± SD）表示。先以 Shapiro-Wilk 检验评估各组正态性，并以 Brown-Forsythe（中位数中心）Levene 检验评估方差齐性；两组间比较采用Student's independent samples t-test。效应量以 Hedges' g 及 95% 置信区间报告。双侧检验，α = 0.05。",
+    "results_zh": "在 score 上，Control 组（mean ± SD = 11.1 ± 1.11，n = 3；median [IQR] = 11 [10.6, 11.7]）与 Drug 组（mean ± SD = 15.4 ± 1.36，n = 3；median [IQR] = 15.2 [14.6, 16]）相比，t(4) = -4.19, p = 0.014，Hedges' g = -2.73（95% CI [-8.43, -2.05]），均值差 = -4.23（95% CI [-7.04, -1.43]）；在 α = 0.05 水平下，差异有统计学意义（拒绝 H0）。敏感性分析（Welch's t-test (sensitivity)）：-4.19，p = 0.015。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). Continuous variables are presented as mean ± SD. Normality within each group was assessed with the Shapiro-Wilk test, and homogeneity of variance with the Brown-Forsythe (median-centred) Levene test. Groups were compared using Student's independent samples t-test. Effect sizes are reported as Hedges' g with 95% confidence intervals. Tests were two-sided with α = 0.05.",
+    "results_en": "For score, the Control group (mean ± SD = 11.1 ± 1.11, n = 3) was compared with the Drug group (mean ± SD = 15.4 ± 1.36, n = 3): t(4) = -4.19, p = 0.014; Hedges' g = -2.73 (95% CI [-8.43, -2.05]); mean difference = -4.23 (95% CI [-7.04, -1.43]). At α = 0.05, the difference was statistically significant. Sensitivity analysis (Welch's t-test (sensitivity)): statistic = -4.19, p = 0.015."
+  },
+  "traceability": {
+    "checked": 34,
+    "matched": 34,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

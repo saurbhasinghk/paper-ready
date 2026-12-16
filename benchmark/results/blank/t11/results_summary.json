@@ -1,0 +1,130 @@
+{
+  "descriptives": {
+    "Control": {
+      "n": 3,
+      "mean": 11.133333333333333,
+      "sd": 1.1060440015358044,
+      "median": 11.0,
+      "min": 10.1,
+      "max": 12.3,
+      "q1": 10.55,
+      "q3": 11.65,
+      "sem": 0.6385748020222676
+    },
+    "Drug": {
+      "n": 3,
+      "mean": 15.366666666666667,
+      "sd": 1.357694123627754,
+      "median": 15.2,
+      "min": 14.1,
+      "max": 16.8,
+      "q1": 14.649999999999999,
+      "q3": 16.0,
+      "sem": 0.7838650677536568
+    }
+  },
+  "mean_diff_drug_minus_control": 4.233333333333334,
+  "median_diff": 4.199999999999999,
+  "student_t": {
+    "t": 4.1870660060632465,
+    "df": 4,
+    "p": 0.013839204276175533,
+    "ci95": [
+      1.4262083453384702,
+      7.040458321328199
+    ],
+    "se": 1.0110500592068739
+  },
+  "welch_t": {
+    "t": 4.1870660060632465,
+    "df": 3.842923236881893,
+    "p": 0.015046139190873517,
+    "ci95": [
+      1.3803732581948198,
+      7.086293408471849
+    ],
+    "se": 1.0110500592068739
+  },
+  "mann_whitney": {
+    "U_drug": 9.0,
+    "p_exact": 0.1,
+    "rank_biserial": 1.0
+  },
+  "exact_permutation": {
+    "n_assignments": 20,
+    "n_extreme": 2,
+    "p_two_sided": 0.1,
+    "p_one_sided": 0.05,
+    "min_attainable_two_sided_p": 0.1
+  },
+  "effect_sizes": {
+    "cohen_d_pooled": 3.41872507806935,
+    "cohen_d_ci95_nct": [
+      0.5863673986736189,
+      6.149772084899423
+    ],
+    "hedges_g": 2.73498006245548,
+    "hedges_J": 0.8,
+    "glass_delta_control_ref": 3.8274547192110915,
+    "sd_pooled": 1.2382783747337813
+  },
+  "bootstrap": {
+    "B": 20000,
+    "ci95_percentile": [
+      2.5999999999999996,
+      5.866666666666665
+    ],
+    "p_two_sided_from_boot": 0.0,
+    "frac_diff_le_0": 0.0
+  },
+  "assumptions": {
+    "shapiro_control": {
+      "W": 0.9891008174386918,
+      "p": 0.8002483284602546
+    },
+    "shapiro_drug": {
+      "W": 0.9886980108499095,
+      "p": 0.796576886398457
+    },
+    "variance_F": 1.5068119891008174,
+    "p_variance": 0.7978260869565217
+  },
+  "leave_one_out": [
+    {
+      "dropped_group": "Control",
+      "dropped_value": 10.1,
+      "diff": 3.716666666666667,
+      "welch_p": 0.036961003149086215
+    },
+    {
+      "dropped_group": "Control",
+      "dropped_value": 12.3,
+      "diff": 4.816666666666666,
+      "welch_p": 0.014014237435565619
+    },
+    {
+      "dropped_group": "Control",
+      "dropped_value": 11.0,
+      "diff": 4.166666666666668,
+      "welch_p": 0.09019711568539611
+    },
+    {
+      "dropped_group": "Drug",
+      "dropped_value": 15.2,
+      "diff": 4.316666666666666,
+      "welch_p": 0.1444112712076141
+    },
+    {
+      "dropped_group": "Drug",
+      "dropped_value": 16.8,
+      "diff": 3.5166666666666657,
+      "welch_p": 0.026975128843927536
+    },
+    {
+      "dropped_group": "Drug",
+      "dropped_value": 14.1,
+      "diff": 4.866666666666667,
+      "welch_p": 0.03347879437927898
+    }
+  ]
+}

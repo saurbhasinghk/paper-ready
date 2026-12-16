@@ -1,0 +1,273 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:09",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t01_two_group_normal_equal\\data.csv"
+  },
+  "input": {
+    "n_rows": 60,
+    "n_cols": 2,
+    "columns": [
+      "treatment",
+      "score"
+    ]
+  },
+  "design": {
+    "type": "two_independent",
+    "group": "treatment",
+    "outcome": "score",
+    "levels": [
+      "Control",
+      "Treated"
+    ],
+    "n_per_group": {
+      "Control": 30,
+      "Treated": 30
+    },
+    "n_total": 60
+  },
+  "data_profile": {
+    "n_rows": 60,
+    "n_cols": 2,
+    "columns": [
+      "treatment",
+      "score"
+    ],
+    "missing": {
+      "treatment": 0,
+      "score": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "treatment": {
+        "kind": "categorical",
+        "n_unique": 2,
+        "top_values": {
+          "Control": 30,
+          "Treated": 30
+        }
+      },
+      "score": {
+        "kind": "numeric",
+        "n": 60,
+        "mean": 54.396666666666675,
+        "sd": 11.60830790552088,
+        "sem": 1.4986261065243422,
+        "median": 54.224999999999994,
+        "q1": 47.4175,
+        "q3": 60.427499999999995,
+        "iqr": 13.009999999999998,
+        "min": 25.46,
+        "max": 87.81,
+        "skew": 0.09582571219879221,
+        "n_outliers_iqr": 4,
+        "outlier_values": [
+          27.49,
+          25.46,
+          81.26,
+          87.81
+        ]
+      }
+    }
+  },
+  "descriptives": {
+    "Control": {
+      "n": 30,
+      "mean": 51.152,
+      "sd": 12.232762509780432,
+      "sem": 2.233386655736751,
+      "median": 51.84,
+      "q1": 42.3125,
+      "q3": 59.3425,
+      "iqr": 17.03,
+      "min": 25.46,
+      "max": 81.26,
+      "skew": -0.06834561296311543,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "Treated": {
+      "n": 30,
+      "mean": 57.641333333333336,
+      "sd": 10.135581480804296,
+      "sem": 1.8504955368227092,
+      "median": 54.989999999999995,
+      "q1": 51.6125,
+      "q3": 66.41,
+      "iqr": 14.7975,
+      "min": 42.05,
+      "max": 87.81,
+      "skew": 0.8933696125889499,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    }
+  },
+  "assumptions": {
+    "normality": {
+      "Control": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9801663359447763,
+        "p_value": 0.8299607289434725,
+        "normal": true,
+        "n": 30,
+        "note": null
+      },
+      "Treated": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9379548394731906,
+        "p_value": 0.08013262182956686,
+        "normal": true,
+        "n": 30,
+        "note": null
+      }
+    },
+    "variance": {
+      "test": "Brown-Forsythe (Levene, median-centred)",
+      "statistic": 0.9641224831435364,
+      "p_value": 0.330228632074666,
+      "equal_var": true,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "Student's independent samples t-test",
+    "short_name": "Student t",
+    "statistic_name": "t",
+    "statistic": -2.2373886171324697,
+    "df": 58.0,
+    "p_value": 0.029117873367151964,
+    "significant": true,
+    "alpha": 0.05,
+    "alternative": "two-sided"
+  },
+  "effect_size": {
+    "name": "Hedges' g",
+    "value": -0.5701887730210004,
+    "ci_low": -1.0468429581479912,
+    "ci_high": -0.10670362625907515,
+    "ci_method": "bootstrap percentile (1000 resamples)",
+    "cohens_d": -0.5776912568765398
+  },
+  "mean_difference": {
+    "value": -6.4893333333333345,
+    "ci_low": -12.295124912995565,
+    "ci_high": -0.6835417536711033,
+    "ci_method": "t distribution (95%)",
+    "direction": "Control - Treated"
+  },
+  "sensitivity": {
+    "name": "Welch's t-test (sensitivity)",
+    "statistic": -2.2373886171324697,
+    "df": 56.06296087248996,
+    "p_value": 0.029253674735186037
+  },
+  "posthoc": [],
+  "multiplicity": {
+    "method": "none (single primary test)",
+    "n_comparisons": 0
+  },
+  "decision_path": [
+    "设计识别：2 个独立组（treatment: Control / Treated），结局变量 score；双侧检验，α = 0.05",
+    "正态性（Shapiro-Wilk）：Control: W=0.980, p=0.830；Treated: W=0.938, p=0.080；→ 假定正态",
+    "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.330 → 方差齐",
+    "检验选择：两组独立 + 正态 + 方差齐 → Student t 检验；效应量 Hedges' g。",
+    "多重比较：单次主检验，无需校正。"
+  ],
+  "caveats": [],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t01\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t01\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t01\\figure1.svg"
+    },
+    "caption": "图 1. Control 与 Treated 的 score 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 30/30）。Student's independent samples t-test：p = 0.029；Hedges' g = -0.57（95% CI [-1.05, -0.107]）。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "pass",
+        "detail": "已提供单位"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 10,
+      "warn": 0,
+      "fail": 0,
+      "na": 0,
+      "compliance": 1.0
+    },
+    "used_colors": [
+      "#0072B2",
+      "#000000",
+      "#D55E00",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。连续变量以均值 ± 标准差（mean ± SD）表示。先以 Shapiro-Wilk 检验评估各组正态性，并以 Brown-Forsythe（中位数中心）Levene 检验评估方差齐性；两组间比较采用Student's independent samples t-test。效应量以 Hedges' g 及 95% 置信区间报告。双侧检验，α = 0.05。",
+    "results_zh": "在 score 上，Control 组（mean ± SD = 51.2 ± 12.2，n = 30；median [IQR] = 51.8 [42.3, 59.3]）与 Treated 组（mean ± SD = 57.6 ± 10.1，n = 30；median [IQR] = 55 [51.6, 66.4]）相比，t(58) = -2.24, p = 0.029，Hedges' g = -0.57（95% CI [-1.05, -0.107]），均值差 = -6.49（95% CI [-12.3, -0.684]）；在 α = 0.05 水平下，差异有统计学意义（拒绝 H0）。敏感性分析（Welch's t-test (sensitivity)）：-2.24，p = 0.029。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). Continuous variables are presented as mean ± SD. Normality within each group was assessed with the Shapiro-Wilk test, and homogeneity of variance with the Brown-Forsythe (median-centred) Levene test. Groups were compared using Student's independent samples t-test. Effect sizes are reported as Hedges' g with 95% confidence intervals. Tests were two-sided with α = 0.05.",
+    "results_en": "For score, the Control group (mean ± SD = 51.2 ± 12.2, n = 30) was compared with the Treated group (mean ± SD = 57.6 ± 10.1, n = 30): t(58) = -2.24, p = 0.029; Hedges' g = -0.57 (95% CI [-1.05, -0.107]); mean difference = -6.49 (95% CI [-12.3, -0.684]). At α = 0.05, the difference was statistically significant. Sensitivity analysis (Welch's t-test (sensitivity)): statistic = -2.24, p = 0.029."
+  },
+  "traceability": {
+    "checked": 35,
+    "matched": 35,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

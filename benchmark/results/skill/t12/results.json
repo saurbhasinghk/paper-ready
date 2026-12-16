@@ -1,0 +1,883 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:56",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t12_multiple_outcomes\\data.csv"
+  },
+  "input": {
+    "n_rows": 56,
+    "n_cols": 6,
+    "columns": [
+      "group",
+      "il6",
+      "tnf",
+      "crp",
+      "bmi",
+      "heart_rate"
+    ]
+  },
+  "design": {
+    "type": "multi_outcomes",
+    "group": "group",
+    "outcomes": [
+      "il6",
+      "tnf",
+      "crp",
+      "bmi",
+      "heart_rate"
+    ],
+    "n_outcomes": 5
+  },
+  "data_profile": {
+    "n_rows": 56,
+    "n_cols": 6,
+    "columns": [
+      "group",
+      "il6",
+      "tnf",
+      "crp",
+      "bmi",
+      "heart_rate"
+    ],
+    "missing": {
+      "group": 0,
+      "il6": 0,
+      "tnf": 0,
+      "crp": 0,
+      "bmi": 0,
+      "heart_rate": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "group": {
+        "kind": "categorical",
+        "n_unique": 2,
+        "top_values": {
+          "Control": 28,
+          "Treatment": 28
+        }
+      },
+      "il6": {
+        "kind": "numeric",
+        "n": 56,
+        "mean": 7.907321428571429,
+        "sd": 2.233029325273734,
+        "sem": 0.2984010953497606,
+        "median": 8.08,
+        "q1": 6.2625,
+        "q3": 9.4675,
+        "iqr": 3.204999999999999,
+        "min": 1.85,
+        "max": 13.23,
+        "skew": -0.31416538556116685,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      },
+      "tnf": {
+        "kind": "numeric",
+        "n": 56,
+        "mean": 11.50375,
+        "sd": 3.217679323250334,
+        "sem": 0.42998048600390676,
+        "median": 10.93,
+        "q1": 9.1275,
+        "q3": 13.620000000000001,
+        "iqr": 4.4925000000000015,
+        "min": 5.79,
+        "max": 18.86,
+        "skew": 0.5854390663701122,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      },
+      "crp": {
+        "kind": "numeric",
+        "n": 56,
+        "mean": 5.204107142857142,
+        "sd": 0.9424489892840872,
+        "sem": 0.12594004365758715,
+        "median": 5.255,
+        "q1": 4.5825,
+        "q3": 5.7524999999999995,
+        "iqr": 1.17,
+        "min": 3.06,
+        "max": 7.34,
+        "skew": -0.046706025696761556,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      },
+      "bmi": {
+        "kind": "numeric",
+        "n": 56,
+        "mean": 21.84839285714285,
+        "sd": 1.8933008950562453,
+        "sem": 0.2530029742633184,
+        "median": 21.695,
+        "q1": 20.3275,
+        "q3": 22.927500000000002,
+        "iqr": 2.6000000000000014,
+        "min": 18.24,
+        "max": 26.45,
+        "skew": 0.5872446938384362,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      },
+      "heart_rate": {
+        "kind": "numeric",
+        "n": 56,
+        "mean": 69.73857142857143,
+        "sd": 9.186139446039228,
+        "sem": 1.227549518364577,
+        "median": 69.055,
+        "q1": 63.05,
+        "q3": 76.08500000000001,
+        "iqr": 13.03500000000001,
+        "min": 40.99,
+        "max": 91.0,
+        "skew": -0.20370387591406183,
+        "n_outliers_iqr": 1,
+        "outlier_values": [
+          40.99
+        ]
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "design": {
+        "type": "two_independent",
+        "group": "group",
+        "outcome": "il6",
+        "levels": [
+          "Control",
+          "Treatment"
+        ],
+        "n_per_group": {
+          "Control": 28,
+          "Treatment": 28
+        },
+        "n_total": 56
+      },
+      "descriptives": {
+        "Control": {
+          "n": 28,
+          "mean": 7.466785714285715,
+          "sd": 2.368070090259356,
+          "sem": 0.44752318185689527,
+          "median": 8.05,
+          "q1": 5.625,
+          "q3": 9.2975,
+          "iqr": 3.6724999999999994,
+          "min": 1.85,
+          "max": 11.21,
+          "skew": -0.5245083207050171,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        },
+        "Treatment": {
+          "n": 28,
+          "mean": 8.347857142857142,
+          "sd": 2.0364790914583657,
+          "sem": 0.3848583732986855,
+          "median": 8.3,
+          "q1": 6.8225,
+          "q3": 9.807500000000001,
+          "iqr": 2.985000000000001,
+          "min": 4.28,
+          "max": 13.23,
+          "skew": 0.19464741558659923,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        }
+      },
+      "assumptions": {
+        "normality": {
+          "Control": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9533633899817822,
+            "p_value": 0.240420905448616,
+            "normal": true,
+            "n": 28,
+            "note": null
+          },
+          "Treatment": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9851621253191841,
+            "p_value": 0.9508193887269795,
+            "normal": true,
+            "n": 28,
+            "note": null
+          }
+        },
+        "variance": {
+          "test": "Brown-Forsythe (Levene, median-centred)",
+          "statistic": 0.7134788377455987,
+          "p_value": 0.402018197705537,
+          "equal_var": true,
+          "note": null
+        }
+      },
+      "primary_test": {
+        "name": "Student's independent samples t-test",
+        "short_name": "Student t",
+        "statistic_name": "t",
+        "statistic": -1.4927133922991302,
+        "df": 54.0,
+        "p_value": 0.14133215576374245,
+        "significant": false,
+        "alpha": 0.05,
+        "alternative": "two-sided"
+      },
+      "effect_size": {
+        "name": "Hedges' g",
+        "value": -0.39337776850965944,
+        "ci_low": -0.9042473285764405,
+        "ci_high": 0.09305521946272764,
+        "ci_method": "bootstrap percentile (1000 resamples)",
+        "cohens_d": -0.39894443504517346
+      },
+      "mean_difference": {
+        "value": -0.8810714285714276,
+        "ci_low": -2.06444786752491,
+        "ci_high": 0.30230501038205504,
+        "ci_method": "t distribution (95%)",
+        "direction": "Control - Treatment"
+      },
+      "sensitivity": {
+        "name": "Welch's t-test (sensitivity)",
+        "statistic": -1.4927133922991302,
+        "df": 52.81608697889458,
+        "p_value": 0.14146209596817316
+      },
+      "posthoc": [],
+      "multiplicity": {
+        "method": "none (single primary test)",
+        "n_comparisons": 0
+      },
+      "decision_path": [
+        "设计识别：2 个独立组（group: Control / Treatment），结局变量 il6；双侧检验，α = 0.05",
+        "正态性（Shapiro-Wilk）：Control: W=0.953, p=0.240；Treatment: W=0.985, p=0.951；→ 假定正态",
+        "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.402 → 方差齐",
+        "检验选择：两组独立 + 正态 + 方差齐 → Student t 检验；效应量 Hedges' g。",
+        "多重比较：单次主检验，无需校正。",
+        "多重结局校正：5 个结局变量共同检验，Holm 校正后 p = 0.424（原始 p = 0.141）。"
+      ],
+      "caveats": [],
+      "warnings": [],
+      "p_adjusted_across_outcomes": 0.4239964672912273,
+      "significant_after_outcome_adjustment": false
+    },
+    {
+      "design": {
+        "type": "two_independent",
+        "group": "group",
+        "outcome": "tnf",
+        "levels": [
+          "Control",
+          "Treatment"
+        ],
+        "n_per_group": {
+          "Control": 28,
+          "Treatment": 28
+        },
+        "n_total": 56
+      },
+      "descriptives": {
+        "Control": {
+          "n": 28,
+          "mean": 9.604285714285712,
+          "sd": 1.9818704755888015,
+          "sem": 0.3745383149392339,
+          "median": 9.36,
+          "q1": 8.1375,
+          "q3": 10.755,
+          "iqr": 2.6175000000000015,
+          "min": 5.79,
+          "max": 14.04,
+          "skew": 0.39612670054660126,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        },
+        "Treatment": {
+          "n": 28,
+          "mean": 13.403214285714284,
+          "sd": 3.1111710949432827,
+          "sem": 0.5879560716708891,
+          "median": 13.41,
+          "q1": 10.965,
+          "q3": 15.1375,
+          "iqr": 4.172499999999999,
+          "min": 6.67,
+          "max": 18.86,
+          "skew": 0.09555877767718726,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        }
+      },
+      "assumptions": {
+        "normality": {
+          "Control": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9627777611442168,
+            "p_value": 0.4048856654972558,
+            "normal": true,
+            "n": 28,
+            "note": null
+          },
+          "Treatment": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9603738540498759,
+            "p_value": 0.35585164241484596,
+            "normal": true,
+            "n": 28,
+            "note": null
+          }
+        },
+        "variance": {
+          "test": "Brown-Forsythe (Levene, median-centred)",
+          "statistic": 5.926993455847434,
+          "p_value": 0.018246303815595544,
+          "equal_var": false,
+          "note": null
+        }
+      },
+      "primary_test": {
+        "name": "Welch's t-test",
+        "short_name": "Welch t",
+        "statistic_name": "t",
+        "statistic": -5.449489507400573,
+        "df": 45.81459559867375,
+        "p_value": 1.9388853685006177e-06,
+        "significant": true,
+        "alpha": 0.05,
+        "alternative": "two-sided"
+      },
+      "effect_size": {
+        "name": "Hedges' g",
+        "value": -1.436114952138418,
+        "ci_low": -2.1731163813788514,
+        "ci_high": -0.9412232313291239,
+        "ci_method": "bootstrap percentile (1000 resamples)",
+        "cohens_d": -1.456437333536603
+      },
+      "mean_difference": {
+        "value": -3.798928571428572,
+        "ci_low": -5.20230438544532,
+        "ci_high": -2.3955527574118243,
+        "ci_method": "t distribution (95%)",
+        "direction": "Control - Treatment"
+      },
+      "sensitivity": {
+        "name": "Mann-Whitney U (sensitivity)",
+        "statistic": 117.5,
+        "p_value": 7.117400100613953e-06
+      },
+      "posthoc": [],
+      "multiplicity": {
+        "method": "none (single primary test)",
+        "n_comparisons": 0
+      },
+      "decision_path": [
+        "设计识别：2 个独立组（group: Control / Treatment），结局变量 tnf；双侧检验，α = 0.05",
+        "正态性（Shapiro-Wilk）：Control: W=0.963, p=0.405；Treatment: W=0.960, p=0.356；→ 假定正态",
+        "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.018 → 方差不齐",
+        "两组独立 + 正态 + 方差不齐 → Welch t 检验；效应量 Hedges' g（用合并 SD 标准化）。",
+        "多重比较：单次主检验，无需校正。",
+        "多重结局校正：5 个结局变量共同检验，Holm 校正后 p = 0.000（原始 p = 0.000）。"
+      ],
+      "caveats": [],
+      "warnings": [],
+      "p_adjusted_across_outcomes": 9.694426842503089e-06,
+      "significant_after_outcome_adjustment": true
+    },
+    {
+      "design": {
+        "type": "two_independent",
+        "group": "group",
+        "outcome": "crp",
+        "levels": [
+          "Control",
+          "Treatment"
+        ],
+        "n_per_group": {
+          "Control": 28,
+          "Treatment": 28
+        },
+        "n_total": 56
+      },
+      "descriptives": {
+        "Control": {
+          "n": 28,
+          "mean": 4.952142857142858,
+          "sd": 0.9420676909816695,
+          "sem": 0.17803405918045312,
+          "median": 5.045,
+          "q1": 4.2925,
+          "q3": 5.6375,
+          "iqr": 1.3449999999999998,
+          "min": 3.06,
+          "max": 6.65,
+          "skew": -0.26559102762315734,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        },
+        "Treatment": {
+          "n": 28,
+          "mean": 5.456071428571429,
+          "sd": 0.8889041913365363,
+          "sem": 0.1679871021171036,
+          "median": 5.365,
+          "q1": 4.6975,
+          "q3": 5.88,
+          "iqr": 1.1825,
+          "min": 3.78,
+          "max": 7.34,
+          "skew": 0.3112156971898981,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        }
+      },
+      "assumptions": {
+        "normality": {
+          "Control": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9712504927861444,
+            "p_value": 0.6144936344055923,
+            "normal": true,
+            "n": 28,
+            "note": null
+          },
+          "Treatment": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9740661242598753,
+            "p_value": 0.6926082828650394,
+            "normal": true,
+            "n": 28,
+            "note": null
+          }
+        },
+        "variance": {
+          "test": "Brown-Forsythe (Levene, median-centred)",
+          "statistic": 0.3408379847895885,
+          "p_value": 0.561776758404183,
+          "equal_var": true,
+          "note": null
+        }
+      },
+      "primary_test": {
+        "name": "Student's independent samples t-test",
+        "short_name": "Student t",
+        "statistic_name": "t",
+        "statistic": -2.0587249490614843,
+        "df": 54.0,
+        "p_value": 0.0443582114369593,
+        "significant": true,
+        "alpha": 0.05,
+        "alternative": "two-sided"
+      },
+      "effect_size": {
+        "name": "Hedges' g",
+        "value": -0.5425399347356287,
+        "ci_low": -1.103746644161049,
+        "ci_high": -0.037788681028721446,
+        "ci_method": "bootstrap percentile (1000 resamples)",
+        "cohens_d": -0.5502173866422649
+      },
+      "mean_difference": {
+        "value": -0.5039285714285704,
+        "ci_low": -0.994676962098199,
+        "ci_high": -0.01318018075894184,
+        "ci_method": "t distribution (95%)",
+        "direction": "Control - Treatment"
+      },
+      "sensitivity": {
+        "name": "Welch's t-test (sensitivity)",
+        "statistic": -2.0587249490614843,
+        "df": 53.81881346866445,
+        "p_value": 0.044374662904520704
+      },
+      "posthoc": [],
+      "multiplicity": {
+        "method": "none (single primary test)",
+        "n_comparisons": 0
+      },
+      "decision_path": [
+        "设计识别：2 个独立组（group: Control / Treatment），结局变量 crp；双侧检验，α = 0.05",
+        "正态性（Shapiro-Wilk）：Control: W=0.971, p=0.614；Treatment: W=0.974, p=0.693；→ 假定正态",
+        "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.562 → 方差齐",
+        "检验选择：两组独立 + 正态 + 方差齐 → Student t 检验；效应量 Hedges' g。",
+        "多重比较：单次主检验，无需校正。",
+        "多重结局校正：5 个结局变量共同检验，Holm 校正后 p = 0.177（原始 p = 0.044）。"
+      ],
+      "caveats": [],
+      "warnings": [],
+      "p_adjusted_across_outcomes": 0.1774328457478372,
+      "significant_after_outcome_adjustment": false
+    },
+    {
+      "design": {
+        "type": "two_independent",
+        "group": "group",
+        "outcome": "bmi",
+        "levels": [
+          "Control",
+          "Treatment"
+        ],
+        "n_per_group": {
+          "Control": 28,
+          "Treatment": 28
+        },
+        "n_total": 56
+      },
+      "descriptives": {
+        "Control": {
+          "n": 28,
+          "mean": 22.092142857142857,
+          "sd": 2.105466178946561,
+          "sem": 0.3978957073821441,
+          "median": 21.855,
+          "q1": 20.99,
+          "q3": 22.927500000000002,
+          "iqr": 1.9375000000000036,
+          "min": 18.24,
+          "max": 26.45,
+          "skew": 0.5691752156382875,
+          "n_outliers_iqr": 3,
+          "outlier_values": [
+            26.25,
+            26.45,
+            25.91
+          ]
+        },
+        "Treatment": {
+          "n": 28,
+          "mean": 21.60464285714286,
+          "sd": 1.6570220547557868,
+          "sem": 0.3131477338452189,
+          "median": 21.23,
+          "q1": 20.165,
+          "q3": 22.8575,
+          "iqr": 2.6925000000000026,
+          "min": 19.2,
+          "max": 24.65,
+          "skew": 0.3933537725525883,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        }
+      },
+      "assumptions": {
+        "normality": {
+          "Control": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9267468253175787,
+            "p_value": 0.05106716607347716,
+            "normal": true,
+            "n": 28,
+            "note": null
+          },
+          "Treatment": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9359062992468828,
+            "p_value": 0.08698120190189079,
+            "normal": true,
+            "n": 28,
+            "note": null
+          }
+        },
+        "variance": {
+          "test": "Brown-Forsythe (Levene, median-centred)",
+          "statistic": 0.07592813679857585,
+          "p_value": 0.783944960179843,
+          "equal_var": true,
+          "note": null
+        }
+      },
+      "primary_test": {
+        "name": "Student's independent samples t-test",
+        "short_name": "Student t",
+        "statistic_name": "t",
+        "statistic": 0.9627874784383196,
+        "df": 54.0,
+        "p_value": 0.3399459206225456,
+        "significant": false,
+        "alpha": 0.05,
+        "alternative": "two-sided"
+      },
+      "effect_size": {
+        "name": "Hedges' g",
+        "value": 0.2537253244802477,
+        "ci_low": -0.28232234611758944,
+        "ci_high": 0.7576209717852015,
+        "ci_method": "bootstrap percentile (1000 resamples)",
+        "cohens_d": 0.25731577718515686
+      },
+      "mean_difference": {
+        "value": 0.48749999999999716,
+        "ci_low": -0.5276551353545047,
+        "ci_high": 1.502655135354499,
+        "ci_method": "t distribution (95%)",
+        "direction": "Control - Treatment"
+      },
+      "sensitivity": {
+        "name": "Welch's t-test (sensitivity)",
+        "statistic": 0.9627874784383196,
+        "df": 51.17306639056072,
+        "p_value": 0.3401818656287887
+      },
+      "posthoc": [],
+      "multiplicity": {
+        "method": "none (single primary test)",
+        "n_comparisons": 0
+      },
+      "decision_path": [
+        "设计识别：2 个独立组（group: Control / Treatment），结局变量 bmi；双侧检验，α = 0.05",
+        "正态性（Shapiro-Wilk）：Control: W=0.927, p=0.051；Treatment: W=0.936, p=0.087；→ 假定正态",
+        "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.784 → 方差齐",
+        "检验选择：两组独立 + 正态 + 方差齐 → Student t 检验；效应量 Hedges' g。",
+        "多重比较：单次主检验，无需校正。",
+        "多重结局校正：5 个结局变量共同检验，Holm 校正后 p = 0.680（原始 p = 0.340）。"
+      ],
+      "caveats": [
+        "IQR 规则检出离群点（Control: 3 个；Treatment: 0 个）；请确认是否为录入错误，勿无故删除。"
+      ],
+      "warnings": [],
+      "p_adjusted_across_outcomes": 0.6798918412450912,
+      "significant_after_outcome_adjustment": false
+    },
+    {
+      "design": {
+        "type": "two_independent",
+        "group": "group",
+        "outcome": "heart_rate",
+        "levels": [
+          "Control",
+          "Treatment"
+        ],
+        "n_per_group": {
+          "Control": 28,
+          "Treatment": 28
+        },
+        "n_total": 56
+      },
+      "descriptives": {
+        "Control": {
+          "n": 28,
+          "mean": 70.42107142857142,
+          "sd": 7.73907035248,
+          "sem": 1.4625468236782186,
+          "median": 68.765,
+          "q1": 63.7625,
+          "q3": 74.8475,
+          "iqr": 11.084999999999994,
+          "min": 61.02,
+          "max": 91.0,
+          "skew": 0.8264301307627403,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        },
+        "Treatment": {
+          "n": 28,
+          "mean": 69.05607142857141,
+          "sd": 10.537379440647966,
+          "sem": 1.9913775335913868,
+          "median": 70.015,
+          "q1": 61.15,
+          "q3": 76.66749999999999,
+          "iqr": 15.517499999999991,
+          "min": 40.99,
+          "max": 89.38,
+          "skew": -0.5165037933147677,
+          "n_outliers_iqr": 0,
+          "outlier_values": []
+        }
+      },
+      "assumptions": {
+        "normality": {
+          "Control": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9284335845817027,
+            "p_value": 0.05629812042001461,
+            "normal": true,
+            "n": 28,
+            "note": null
+          },
+          "Treatment": {
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9717760928627862,
+            "p_value": 0.628936809014929,
+            "normal": true,
+            "n": 28,
+            "note": null
+          }
+        },
+        "variance": {
+          "test": "Brown-Forsythe (Levene, median-centred)",
+          "statistic": 2.403611181627064,
+          "p_value": 0.12689701739097262,
+          "equal_var": true,
+          "note": null
+        }
+      },
+      "primary_test": {
+        "name": "Student's independent samples t-test",
+        "short_name": "Student t",
+        "statistic_name": "t",
+        "statistic": 0.5524628253878384,
+        "df": 54.0,
+        "p_value": 0.5829109436078629,
+        "significant": false,
+        "alpha": 0.05,
+        "alternative": "two-sided"
+      },
+      "effect_size": {
+        "name": "Hedges' g",
+        "value": 0.14559164174234102,
+        "ci_low": -0.45156454959071674,
+        "ci_high": 0.6550806172841065,
+        "ci_method": "bootstrap percentile (1000 resamples)",
+        "cohens_d": 0.14765190082360055
+      },
+      "mean_difference": {
+        "value": 1.365000000000009,
+        "ci_low": -3.588564480027281,
+        "ci_high": 6.318564480027299,
+        "ci_method": "t distribution (95%)",
+        "direction": "Control - Treatment"
+      },
+      "sensitivity": {
+        "name": "Welch's t-test (sensitivity)",
+        "statistic": 0.5524628253878385,
+        "df": 49.56291775311216,
+        "p_value": 0.5831143367069126
+      },
+      "posthoc": [],
+      "multiplicity": {
+        "method": "none (single primary test)",
+        "n_comparisons": 0
+      },
+      "decision_path": [
+        "设计识别：2 个独立组（group: Control / Treatment），结局变量 heart_rate；双侧检验，α = 0.05",
+        "正态性（Shapiro-Wilk）：Control: W=0.928, p=0.056；Treatment: W=0.972, p=0.629；→ 假定正态",
+        "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.127 → 方差齐",
+        "检验选择：两组独立 + 正态 + 方差齐 → Student t 检验；效应量 Hedges' g。",
+        "多重比较：单次主检验，无需校正。",
+        "多重结局校正：5 个结局变量共同检验，Holm 校正后 p = 0.680（原始 p = 0.583）。"
+      ],
+      "caveats": [],
+      "warnings": [],
+      "p_adjusted_across_outcomes": 0.6798918412450912,
+      "significant_after_outcome_adjustment": false
+    }
+  ],
+  "multiplicity": {
+    "method": "Holm across outcomes (FWER)",
+    "n_comparisons": 5,
+    "adjusted_p": {
+      "il6": 0.4239964672912273,
+      "tnf": 9.694426842503089e-06,
+      "crp": 0.1774328457478372,
+      "bmi": 0.6798918412450912,
+      "heart_rate": 0.6798918412450912
+    }
+  },
+  "decision_path": [
+    "设计识别：分组变量 group，5 个结局变量（il6, tnf, crp, bmi, heart_rate）。",
+    "对每个结局分别按独立组流程检验，再对跨结局的 p 值做 Holm 校正，避免多重比较导致的假阳性膨胀。"
+  ],
+  "caveats": [
+    "多结局分析须同时报告原始 p 与校正后 p；主结局应在分析前预先指定，避免事后挑选（p-hacking）。"
+  ],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t12\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t12\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t12\\figure1.svg"
+    },
+    "caption": "图 1. il6: p = 0.141, p_adj = 0.424；tnf: p = 1.94e-06, p_adj = 9.69e-06；crp: p = 0.0444, p_adj = 0.177；bmi: p = 0.34, p_adj = 0.68；heart_rate: p = 0.583, p_adj = 0.68（点 = 单个样本；误差线 = 均值 ± 标准差；跨结局 p 值经 Holm 校正）。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "warn",
+        "detail": "未提供单位，请用 --unit 指定"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 9,
+      "warn": 1,
+      "fail": 0,
+      "na": 0,
+      "compliance": 0.9
+    },
+    "used_colors": [
+      "#0072B2",
+      "#D55E00"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。共检验 5 个结局变量（il6, tnf, crp, bmi, heart_rate）；每个结局先按独立组流程选择适当检验（Student t / Welch t / Mann-Whitney U / ANOVA / Welch ANOVA / Kruskal-Wallis），并对跨结局的 p 值做 Holm 校正以控制多重比较；双侧检验，α = 0.05。",
+    "results_zh": "il6：Student's independent samples t-test t(54) = -1.49, p = 0.141，校正后 p = 0.424，Hedges' g = -0.393（95% CI [-0.904, 0.0931]）；tnf：Welch's t-test t(45.8) = -5.45, p < 0.001，校正后 p = 9.69e-06，Hedges' g = -1.44（95% CI [-2.17, -0.941]）；crp：Student's independent samples t-test t(54) = -2.06, p = 0.044，校正后 p = 0.177，Hedges' g = -0.543（95% CI [-1.1, -0.0378]）；bmi：Student's independent samples t-test t(54) = 0.963, p = 0.340，校正后 p = 0.68，Hedges' g = 0.254（95% CI [-0.282, 0.758]）；heart_rate：Student's independent samples t-test t(54) = 0.552, p = 0.583，校正后 p = 0.68，Hedges' g = 0.146（95% CI [-0.452, 0.655]）。在 α = 0.05 水平下，Holm 校正后达到统计学意义的结局：tnf。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). 5 outcome variables were tested (il6, tnf, crp, bmi, heart_rate). For each outcome, the appropriate independent-group test was chosen (Student t / Welch t / Mann-Whitney U / ANOVA / Welch ANOVA / Kruskal-Wallis); p-values were Holm-adjusted across outcomes to control multiplicity. Tests were two-sided with α = 0.05.",
+    "results_en": "il6: Student's independent samples t-test t(54) = -1.49, p = 0.141, adjusted p = 0.424, Hedges' g = -0.393 (95% CI [-0.904, 0.0931]); tnf: Welch's t-test t(45.8) = -5.45, p < 0.001, adjusted p = 9.69e-06, Hedges' g = -1.44 (95% CI [-2.17, -0.941]); crp: Student's independent samples t-test t(54) = -2.06, p = 0.044, adjusted p = 0.177, Hedges' g = -0.543 (95% CI [-1.1, -0.0378]); bmi: Student's independent samples t-test t(54) = 0.963, p = 0.340, adjusted p = 0.68, Hedges' g = 0.254 (95% CI [-0.282, 0.758]); heart_rate: Student's independent samples t-test t(54) = 0.552, p = 0.583, adjusted p = 0.68, Hedges' g = 0.146 (95% CI [-0.452, 0.655]). At α = 0.05, outcomes significant after Holm correction: tnf."
+  },
+  "traceability": {
+    "checked": 62,
+    "matched": 62,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

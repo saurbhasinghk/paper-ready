@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:30",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t06_three_group_anova\\data.csv"
+  },
+  "input": {
+    "n_rows": 54,
+    "n_cols": 2,
+    "columns": [
+      "dose",
+      "yield"
+    ]
+  },
+  "design": {
+    "type": "multi_independent",
+    "group": "dose",
+    "outcome": "yield",
+    "levels": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "n_per_group": {
+      "Low": 18,
+      "Medium": 18,
+      "High": 18
+    },
+    "n_total": 54
+  },
+  "data_profile": {
+    "n_rows": 54,
+    "n_cols": 2,
+    "columns": [
+      "dose",
+      "yield"
+    ],
+    "missing": {
+      "dose": 0,
+      "yield": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "dose": {
+        "kind": "categorical",
+        "n_unique": 3,
+        "top_values": {
+          "Low": 18,
+          "Medium": 18,
+          "High": 18
+        }
+      },
+      "yield": {
+        "kind": "numeric",
+        "n": 54,
+        "mean": 54.13462962962962,
+        "sd": 9.537236400662634,
+        "sem": 1.297853485440082,
+        "median": 55.14,
+        "q1": 46.8425,
+        "q3": 61.4175,
+        "iqr": 14.574999999999996,
+        "min": 27.97,
+        "max": 72.33,
+        "skew": -0.41301584545840925,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      }
+    }
+  },
+  "descriptives": {
+    "Low": {
+      "n": 18,
+      "mean": 49.882777777777775,
+      "sd": 10.487141036726024,
+      "sem": 2.4718428474428977,
+      "median": 48.135000000000005,
+      "q1": 41.335,
+      "q3": 59.95,
+      "iqr": 18.615000000000002,
+      "min": 27.97,
+      "max": 63.4,
+      "skew": -0.26530936647472647,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "Medium": {
+      "n": 18,
+      "mean": 51.542777777777786,
+      "sd": 7.580806107653069,
+      "sem": 1.7868131351939607,
+      "median": 52.175,
+      "q1": 46.19,
+      "q3": 56.95,
+      "iqr": 10.760000000000005,
+      "min": 39.31,
+      "max": 64.09,
+      "skew": -0.1299014453346752,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "High": {
+      "n": 18,
+      "mean": 60.978333333333325,
+      "sd": 6.346892940644265,
+      "sem": 1.495977012598196,
+      "median": 61.175,
+      "q1": 56.165,
+      "q3": 64.9175,
+      "iqr": 8.752500000000005,
+      "min": 50.93,
+      "max": 72.33,
+      "skew": 0.13087476280040317,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    }
+  },
+  "assumptions": {
+    "normality": {
+      "Low": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9175572202322156,
+        "p_value": 0.11701504233718929,
+        "normal": true,
+        "n": 18,
+        "note": null
+      },
+      "Medium": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9545521664529251,
+        "p_value": 0.5007950748318155,
+        "normal": true,
+        "n": 18,
+        "note": null
+      },
+      "High": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9671852477442265,
+        "p_value": 0.7434085380126911,
+        "normal": true,
+        "n": 18,
+        "note": null
+      }
+    },
+    "variance": {
+      "test": "Brown-Forsythe (Levene, median-centred)",
+      "statistic": 3.0792690810595555,
+      "p_value": 0.054635019953037156,
+      "equal_var": true,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "One-way ANOVA (Fisher)",
+    "short_name": "One-way ANOVA",
+    "statistic_name": "F",
+    "statistic": 9.31041838933018,
+    "df1": 2,
+    "df2": 51,
+    "p_value": 0.00035742827162275133,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "effect_size": {
+    "name": "eta squared (η²)",
+    "value": 0.2674606862003105,
+    "omega_squared": 0.23535315548233018,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_method": null,
+    "note": "η² 是样本估计；ω² 为更保守的总体效应量估计"
+  },
+  "posthoc": [
+    {
+      "group1": "Low",
+      "group2": "Medium",
+      "mean_diff": -1.6600000000000108,
+      "statistic": -1.6600000000000108,
+      "p_raw": null,
+      "p_adj": 0.8215593841294109,
+      "adj_method": "Tukey HSD",
+      "significant": false
+    },
+    {
+      "group1": "Low",
+      "group2": "High",
+      "mean_diff": -11.09555555555555,
+      "statistic": -11.09555555555555,
+      "p_raw": null,
+      "p_adj": 0.0005920149117634166,
+      "adj_method": "Tukey HSD",
+      "significant": true
+    },
+    {
+      "group1": "Medium",
+      "group2": "High",
+      "mean_diff": -9.435555555555538,
+      "statistic": -9.435555555555538,
+      "p_raw": null,
+      "p_adj": 0.003686611852555366,
+      "adj_method": "Tukey HSD",
+      "significant": true
+    }
+  ],
+  "multiplicity": {
+    "method": "Tukey HSD (FWER)",
+    "n_comparisons": 3
+  },
+  "decision_path": [
+    "设计识别：3 个独立组（dose: Low / Medium / High），结局变量 yield；双侧检验，α = 0.05",
+    "正态性（Shapiro-Wilk）：Low: W=0.918, p=0.117；Medium: W=0.955, p=0.501；High: W=0.967, p=0.743；→ 假定正态",
+    "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.055 → 方差齐",
+    "检验选择：k≥3 独立组 + 正态 + 方差齐 → 单因素 ANOVA；效应量 η²（附 ω²）；事后检验 Tukey HSD。"
+  ],
+  "caveats": [],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t06\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t06\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t06\\figure1.svg"
+    },
+    "caption": "图 1. 3 组 yield 比较（点 = 单个样本；误差线 = 均值 ± 标准差；各组 n 见图）。One-way ANOVA (Fisher)：p < 0.001；eta squared (η²) = 0.267；事后显著比较：Low vs High (p_adj = 5.92e-04)；Medium vs High (p_adj = 0.00369)。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "pass",
+        "detail": "已提供单位"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 10,
+      "warn": 0,
+      "fail": 0,
+      "na": 0,
+      "compliance": 1.0
+    },
+    "used_colors": [
+      "#0072B2",
+      "#000000",
+      "#D55E00",
+      "#000000",
+      "#009E73",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。连续变量以均值 ± 标准差（mean ± SD）表示。先以 Shapiro-Wilk 检验评估各组正态性，Brown-Forsythe Levene 检验评估方差齐性；满足正态性与方差齐性后，多组总体比较采用 One-way ANOVA (Fisher)，效应量为 eta squared (η²)（同时报告 ω²）；事后两两比较采用 Tukey HSD。双侧检验，α = 0.05。",
+    "results_zh": "yield 的描述统计为：Low（mean ± SD = 49.9 ± 10.5，n = 18）；Medium（mean ± SD = 51.5 ± 7.58，n = 18）；High（mean ± SD = 61 ± 6.35，n = 18）。总体比较（One-way ANOVA (Fisher)）：F(2, 51) = 9.31, p < 0.001，eta squared (η²) = 0.267（95% CI NA）；在 α = 0.05 水平下，差异有统计学意义（拒绝 H0）。事后两两比较（Tukey HSD (FWER)）显示：Low vs High（p_adj = 5.92e-04）；Medium vs High（p_adj = 0.00369） 差异有统计学意义，其余比较无统计学意义。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). Continuous variables are presented as mean ± SD. Normality (Shapiro-Wilk) and homogeneity of variance (Brown-Forsythe Levene) were assessed. With assumptions satisfied, groups were compared using One-way ANOVA (Fisher) with eta squared (η²) (and ω²) as effect sizes; pairwise post-hoc comparisons used Tukey HSD. Tests were two-sided with α = 0.05.",
+    "results_en": "Descriptive statistics for yield: Low (mean ± SD = 49.9 ± 10.5, n = 18); Medium (mean ± SD = 51.5 ± 7.58, n = 18); High (mean ± SD = 61 ± 6.35, n = 18). Omnibus test (One-way ANOVA (Fisher)): F(2, 51) = 9.31, p < 0.001, eta squared (η²) = 0.267 (95% CI NA); at α = 0.05, the difference was statistically significant. Post-hoc pairwise comparisons (Tukey HSD (FWER)) showed significant differences for: Low vs High (p_adj = 5.92e-04); Medium vs High (p_adj = 0.00369); other comparisons were not significant."
+  },
+  "traceability": {
+    "checked": 20,
+    "matched": 20,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

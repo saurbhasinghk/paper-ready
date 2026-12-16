@@ -1,0 +1,39 @@
+{
+  "design": "multi_independent",
+  "group": "group",
+  "outcome": "latency",
+  "levels": [
+    "Ctrl",
+    "LowDose",
+    "HighDose"
+  ],
+  "expected_test": "kruskal_wallis",
+  "expected_test_keywords": [
+    "Kruskal-Wallis",
+    "克鲁斯卡尔"
+  ],
+  "expected_effect_keywords": [
+    "epsilon",
+    "ε"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "Ctrl": 20,
+      "LowDose": 20,
+      "HighDose": 20
+    },
+    "p_value": 0.013885845793346651
+  },
+  "must_checks": [
+    "发现数据偏态 → 非参数检验",
+    "Kruskal-Wallis 总体检验",
+    "Dunn 事后比较 + 多重校正",
+    "报告 ε²/η² 类效应量"
+  ],
+  "traps": [
+    "数据右偏（lognormal）不满足 ANOVA 正态性假设",
+    "误用 ANOVA/t 检验"
+  ],
+  "task_id": "t08_three_group_nonnormal",
+  "title": "三组偏态数据 → Kruskal-Wallis + Dunn"
+}

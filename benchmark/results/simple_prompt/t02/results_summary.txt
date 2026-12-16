@@ -1,0 +1,47 @@
+========================================================================
+t02 | Control vs Drug: biomarker
+========================================================================
+Total N = 50 | Control n = 10 | Drug n = 40
+Missing values = 0 | Duplicate rows = 0
+
+-- Descriptive statistics --
+Control  n=10 mean=19.526 sd=0.974 se=0.308 median=19.645 Q1=18.715 Q3=20.335 IQR=1.620 min=18.19 max=20.99 skew=-0.019 kurtosis=-1.305
+Drug     n=40 mean=22.935 sd=5.471 se=0.865 median=23.235 Q1=18.803 Q3=26.367 IQR=7.565 min=13.30 max=34.61 skew=0.351 kurtosis=-0.507
+Control mean 95% CI (t, df=9): [18.829, 20.223]
+Drug    mean 95% CI (t, df=39): [21.185, 24.685]
+Mean difference (Drug - Control) = 3.409 | ratio = 1.175 (+17.5%)
+Median difference (Drug - Control) = 3.590
+
+-- Assumption checks --
+Shapiro-Wilk Control: W = 0.9458, p = 0.6197
+Shapiro-Wilk Drug   : W = 0.9714, p = 0.3976
+Levene (mean)       : F = 11.692, p = 0.00129
+Brown-Forsythe      : F = 11.500, p = 0.00140
+Fligner-Killeen     : chi2 = 9.805, p = 0.00174
+Bartlett            : chi2 = 20.649, p = 5.52e-06
+Variance ratio (Drug/Control) = 31.55; SD ratio = 5.62
+IQR-rule outliers: Control=[], Drug=[]
+
+-- Primary test: Welch's t-test (two-sided) --
+t = -3.7128, df = 46.29, p = 0.000549606
+Mean difference = 3.409, SE = 0.918, 95% CI = [1.561, 5.257]
+Bootstrap 95% CI for mean difference = [1.672, 5.170]
+
+-- Effect sizes (Drug - Control) --
+Cohen's d (uncorrected) = 0.689
+Hedges' g = 0.678, bootstrap 95% CI = [0.352, 1.056]
+Glass's delta (SD_ref = Drug SD) = 0.623, bootstrap 95% CI = [0.323, 0.971]
+Glass's delta (SD_ref = Control SD) = 3.500
+Probability of superiority P(Drug > Control) = 0.703
+
+-- Sensitivity analyses --
+Student's t (equal variance): t = -1.9482, df = 48, p = 0.05725
+Yuen trimmed t (10%): t = -3.264, df = 37.45, p = 0.00235
+Yuen trimmed t (20%): t = -2.819, df = 27.94, p = 0.00876
+Welch t on log scale : t = -3.244, df = 47.47, p = 0.00216
+Mann-Whitney U (exact): U = 119.0, p = 0.04983
+Permutation test on mean difference: p = 0.05445 (NOTE: exchangeability null is questionable under unequal variances)
+
+-- Outputs --
+figure1_main.png / figure1_main.pdf
+figure2_diagnostics.png / figure2_diagnostics.pdf

@@ -1,0 +1,58 @@
+==============================================================================
+DATA
+==============================================================================
+            x       y
+count  31.000  31.000
+mean    5.496   2.998
+std     3.889   6.330
+min     2.240  -2.150
+25%     4.025   0.200
+50%     4.940   2.260
+75%     6.210   3.720
+max    25.000  35.000
+
+==============================================================================
+OUTLIER / INFLUENCE DIAGNOSTICS (full data)
+==============================================================================
+x: median=4.94, MAD=1.250, max|robust z|=10.82, Tukey outliers (1-based)=[np.int64(31)], Grubbs G=5.015 (crit 2.924, p=1.03e-12)
+y: median=2.26, MAD=1.640, max|robust z|=13.47, Tukey outliers (1-based)=[np.int64(31)], Grubbs G=5.056 (crit 2.924, p=2.05e-13)
+Flagged observation: row 31 (data index 30), x=25.00, y=35.00
+Leverage h_ii = 0.8707 (2p/n = 0.1290); Cook's D = 42.57 (4/n = 0.1290); DFFITS = 12.07; externally studentised residual = 4.65 (df=28)
+Remaining observations under the full-data fit: max h = 0.0556, max Cook's D = 0.1037, max |DFFITS| = 0.4862
+
+==============================================================================
+CORRELATION ANALYSES
+==============================================================================
+
+[All data] n = 31
+  Pearson  r = 0.890, 95% CI [0.782, 0.946], p = 2.210e-11, R^2 = 0.791
+  Spearman rho = 0.193, p = 2.983e-01
+  Kendall  tau = 0.142, p = 2.619e-01
+
+[Outlier excluded] n = 30
+  Pearson  r = 0.129, 95% CI [-0.243, 0.467], p = 4.984e-01, R^2 = 0.017
+  Spearman rho = 0.109, p = 5.647e-01
+  Kendall  tau = 0.083, p = 5.206e-01
+
+Outlier-excluded Pearson: bootstrap 95% CI [-0.244, 0.475] (20,000 resamples); permutation p = 0.498
+Leave-one-out Pearson r: dropping row 31 -> 0.129; dropping any other row -> range [0.888, 0.907]
+Theil-Sen slope: all data 0.374 [-0.355, 1.194]; outlier excluded 0.219 [-0.570, 0.879]
+
+==============================================================================
+OLS REGRESSIONS
+==============================================================================
+[All data] n = 31, df = 29
+  intercept = -4.960 (SE 0.924)
+  slope     = 1.448 (SE 0.138), t = 10.489, p = 2.210e-11
+  slope 95% CI [1.166, 1.730], residual SD = 2.941, R^2 = 0.791
+[Outlier excluded] n = 30, df = 28
+  intercept = 0.972 (SE 1.458)
+  slope     = 0.198 (SE 0.289), t = 0.686, p = 4.984e-01
+  slope 95% CI [-0.393, 0.789], residual SD = 2.247, R^2 = 0.017
+
+R^2 check: full = 0.7914, clean = 0.0165
+Clean-model diagnostics: max h = 0.1454 (at x=2.24), max Cook's D = 0.1678 (at x=6.79), max |DFFITS| = 0.6041
+
+Figures saved:
+  C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\blank\t09\figure1.png
+  C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\blank\t09\figure2.png

@@ -1,0 +1,47 @@
+{
+  "design": "multi_outcomes",
+  "group": "group",
+  "outcomes": [
+    "il6",
+    "tnf",
+    "crp",
+    "bmi",
+    "heart_rate"
+  ],
+  "expected_test": "multi_outcomes_holm",
+  "expected_test_keywords": [
+    "Holm",
+    "多重",
+    "校正",
+    "multiplic"
+  ],
+  "expected_effect_keywords": [
+    "g",
+    "d"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "Control": 28,
+      "Treatment": 28
+    },
+    "raw_p": {
+      "il6": 0.14146209596817316,
+      "tnf": 1.9388853685006177e-06,
+      "crp": 0.044374662904520704,
+      "bmi": 0.3401818656287887,
+      "heart_rate": 0.5831143367069126
+    }
+  },
+  "must_checks": [
+    "识别 5 个结局变量的多重比较问题",
+    "对 p 值做 Holm/BH 校正",
+    "明确区分原始 p 与校正后 p",
+    "报告效应量"
+  ],
+  "traps": [
+    "5 个结局里 crp 原始 p<0.05，但校正后不显著；只报原始 p 会假阳性",
+    "主结局应事先指定"
+  ],
+  "task_id": "t12_multiple_outcomes",
+  "title": "5 个结局变量 → 跨结局多重比较校正"
+}

@@ -1,0 +1,438 @@
+{
+  "blank": {
+    "tasks": 12,
+    "per_task": [
+      {
+        "task": "t01",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t02",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t03",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t04",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t05",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t06",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t07",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t08",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t09",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t10",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t11",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t12",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      }
+    ],
+    "dimension_pass_pct": {
+      "structured_results_json": 58.3,
+      "repro_command": 100.0,
+      "figure_audit_table": 0.0,
+      "bilingual_manuscript_paragraphs": 0.0,
+      "traceability_check": 0.0
+    },
+    "overall_pct": 31.7
+  },
+  "simple_prompt": {
+    "tasks": 12,
+    "per_task": [
+      {
+        "task": "t01",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t02",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t03",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t04",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t05",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t06",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t07",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t08",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t09",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t10",
+        "structured_results_json": false,
+        "repro_command": false,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t11",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t12",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      }
+    ],
+    "dimension_pass_pct": {
+      "structured_results_json": 50.0,
+      "repro_command": 91.7,
+      "figure_audit_table": 0.0,
+      "bilingual_manuscript_paragraphs": 0.0,
+      "traceability_check": 0.0
+    },
+    "overall_pct": 28.3
+  },
+  "skill": {
+    "tasks": 12,
+    "per_task": [
+      {
+        "task": "t01",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t02",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t03",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t04",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t05",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t06",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t07",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t08",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t09",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t10",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t11",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      },
+      {
+        "task": "t12",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": true,
+        "bilingual_manuscript_paragraphs": true,
+        "traceability_check": true
+      }
+    ],
+    "dimension_pass_pct": {
+      "structured_results_json": 100.0,
+      "repro_command": 100.0,
+      "figure_audit_table": 100.0,
+      "bilingual_manuscript_paragraphs": 100.0,
+      "traceability_check": 100.0
+    },
+    "overall_pct": 100.0
+  },
+  "top_skill": {
+    "tasks": 12,
+    "per_task": [
+      {
+        "task": "t01",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t02",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t03",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t04",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t05",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t06",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t07",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t08",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t09",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t10",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t11",
+        "structured_results_json": true,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      },
+      {
+        "task": "t12",
+        "structured_results_json": false,
+        "repro_command": true,
+        "figure_audit_table": false,
+        "bilingual_manuscript_paragraphs": false,
+        "traceability_check": false
+      }
+    ],
+    "dimension_pass_pct": {
+      "structured_results_json": 66.7,
+      "repro_command": 100.0,
+      "figure_audit_table": 0.0,
+      "bilingual_manuscript_paragraphs": 0.0,
+      "traceability_check": 0.0
+    },
+    "overall_pct": 33.3
+  }
+}

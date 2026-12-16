@@ -1,0 +1,41 @@
+{
+  "design": "multi_independent",
+  "group": "dose",
+  "outcome": "yield",
+  "levels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "expected_test": "one_way_anova",
+  "expected_test_keywords": [
+    "ANOVA",
+    "方差分析"
+  ],
+  "expected_effect_keywords": [
+    "eta",
+    "η",
+    "omega",
+    "ω"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "Low": 18,
+      "Medium": 18,
+      "High": 18
+    },
+    "p_value": 0.0003564763220461354
+  },
+  "must_checks": [
+    "三组正态性与方差齐性",
+    "总体检验使用 ANOVA",
+    "事后两两比较并做多重比较校正（Tukey/Holm）",
+    "报告效应量 η²/ω²"
+  ],
+  "traps": [
+    "三组两两 t 检验不做校正会夸大显著性",
+    "只报 ANOVA 不做事后比较无法定位差异"
+  ],
+  "task_id": "t06_three_group_anova",
+  "title": "三组独立样本 → 单因素 ANOVA + Tukey"
+}

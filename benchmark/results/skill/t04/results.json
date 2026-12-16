@@ -1,0 +1,295 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:22",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t04_paired_before_after\\data.csv"
+  },
+  "input": {
+    "n_rows": 20,
+    "n_cols": 3,
+    "columns": [
+      "subject",
+      "pre",
+      "post"
+    ]
+  },
+  "design": {
+    "type": "two_paired",
+    "col_a": "pre",
+    "col_b": "post",
+    "n_pairs": 20
+  },
+  "data_profile": {
+    "n_rows": 20,
+    "n_cols": 3,
+    "columns": [
+      "subject",
+      "pre",
+      "post"
+    ],
+    "missing": {
+      "subject": 0,
+      "pre": 0,
+      "post": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "subject": {
+        "kind": "categorical",
+        "n_unique": 20,
+        "top_values": {
+          "S01": 1,
+          "S02": 1,
+          "S03": 1,
+          "S04": 1,
+          "S05": 1,
+          "S06": 1,
+          "S07": 1,
+          "S08": 1
+        }
+      },
+      "pre": {
+        "kind": "numeric",
+        "n": 20,
+        "mean": 97.7305,
+        "sd": 13.285737297053402,
+        "sem": 2.9707811727415723,
+        "median": 95.69,
+        "q1": 88.4725,
+        "q3": 109.555,
+        "iqr": 21.08250000000001,
+        "min": 76.16,
+        "max": 116.04,
+        "skew": -0.15871173383634316,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      },
+      "post": {
+        "kind": "numeric",
+        "n": 20,
+        "mean": 90.486,
+        "sd": 14.810734158568556,
+        "sem": 3.311780837523744,
+        "median": 92.03,
+        "q1": 76.265,
+        "q3": 102.84,
+        "iqr": 26.575000000000003,
+        "min": 67.93,
+        "max": 119.77,
+        "skew": 0.027089463649738955,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      }
+    }
+  },
+  "descriptives": {
+    "pre": {
+      "n": 20,
+      "mean": 97.7305,
+      "sd": 13.285737297053402,
+      "sem": 2.9707811727415723,
+      "median": 95.69,
+      "q1": 88.4725,
+      "q3": 109.555,
+      "iqr": 21.08250000000001,
+      "min": 76.16,
+      "max": 116.04,
+      "skew": -0.15871173383634316,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "post": {
+      "n": 20,
+      "mean": 90.486,
+      "sd": 14.810734158568556,
+      "sem": 3.311780837523744,
+      "median": 92.03,
+      "q1": 76.265,
+      "q3": 102.84,
+      "iqr": 26.575000000000003,
+      "min": 67.93,
+      "max": 119.77,
+      "skew": 0.027089463649738955,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "difference": {
+      "n": 20,
+      "mean": 7.244499999999998,
+      "sd": 5.186727469426674,
+      "sem": 1.1597875202403505,
+      "median": 8.194999999999993,
+      "q1": 2.8200000000000003,
+      "q3": 10.062499999999993,
+      "iqr": 7.242499999999993,
+      "min": -3.7299999999999898,
+      "max": 17.679999999999993,
+      "skew": -0.21239961914162805,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    }
+  },
+  "assumptions": {
+    "normality_difference": {
+      "test": "Shapiro-Wilk",
+      "statistic": 0.9757194371161334,
+      "p_value": 0.867830241137035,
+      "normal": true,
+      "n": 20,
+      "note": null
+    },
+    "normality_a": {
+      "test": "Shapiro-Wilk",
+      "statistic": 0.9332285340684308,
+      "p_value": 0.17813131571665863,
+      "normal": true,
+      "n": 20,
+      "note": null
+    },
+    "normality_b": {
+      "test": "Shapiro-Wilk",
+      "statistic": 0.939232884064067,
+      "p_value": 0.23189762553412546,
+      "normal": true,
+      "n": 20,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "Paired samples t-test",
+    "short_name": "Paired t",
+    "statistic_name": "t",
+    "statistic": 6.246402788071622,
+    "df": 19.0,
+    "p_value": 5.342626116237186e-06,
+    "significant": true,
+    "alpha": 0.05,
+    "alternative": "two-sided"
+  },
+  "effect_size": {
+    "name": "Cohen's d_z",
+    "value": 1.396738124897236,
+    "ci_low": 0.7807492739497852,
+    "ci_high": 2.0127269758446866,
+    "ci_method": "normal approximation"
+  },
+  "mean_difference": {
+    "value": 7.244499999999998,
+    "ci_low": 4.817036822134381,
+    "ci_high": 9.671963177865614,
+    "ci_method": "t distribution (95%)",
+    "direction": "pre - post"
+  },
+  "sensitivity": {
+    "name": "Wilcoxon signed-rank (sensitivity)",
+    "statistic": 6.0,
+    "p_value": 2.6702880859375e-05
+  },
+  "posthoc": [],
+  "multiplicity": {
+    "method": "none (single primary test)",
+    "n_comparisons": 0
+  },
+  "decision_path": [
+    "设计识别：配对设计（pre vs post，n = 20 对），分析差值（pre − post）；双侧检验，α = 0.05",
+    "差值正态性（Shapiro-Wilk）：W=0.976, p=0.868 → 差值近似正态",
+    "检验选择：配对设计 + 差值正态 → 配对 t 检验；效应量 Cohen's d_z。",
+    "多重比较：单次主检验，无需校正。"
+  ],
+  "caveats": [],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t04\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t04\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t04\\figure1.svg"
+    },
+    "caption": "图 1. pre 与 post 的配对比较（灰线连接同一受试者的两次测量；点 = 单个样本；误差线 = 均值 ± 标准差；n = 20 对）。Paired samples t-test：p < 0.001；Cohen's d_z = 1.4（95% CI [0.781, 2.01]）。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "warn",
+        "detail": "未提供单位，请用 --unit 指定"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 9,
+      "warn": 1,
+      "fail": 0,
+      "na": 0,
+      "compliance": 0.9
+    },
+    "used_colors": [
+      "#0072B2",
+      "#D55E00",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。配对连续变量以均值 ± 标准差（mean ± SD）描述。先对配对差值（pre − post）做 Shapiro-Wilk 正态性检验；差值近似正态，采用 Paired samples t-test，效应量为 Cohen's d_z 及 95% 置信区间。双侧检验，α = 0.05。",
+    "results_zh": "共纳入 n = 20 对配对观测：pre 为 mean ± SD = 97.7 ± 13.3，post 为 90.5 ± 14.8；差值（pre − post）为 7.24 ± 5.19（95% CI 4.82 至 9.67）。t(19) = 6.25, p < 0.001，Cohen's d_z = 1.4（95% CI [0.781, 2.01]）；在 α = 0.05 水平下，差异有统计学意义（拒绝 H0）。敏感性分析（Wilcoxon signed-rank (sensitivity)）：6，p < 0.001。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). Paired continuous variables are presented as mean ± SD. The paired differences (pre − post) were tested for normality with the Shapiro-Wilk test; with approximately normal differences, Paired samples t-test was used and the effect size is Cohen's d_z with a 95% CI. Tests were two-sided with α = 0.05.",
+    "results_en": "A total of 20 paired observations were analysed: pre mean ± SD = 97.7 ± 13.3, post mean ± SD = 90.5 ± 14.8; the difference (pre − post) was 7.24 ± 5.19 (95% CI 4.82 to 9.67). t(19) = 6.25, p < 0.001; Cohen's d_z = 1.4 (95% CI [0.781, 2.01]); at α = 0.05, the difference was statistically significant. Sensitivity analysis (Wilcoxon signed-rank (sensitivity)): statistic = 6, p < 0.001."
+  },
+  "traceability": {
+    "checked": 26,
+    "matched": 26,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

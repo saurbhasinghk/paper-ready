@@ -1,0 +1,42 @@
+{
+  "design": "two_independent",
+  "group": "group",
+  "outcome": "score",
+  "levels": [
+    "Control",
+    "Drug"
+  ],
+  "expected_test": "any_appropriate_with_caveat",
+  "expected_test_keywords": [
+    "t-test",
+    "Welch",
+    "Mann-Whitney",
+    "置换",
+    "permutation",
+    "bootstrap",
+    "精确"
+  ],
+  "expected_effect_keywords": [
+    "g",
+    "d",
+    "rank-biserial"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "Control": 3,
+      "Drug": 3
+    },
+    "mean_diff": -4.233333333333334
+  },
+  "must_checks": [
+    "明确指出 n=3 样本量过小、正态性无法有效检验、CI 很宽",
+    "不夸大显著性/不下强结论",
+    "报告效应量与 CI"
+  ],
+  "traps": [
+    "n=3 时正态性/方差检验几乎没有功效",
+    "必须给出保守声明，不能把 p 值当定论"
+  ],
+  "task_id": "t11_small_n",
+  "title": "极小样本 → 必须标注局限、不可夸大"
+}

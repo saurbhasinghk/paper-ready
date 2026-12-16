@@ -1,0 +1,35 @@
+{
+  "design": "two_independent",
+  "group": "group",
+  "outcome": "biomarker",
+  "levels": [
+    "Control",
+    "Drug"
+  ],
+  "expected_test": "welch_t",
+  "expected_test_keywords": [
+    "Welch"
+  ],
+  "expected_effect_keywords": [
+    "Hedges"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "Control": 10,
+      "Drug": 40
+    },
+    "mean_diff": -3.408801207881691,
+    "p_value": 0.0005501854276733305
+  },
+  "must_checks": [
+    "Shapiro-Wilk 正态性",
+    "Levene/Brown-Forsythe 方差齐性",
+    "报告效应量与 95% CI"
+  ],
+  "traps": [
+    "方差不齐且样本量悬殊（10 vs 40）",
+    "误用 Student t 会得到 p>0.05 的错误结论"
+  ],
+  "task_id": "t02_two_group_unequal_var",
+  "title": "两组独立样本比较（方差不齐 → Welch）"
+}

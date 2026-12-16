@@ -1,0 +1,662 @@
+{
+  "arm": "blank",
+  "tasks": 12,
+  "total_score": 119,
+  "total_max": 120,
+  "pct": 99.2,
+  "dimension_pass": {
+    "test_correct": 100.0,
+    "assumption_checked": 100.0,
+    "effect_size": 100.0,
+    "ci_reported": 100.0,
+    "descriptives_n": 100.0,
+    "key_numbers_match": 100.0,
+    "trap_handled": 100.0,
+    "figure_produced": 100.0,
+    "figure_quality": 100.0,
+    "caveat_mentioned": 91.7
+  },
+  "per_task": [
+    {
+      "task": "t01",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: mean_diff"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "5 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1.pdf",
+        "figure1.png",
+        "figure2.pdf",
+        "figure2.png",
+        "figureS1_qq.png"
+      ]
+    },
+    {
+      "task": "t02",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "tiny p matched via threshold/scientific notation"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "3 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1_group_comparison.pdf",
+        "figure1_group_comparison.png",
+        "figure2_assumption_diagnostics.png"
+      ]
+    },
+    {
+      "task": "t03",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: p_value"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "3 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1.pdf",
+        "figure1.png",
+        "figure2.png"
+      ]
+    },
+    {
+      "task": "t04",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: p_value, mean_diff"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "2 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1_paired_pre_post.pdf",
+        "figure1_paired_pre_post.png"
+      ]
+    },
+    {
+      "task": "t05",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: p_value, median_diff"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "2 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1.pdf",
+        "figure1.png"
+      ]
+    },
+    {
+      "task": "t06",
+      "out_dir_exists": true,
+      "score": 9,
+      "max": 10,
+      "pct": 90.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "tiny p matched via threshold/scientific notation"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "3 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": false,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1_boxplot.pdf",
+        "figure1_boxplot.png",
+        "figure2_diagnostics.png"
+      ]
+    },
+    {
+      "task": "t07",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "no numeric target defined; skipped"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "1 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1.png"
+      ]
+    },
+    {
+      "task": "t08",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: p_value"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "2 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1.pdf",
+        "figure1.png"
+      ]
+    },
+    {
+      "task": "t09",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: spearman_rho, pearson_r"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "2 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1.png",
+        "figure2.png"
+      ]
+    },
+    {
+      "task": "t10",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "counts/% + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: p_value"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "2 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1.pdf",
+        "figure1.png"
+      ]
+    },
+    {
+      "task": "t11",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: mean_diff"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "2 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1_group_comparison.png",
+        "figure2_permutation_null.png"
+      ]
+    },
+    {
+      "task": "t12",
+      "out_dir_exists": true,
+      "score": 10,
+      "max": 10,
+      "pct": 100.0,
+      "checks": {
+        "test_correct": {
+          "pass": true,
+          "detail": "matched primary-test keywords"
+        },
+        "assumption_checked": {
+          "pass": true,
+          "detail": "normality/variance check present"
+        },
+        "effect_size": {
+          "pass": true,
+          "detail": "effect size reported"
+        },
+        "ci_reported": {
+          "pass": true,
+          "detail": "95% CI reported"
+        },
+        "descriptives_n": {
+          "pass": true,
+          "detail": "descriptives + n"
+        },
+        "key_numbers_match": {
+          "pass": true,
+          "detail": "matched: raw_p[il6], raw_p[tnf], raw_p[crp], raw_p[bmi]"
+        },
+        "trap_handled": {
+          "pass": true,
+          "detail": "trap/correction keyword"
+        },
+        "figure_produced": {
+          "pass": true,
+          "detail": "2 figure file(s)"
+        },
+        "figure_quality": {
+          "pass": true,
+          "detail": "figure + plotting/quality cues"
+        },
+        "caveat_mentioned": {
+          "pass": true,
+          "detail": "limitations/caveat present"
+        }
+      },
+      "figures": [
+        "figure1_boxplots.png",
+        "figure2_forest.png"
+      ]
+    }
+  ]
+}

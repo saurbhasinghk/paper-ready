@@ -1,0 +1,131 @@
+{
+  "data": {
+    "file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t04_paired_before_after\\data.csv",
+    "n_rows": 20,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "alpha": 0.05,
+  "descriptives": {
+    "pre": {
+      "n": 20,
+      "mean": 97.7305,
+      "sd": 13.285737297053402,
+      "se": 2.9707811727415723,
+      "ci95_mean": [
+        91.51258354506857,
+        103.94841645493145
+      ],
+      "median": 95.69,
+      "q1": 88.4725,
+      "q3": 109.555,
+      "iqr": 21.08250000000001,
+      "min": 76.16,
+      "max": 116.04
+    },
+    "post": {
+      "n": 20,
+      "mean": 90.486,
+      "sd": 14.810734158568556,
+      "se": 3.311780837523744,
+      "ci95_mean": [
+        83.55436304413432,
+        97.41763695586569
+      ],
+      "median": 92.03,
+      "q1": 76.265,
+      "q3": 102.84,
+      "iqr": 26.575000000000003,
+      "min": 67.93,
+      "max": 119.77
+    },
+    "change_post_minus_pre": {
+      "n": 20,
+      "mean": -7.244499999999998,
+      "sd": 5.186727469426674,
+      "se": 1.1597875202403505,
+      "ci95_mean": [
+        -9.671963177865614,
+        -4.817036822134381
+      ],
+      "median": -8.194999999999993,
+      "q1": -10.062499999999993,
+      "q3": -2.8200000000000003,
+      "iqr": 7.242499999999993,
+      "min": -17.679999999999993,
+      "max": 3.7299999999999898
+    }
+  },
+  "assumptions": {
+    "shapiro_wilk_differences": {
+      "W": 0.9757194371161338,
+      "p": 0.8678302411370424
+    },
+    "shapiro_wilk_pre": {
+      "W": 0.9332285340684308,
+      "p": 0.17813131571665863
+    },
+    "shapiro_wilk_post": {
+      "W": 0.939232884064067,
+      "p": 0.23189762553412546
+    },
+    "skewness_differences": 0.21239961914162805,
+    "kurtosis_differences": -0.002689690112209764,
+    "max_abs_z_differences": 2.1158813654061293,
+    "iqr_outliers": [],
+    "z_gt_2.5_outliers": [],
+    "n_decreased": 19,
+    "n_increased": 1,
+    "n_unchanged": 0
+  },
+  "primary": {
+    "test": "paired-samples t-test (two-sided), post - pre",
+    "t": -6.246402788071622,
+    "df": 19,
+    "p": 5.342626116237186e-06,
+    "mean_difference": -7.244499999999998,
+    "sd_difference": 5.186727469426674,
+    "se_difference": 1.1597875202403505,
+    "ci95_mean_difference": [
+      -9.671963177865614,
+      -4.817036822134381
+    ],
+    "cohens_dz": -1.396738124897236,
+    "cohens_dz_ci95": [
+      -2.0091432544557852,
+      -0.7658721844068386
+    ],
+    "cohens_dav": -0.5149295949209975
+  },
+  "sensitivity": {
+    "wilcoxon_signed_rank_exact": {
+      "W_plus": 6.0,
+      "p": 2.6702880859375e-05,
+      "rank_biserial_r": -0.9428571428571428
+    },
+    "exact_sign_flip_permutation": {
+      "p_two_sided": 2.86102294921875e-05,
+      "n_patterns": 1048576
+    },
+    "minimum_detectable_dz_80pct_power": 0.6604416546231696,
+    "power_for_observed_dz_not_reported": "observed power is circular and omitted"
+  },
+  "exploratory": {
+    "pearson_pre_vs_change": {
+      "r": 0.11569442002610149,
+      "p": 0.6271638714996517
+    },
+    "pearson_pre_vs_post": {
+      "r": 0.9375506017997574,
+      "p": 1.0923644909158764e-09
+    },
+    "mean_percent_change": -7.624473713610175
+  },
+  "software": {
+    "python": "3.13.11 (D:/Miniconda/python.exe)",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8"
+  }
+}

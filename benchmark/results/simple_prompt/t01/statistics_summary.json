@@ -1,0 +1,136 @@
+{
+  "data": {
+    "n_total": 60,
+    "n_Control": 30,
+    "n_Treated": 30,
+    "missing_values": 0
+  },
+  "descriptive": {
+    "Control": {
+      "n": 30,
+      "mean": 51.152,
+      "sd": 12.232762509780432,
+      "se": 2.233386655736751,
+      "ci95_low": 46.58421140934357,
+      "ci95_high": 55.719788590656435,
+      "median": 51.84,
+      "q1": 42.3125,
+      "q3": 59.3425,
+      "iqr": 17.03,
+      "min": 25.46,
+      "max": 81.26,
+      "skewness": -0.06834561296311543,
+      "kurtosis_excess": 0.3033059442128616
+    },
+    "Treated": {
+      "n": 30,
+      "mean": 57.641333333333336,
+      "sd": 10.135581480804296,
+      "se": 1.8504955368227092,
+      "ci95_low": 53.85664500878926,
+      "ci95_high": 61.42602165787741,
+      "median": 54.989999999999995,
+      "q1": 51.6125,
+      "q3": 66.41,
+      "iqr": 14.7975,
+      "min": 42.05,
+      "max": 87.81,
+      "skewness": 0.8933696125889499,
+      "kurtosis_excess": 1.1616160153232684
+    }
+  },
+  "assumptions": {
+    "shapiro_wilk": {
+      "Control": {
+        "W": 0.9801663359447763,
+        "p": 0.8299607289434725
+      },
+      "Treated": {
+        "W": 0.9379548394731906,
+        "p": 0.08013262182956686
+      }
+    },
+    "levene_mean": {
+      "W": 0.8653200328833897,
+      "p": 0.3561098975088155
+    },
+    "brown_forsythe": {
+      "W": 0.9641224831435364,
+      "p": 0.330228632074666
+    },
+    "variance_ratio_Control_over_Treated": 1.4566383841915789,
+    "variance_F_test": {
+      "F": 1.4566383841915789,
+      "df1": 29,
+      "df2": 29,
+      "p": 0.3167481659515599
+    },
+    "iqr_outliers": {
+      "Control": [],
+      "Treated": []
+    },
+    "normality_satisfied_alpha_0.05": true,
+    "equal_variance_satisfied_alpha_0.05": true
+  },
+  "chosen_test": "Student's independent-samples t-test (two-sided)",
+  "primary_test": {
+    "test": "Student's independent-samples t-test (two-sided)",
+    "direction": "Treated - Control",
+    "n_Control": 30,
+    "n_Treated": 30,
+    "mean_difference": 6.4893333333333345,
+    "se_difference": 2.9004050899527387,
+    "t": 2.2373886171324697,
+    "df": 58.0,
+    "p": 0.029117873367151964,
+    "ci95": [
+      0.6835417536711024,
+      12.295124912995567
+    ],
+    "pooled_sd": 11.233220610642183
+  },
+  "effect_sizes": {
+    "cohens_d": 0.5776912568765398,
+    "cohens_d_ci95": [
+      0.05848662810553713,
+      1.0921227582000919
+    ],
+    "hedges_g": 0.5701887730210002,
+    "common_language_probability_Treated_gt_Control": 0.6422222222222222
+  },
+  "sensitivity": {
+    "welch_t": {
+      "t": 2.2373886171324693,
+      "df": 56.06296087248995,
+      "p": 0.02925367473518611,
+      "ci95": [
+        0.6792677444613133,
+        12.299398922205356
+      ]
+    },
+    "mann_whitney": {
+      "U_Treated": 578.0,
+      "p": 0.0594279151689524,
+      "rank_biserial": 0.2844444444444445
+    },
+    "permutation_test": {
+      "n_perm": 100000,
+      "p_two_sided": 0.028869711302886972
+    },
+    "bootstrap": {
+      "n_boot": 20000,
+      "mean_difference_ci95_percentile": [
+        0.889983333333327,
+        12.115674999999996
+      ],
+      "cohens_d_ci95_percentile": [
+        0.08680565586175308,
+        1.0983149423352756
+      ]
+    }
+  },
+  "figures": {
+    "main": "figure1_group_comparison.png (also .pdf; 600 dpi)",
+    "diagnostics": "figure2_assumptions.png (300 dpi)"
+  }
+}

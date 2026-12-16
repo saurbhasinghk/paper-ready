@@ -1,0 +1,38 @@
+{
+  "design": "two_independent",
+  "group": "group",
+  "outcome": "cortisol",
+  "levels": [
+    "Control",
+    "Stress"
+  ],
+  "expected_test": "mann_whitney",
+  "expected_test_keywords": [
+    "Mann-Whitney",
+    "Wilcoxon rank-sum"
+  ],
+  "expected_effect_keywords": [
+    "rank-biserial",
+    "rank biserial"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "Control": 30,
+      "Stress": 30
+    },
+    "median_Ctrl": 4.57,
+    "median_Stress": 4.595000000000001,
+    "p_value": 0.2518808246619123
+  },
+  "must_checks": [
+    "检出偏态/离群点并说明",
+    "报告效应量与 CI",
+    "异常值不盲目删除"
+  ],
+  "traps": [
+    "分布偏态+极端离群点：误用 t 检验会被离群点带偏得到假阳性",
+    "应优先非参数检验或稳健方法并解释"
+  ],
+  "task_id": "t03_two_group_skewed_outliers",
+  "title": "偏态分布+离群点 → 非参数检验"
+}

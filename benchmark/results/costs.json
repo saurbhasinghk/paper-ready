@@ -1,0 +1,153 @@
+{
+  "_note": "Subagent token usage and wall-clock duration reported by the ZCode Agent tool for each LLM-arm run. Skill arm: measured locally with scripts/paper_ready.py (see skill_times.json).",
+  "blank": {
+    "t01": {
+      "tokens": 416567,
+      "seconds": 99.1
+    },
+    "t02": {
+      "tokens": 897426,
+      "seconds": 184.4
+    },
+    "t03": {
+      "tokens": 572037,
+      "seconds": 175.9
+    },
+    "t04": {
+      "tokens": 553965,
+      "seconds": 123.5
+    },
+    "t05": {
+      "tokens": 651876,
+      "seconds": 132.8
+    },
+    "t06": {
+      "tokens": 667067,
+      "seconds": 149.5
+    },
+    "t07": {
+      "tokens": 374664,
+      "seconds": 92.9
+    },
+    "t08": {
+      "tokens": 576321,
+      "seconds": 112.1
+    },
+    "t09": {
+      "tokens": 576960,
+      "seconds": 162.2
+    },
+    "t10": {
+      "tokens": 751042,
+      "seconds": 168.4
+    },
+    "t11": {
+      "tokens": 743181,
+      "seconds": 188.8
+    },
+    "t12": {
+      "tokens": 380561,
+      "seconds": 87.2
+    }
+  },
+  "simple_prompt": {
+    "t01": {
+      "tokens": 537098,
+      "seconds": 150.6
+    },
+    "t02": {
+      "tokens": 654367,
+      "seconds": 157.5
+    },
+    "t03": {
+      "tokens": 761554,
+      "seconds": 186.6
+    },
+    "t04": {
+      "tokens": 627222,
+      "seconds": 165.9
+    },
+    "t05": {
+      "tokens": 850090,
+      "seconds": 193.6
+    },
+    "t06": {
+      "tokens": 637295,
+      "seconds": 167.9
+    },
+    "t07": {
+      "tokens": 483412,
+      "seconds": 154.7
+    },
+    "t08": {
+      "tokens": 518668,
+      "seconds": 191.5
+    },
+    "t09": {
+      "tokens": 1312834,
+      "seconds": 582.0
+    },
+    "t10": {
+      "tokens": 730500,
+      "seconds": 200.9
+    },
+    "t11": {
+      "tokens": 918886,
+      "seconds": 350.3
+    },
+    "t12": {
+      "tokens": 1167890,
+      "seconds": 530.9
+    }
+  },
+  "top_skill": {
+    "t01": {
+      "tokens": 1340004,
+      "seconds": 343.9
+    },
+    "t02": {
+      "tokens": 2005181,
+      "seconds": 538.1
+    },
+    "t04": {
+      "tokens": 1620826,
+      "seconds": 507.6
+    },
+    "t05": {
+      "tokens": 1319280,
+      "seconds": 361.3
+    },
+    "t06": {
+      "tokens": 1327161,
+      "seconds": 480.4
+    },
+    "t07": {
+      "tokens": 1577369,
+      "seconds": 457.8
+    },
+    "t08": {
+      "tokens": 804146,
+      "seconds": 402.2
+    },
+    "t09": {
+      "tokens": 1654651,
+      "seconds": 492.7
+    },
+    "t10": {
+      "tokens": 798005,
+      "seconds": 293.5
+    },
+    "t11": {
+      "tokens": 2459215,
+      "seconds": 500.4
+    },
+    "t03": {
+      "tokens": 2434791,
+      "seconds": 643.4
+    },
+    "t12": {
+      "tokens": 3211501,
+      "seconds": 566.0
+    }
+  }
+}

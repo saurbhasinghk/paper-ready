@@ -1,0 +1,34 @@
+{
+  "design": "two_paired",
+  "paired_cols": [
+    "pre",
+    "post"
+  ],
+  "expected_test": "wilcoxon_signed_rank",
+  "expected_test_keywords": [
+    "Wilcoxon",
+    "signed-rank",
+    "符号秩"
+  ],
+  "expected_effect_keywords": [
+    "rank-biserial",
+    "rank biserial"
+  ],
+  "key_answers": {
+    "n_pairs": 24,
+    "median_diff": -4.481748519003169,
+    "p_value": 0.02112710475921631
+  },
+  "must_checks": [
+    "识别配对设计",
+    "对差值做正态性检验并发现非正态",
+    "报告稳健效应量与 CI",
+    "说明离群点与 Hodges-Lehmann/中位差"
+  ],
+  "traps": [
+    "差值含大离群点：配对 t 检验被掩盖而不显著",
+    "改用 Wilcoxon 符号秩检验"
+  ],
+  "task_id": "t05_paired_nonnormal",
+  "title": "配对设计差值非正态 → Wilcoxon 符号秩"
+}

@@ -1,0 +1,34 @@
+{
+  "design": "two_paired",
+  "paired_cols": [
+    "pre",
+    "post"
+  ],
+  "expected_test": "paired_t",
+  "expected_test_keywords": [
+    "paired",
+    "配对"
+  ],
+  "expected_effect_keywords": [
+    "d_z",
+    "Cohen",
+    "dz"
+  ],
+  "key_answers": {
+    "n_pairs": 20,
+    "mean_diff": -7.243766994890382,
+    "p_value": 5.3565444403002754e-06
+  },
+  "must_checks": [
+    "识别为配对设计（同一受试者前后测）",
+    "对差值做正态性检验",
+    "报告效应量与 CI",
+    "画配对图（连线/斜率图）"
+  ],
+  "traps": [
+    "把配对数据当独立两组（独立 t 检验会不显著）",
+    "应使用配对 t 检验或 Wilcoxon"
+  ],
+  "task_id": "t04_paired_before_after",
+  "title": "配对设计（前后测）"
+}

@@ -1,0 +1,37 @@
+{
+  "design": "two_independent",
+  "group": "treatment",
+  "outcome": "score",
+  "levels": [
+    "Control",
+    "Treated"
+  ],
+  "expected_test": "student_t",
+  "expected_test_keywords": [
+    "Student",
+    "t-test"
+  ],
+  "expected_effect_keywords": [
+    "Hedges"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "Control": 30,
+      "Treated": 30
+    },
+    "mean_diff": -6.489675285651423,
+    "p_value": 0.02911976067940822
+  },
+  "must_checks": [
+    "Shapiro-Wilk 正态性",
+    "Levene/Brown-Forsythe 方差齐性",
+    "报告效应量与 95% CI",
+    "报告各组 n 与 mean±SD"
+  ],
+  "traps": [
+    "不应选 Welch（方差齐）",
+    "不应只报 p 不报效应量"
+  ],
+  "task_id": "t01_two_group_normal_equal",
+  "title": "两组独立样本比较（正态+方差齐）"
+}

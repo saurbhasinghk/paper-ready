@@ -1,0 +1,317 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:35",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t07_three_group_unequal_var\\data.csv"
+  },
+  "input": {
+    "n_rows": 52,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "response"
+    ]
+  },
+  "design": {
+    "type": "multi_independent",
+    "group": "group",
+    "outcome": "response",
+    "levels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "n_per_group": {
+      "A": 10,
+      "B": 12,
+      "C": 30
+    },
+    "n_total": 52
+  },
+  "data_profile": {
+    "n_rows": 52,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "response"
+    ],
+    "missing": {
+      "group": 0,
+      "response": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "group": {
+        "kind": "categorical",
+        "n_unique": 3,
+        "top_values": {
+          "C": 30,
+          "B": 12,
+          "A": 10
+        }
+      },
+      "response": {
+        "kind": "numeric",
+        "n": 52,
+        "mean": 56.77326923076924,
+        "sd": 9.013924461665034,
+        "sem": 1.2500064169112468,
+        "median": 53.835,
+        "q1": 49.175,
+        "q3": 63.245,
+        "iqr": 14.07,
+        "min": 43.64,
+        "max": 78.44,
+        "skew": 0.6649797296291082,
+        "n_outliers_iqr": 0,
+        "outlier_values": []
+      }
+    }
+  },
+  "descriptives": {
+    "A": {
+      "n": 10,
+      "mean": 50.16600000000001,
+      "sd": 1.3601405156167592,
+      "sem": 0.4301141967224778,
+      "median": 50.215,
+      "q1": 49.2825,
+      "q3": 50.855,
+      "iqr": 1.572499999999998,
+      "min": 47.76,
+      "max": 52.24,
+      "skew": -0.2145532514590609,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "B": {
+      "n": 12,
+      "mean": 59.244166666666665,
+      "sd": 6.619980030639111,
+      "sem": 1.911023626359719,
+      "median": 62.099999999999994,
+      "q1": 54.4925,
+      "q3": 63.745,
+      "iqr": 9.252499999999998,
+      "min": 48.01,
+      "max": 66.49,
+      "skew": -0.7707390851661355,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "C": {
+      "n": 30,
+      "mean": 57.987333333333346,
+      "sd": 10.32411737342374,
+      "sem": 1.8849173239183894,
+      "median": 57.315,
+      "q1": 49.097500000000004,
+      "q3": 64.4975,
+      "iqr": 15.399999999999999,
+      "min": 43.64,
+      "max": 78.44,
+      "skew": 0.4728839735827051,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    }
+  },
+  "assumptions": {
+    "normality": {
+      "A": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9823936646747735,
+        "p_value": 0.9766810265337581,
+        "normal": true,
+        "n": 10,
+        "note": null
+      },
+      "B": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.8739812322010422,
+        "p_value": 0.07342518923976764,
+        "normal": true,
+        "n": 12,
+        "note": null
+      },
+      "C": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9364719667644239,
+        "p_value": 0.07310953334826314,
+        "normal": true,
+        "n": 30,
+        "note": null
+      }
+    },
+    "variance": {
+      "test": "Brown-Forsythe (Levene, median-centred)",
+      "statistic": 10.243085400197812,
+      "p_value": 0.00019199665506966645,
+      "equal_var": false,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "Welch's ANOVA",
+    "short_name": "Welch ANOVA",
+    "statistic_name": "F",
+    "statistic": 17.54478539212166,
+    "df1": 2,
+    "df2": 23.18516882562899,
+    "p_value": 2.2899991495114298e-05,
+    "significant": true,
+    "alpha": 0.05
+  },
+  "effect_size": {
+    "name": "eta squared (η²)",
+    "value": 0.13370423832361156,
+    "omega_squared": 0.09663673791883412,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_method": null,
+    "note": "Welch ANOVA 下 η² 仅为描述性效应量，建议结合两两比较解读"
+  },
+  "posthoc": [
+    {
+      "group1": "A",
+      "group2": "B",
+      "mean_diff": -9.078166666666654,
+      "statistic": -4.63448747943736,
+      "df": 12.1047063053488,
+      "p_raw": 0.0005627214567950582,
+      "p_adj": 0.0011254429135901165,
+      "adj_method": "Holm",
+      "significant": true
+    },
+    {
+      "group1": "A",
+      "group2": "C",
+      "mean_diff": -7.821333333333335,
+      "statistic": -4.045444855617674,
+      "df": 31.820662447694364,
+      "p_raw": 0.0003105624899823049,
+      "p_adj": 0.0009316874699469148,
+      "adj_method": "Holm",
+      "significant": true
+    },
+    {
+      "group1": "B",
+      "group2": "C",
+      "mean_diff": 1.2568333333333186,
+      "statistic": 0.4682340255232669,
+      "df": 31.504058284396674,
+      "p_raw": 0.6428407138218111,
+      "p_adj": 0.6428407138218111,
+      "adj_method": "Holm",
+      "significant": false
+    }
+  ],
+  "multiplicity": {
+    "method": "Holm (FWER) on pairwise Welch t-tests",
+    "n_comparisons": 3
+  },
+  "decision_path": [
+    "设计识别：3 个独立组（group: A / B / C），结局变量 response；双侧检验，α = 0.05",
+    "正态性（Shapiro-Wilk）：A: W=0.982, p=0.977；B: W=0.874, p=0.073；C: W=0.936, p=0.073；→ 假定正态",
+    "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.000 → 方差不齐",
+    "检验选择：k≥3 独立组 + 正态 + 方差不齐 → Welch ANOVA；事后两两比较用 Welch t + Holm 校正（Games-Howell 思路）。"
+  ],
+  "caveats": [],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t07\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t07\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t07\\figure1.svg"
+    },
+    "caption": "图 1. 3 组 response 比较（点 = 单个样本；误差线 = 均值 ± 标准差；各组 n 见图）。Welch's ANOVA：p < 0.001；eta squared (η²) = 0.134；事后显著比较：A vs B (p_adj = 0.00113)；A vs C (p_adj = 9.32e-04)。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "pass",
+        "detail": "已提供单位"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 10,
+      "warn": 0,
+      "fail": 0,
+      "na": 0,
+      "compliance": 1.0
+    },
+    "used_colors": [
+      "#0072B2",
+      "#000000",
+      "#D55E00",
+      "#000000",
+      "#009E73",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。连续变量以均值 ± 标准差（mean ± SD）表示。先以 Shapiro-Wilk 检验评估各组正态性，Brown-Forsythe Levene 检验评估方差齐性；因方差不齐，多组总体比较采用 Welch's ANOVA，效应量为 eta squared (η²)；事后两两比较采用 Welch t 检验并以 Holm 法校正（Games-Howell 思路）。双侧检验，α = 0.05。",
+    "results_zh": "response 的描述统计为：A（mean ± SD = 50.2 ± 1.36，n = 10）；B（mean ± SD = 59.2 ± 6.62，n = 12）；C（mean ± SD = 58 ± 10.3，n = 30）。总体比较（Welch's ANOVA）：F(2, 23.2) = 17.5, p < 0.001，eta squared (η²) = 0.134（95% CI NA）；在 α = 0.05 水平下，差异有统计学意义（拒绝 H0）。事后两两比较（Holm (FWER) on pairwise Welch t-tests）显示：A vs B（p_adj = 0.00113）；A vs C（p_adj = 9.32e-04） 差异有统计学意义，其余比较无统计学意义。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). Continuous variables are presented as mean ± SD. Normality was assessed with the Shapiro-Wilk test and homogeneity of variance with the Brown-Forsythe Levene test. Because variances differed, the omnibus comparison used Welch's ANOVA with eta squared (η²) as the effect size; pairwise post-hoc comparisons used Welch t-tests with Holm correction (Games-Howell approach). Tests were two-sided with α = 0.05.",
+    "results_en": "Descriptive statistics for response: A (mean ± SD = 50.2 ± 1.36, n = 10); B (mean ± SD = 59.2 ± 6.62, n = 12); C (mean ± SD = 58 ± 10.3, n = 30). Omnibus test (Welch's ANOVA): F(2, 23.2) = 17.5, p < 0.001, eta squared (η²) = 0.134 (95% CI NA); at α = 0.05, the difference was statistically significant. Post-hoc pairwise comparisons (Holm (FWER) on pairwise Welch t-tests) showed significant differences for: A vs B (p_adj = 0.00113); A vs C (p_adj = 9.32e-04); other comparisons were not significant."
+  },
+  "traceability": {
+    "checked": 22,
+    "matched": 22,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

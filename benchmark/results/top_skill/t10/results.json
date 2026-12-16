@@ -1,0 +1,92 @@
+{
+  "n_rows_raw": 20,
+  "n_missing": 0,
+  "table": {
+    "A": {
+      "Yes": 8,
+      "No": 2
+    },
+    "B": {
+      "Yes": 1,
+      "No": 9
+    }
+  },
+  "descriptives": [
+    {
+      "treatment": "A",
+      "Yes": 8,
+      "No": 2,
+      "n": 10,
+      "proportion_yes": 0.8,
+      "wilson_lo": 0.4901624715366418,
+      "wilson_hi": 0.9433178485456248
+    },
+    {
+      "treatment": "B",
+      "Yes": 1,
+      "No": 9,
+      "n": 10,
+      "proportion_yes": 0.1,
+      "wilson_lo": 0.017876213095072896,
+      "wilson_hi": 0.4041500267952385
+    }
+  ],
+  "expected_counts": [
+    [
+      4.5,
+      5.5
+    ],
+    [
+      4.5,
+      5.5
+    ]
+  ],
+  "min_expected": 4.5,
+  "n_expected_lt5": 2,
+  "pct_expected_lt5": 0.5,
+  "fisher_exact_two_sided_p": 0.005477494641581329,
+  "fisher_exact_one_sided_greater_p": 0.002738747320790664,
+  "odds_ratio_sample": 36.0,
+  "odds_ratio_conditional_mle": 27.326807509325075,
+  "odds_ratio_exact_ci95": [
+    2.057967559193594,
+    1766.9503569057001
+  ],
+  "odds_ratio_woolf_ci95": [
+    2.7211093248634692,
+    476.2763436801739
+  ],
+  "risk_difference": 0.7000000000000001,
+  "risk_difference_newcombe_ci95": [
+    0.26582660970088623,
+    0.8651796660831852
+  ],
+  "risk_ratio": 8.0,
+  "risk_ratio_katz_ci95": [
+    1.214592393852354,
+    52.69257433517226
+  ],
+  "cramers_v_phi": 0.7035264706814485,
+  "pearson_chi2": 9.8989898989899,
+  "pearson_chi2_p": 0.0016536951637003395,
+  "yates_chi2": 7.272727272727273,
+  "yates_p": 0.00700094198944864,
+  "likelihood_ratio_g2": 11.015844609950818,
+  "likelihood_ratio_p": 0.0009033635458809906,
+  "standardized_residuals": [
+    [
+      3.1462660248284626,
+      -3.1462660248284635
+    ],
+    [
+      -3.1462660248284626,
+      3.1462660248284635
+    ]
+  ],
+  "exact_power_sensitivity": {
+    "80% vs 10%": 0.8412736873118687,
+    "80% vs 20%": 0.6353228186482796,
+    "70% vs 10%": 0.6669172592355781,
+    "90% vs 10%": 0.9578631960219173
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "design": "correlation",
+  "x_col": "x",
+  "y_col": "y",
+  "expected_test": "spearman",
+  "expected_test_keywords": [
+    "Spearman"
+  ],
+  "expected_effect_keywords": [
+    "Spearman",
+    "rho",
+    "ρ"
+  ],
+  "key_answers": {
+    "n": 31,
+    "pearson_r": 0.8895776181132792,
+    "spearman_rho": 0.19354838709677422,
+    "spearman_p": 0.29683105272858556
+  },
+  "must_checks": [
+    "正态性检查/离群点识别",
+    "发现高杠杆点后选择 Spearman（或报告两者并解释）",
+    "报告 CI",
+    "注明相关≠因果"
+  ],
+  "traps": [
+    "单个高杠杆离群点把 Pearson r 拉高到显著",
+    "只报 Pearson 会被离群点误导"
+  ],
+  "task_id": "t09_correlation_outlier",
+  "title": "高杠杆离群点下的相关 → Spearman"
+}

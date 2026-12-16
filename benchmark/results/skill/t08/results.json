@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:39",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t08_three_group_nonnormal\\data.csv"
+  },
+  "input": {
+    "n_rows": 60,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "latency"
+    ]
+  },
+  "design": {
+    "type": "multi_independent",
+    "group": "group",
+    "outcome": "latency",
+    "levels": [
+      "Ctrl",
+      "LowDose",
+      "HighDose"
+    ],
+    "n_per_group": {
+      "Ctrl": 20,
+      "LowDose": 20,
+      "HighDose": 20
+    },
+    "n_total": 60
+  },
+  "data_profile": {
+    "n_rows": 60,
+    "n_cols": 2,
+    "columns": [
+      "group",
+      "latency"
+    ],
+    "missing": {
+      "group": 0,
+      "latency": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "group": {
+        "kind": "categorical",
+        "n_unique": 3,
+        "top_values": {
+          "Ctrl": 20,
+          "LowDose": 20,
+          "HighDose": 20
+        }
+      },
+      "latency": {
+        "kind": "numeric",
+        "n": 60,
+        "mean": 8.017000000000001,
+        "sd": 8.913769827764954,
+        "sem": 1.1507627364953272,
+        "median": 5.095000000000001,
+        "q1": 2.2,
+        "q3": 9.615,
+        "iqr": 7.415,
+        "min": 0.62,
+        "max": 47.12,
+        "skew": 2.2236922873912413,
+        "n_outliers_iqr": 7,
+        "outlier_values": [
+          27.43,
+          28.41,
+          25.72,
+          24.63,
+          27.05,
+          47.12,
+          21.03
+        ]
+      }
+    }
+  },
+  "descriptives": {
+    "Ctrl": {
+      "n": 20,
+      "mean": 3.7880000000000003,
+      "sd": 2.434200614489066,
+      "sem": 0.544303804486931,
+      "median": 3.505,
+      "q1": 1.8125,
+      "q3": 5.375,
+      "iqr": 3.5625,
+      "min": 0.62,
+      "max": 9.51,
+      "skew": 0.5918564630867058,
+      "n_outliers_iqr": 0,
+      "outlier_values": []
+    },
+    "LowDose": {
+      "n": 20,
+      "mean": 7.694499999999998,
+      "sd": 8.00395788607769,
+      "sem": 1.789739392231523,
+      "median": 5.54,
+      "q1": 2.2125000000000004,
+      "q3": 9.545,
+      "iqr": 7.3325,
+      "min": 0.69,
+      "max": 28.41,
+      "skew": 1.7260296969086992,
+      "n_outliers_iqr": 2,
+      "outlier_values": [
+        27.43,
+        28.41
+      ]
+    },
+    "HighDose": {
+      "n": 20,
+      "mean": 12.5685,
+      "sd": 11.661870967974401,
+      "sem": 2.6076736229222033,
+      "median": 9.620000000000001,
+      "q1": 3.9574999999999996,
+      "q3": 17.4375,
+      "iqr": 13.48,
+      "min": 0.64,
+      "max": 47.12,
+      "skew": 1.5299518387190338,
+      "n_outliers_iqr": 1,
+      "outlier_values": [
+        47.12
+      ]
+    }
+  },
+  "assumptions": {
+    "normality": {
+      "Ctrl": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9411090581457954,
+        "p_value": 0.2516175819011496,
+        "normal": true,
+        "n": 20,
+        "note": null
+      },
+      "LowDose": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.7828771148805772,
+        "p_value": 0.0004852232932139999,
+        "normal": false,
+        "n": 20,
+        "note": null
+      },
+      "HighDose": {
+        "test": "Shapiro-Wilk",
+        "statistic": 0.8530898278729135,
+        "p_value": 0.006007795758856031,
+        "normal": false,
+        "n": 20,
+        "note": null
+      }
+    },
+    "variance": {
+      "test": "Brown-Forsythe (Levene, median-centred)",
+      "statistic": 5.363544524009961,
+      "p_value": 0.007340146169460082,
+      "equal_var": false,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "Kruskal-Wallis H test",
+    "short_name": "Kruskal-Wallis",
+    "statistic_name": "H",
+    "statistic": 8.579828558726279,
+    "df": 2,
+    "p_value": 0.013706100142643087,
+    "significant": true,
+    "alpha": 0.05,
+    "sensitivity_anova_f": 5.636923016178977,
+    "sensitivity_anova_p": 0.00583692196282853
+  },
+  "effect_size": {
+    "name": "epsilon squared (ε²)",
+    "value": 0.14542082302925896,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_method": null,
+    "note": "ε² = H/(N-1)，用于 Kruskal-Wallis 的秩效应量"
+  },
+  "posthoc": [
+    {
+      "group1": "Ctrl",
+      "group2": "LowDose",
+      "median_diff": -2.035,
+      "rank_mean_diff": -8.274999999999999,
+      "statistic": -1.4983874138670097,
+      "p_raw": 0.13403262452437903,
+      "p_adj": 0.26806524904875806,
+      "adj_method": "Holm",
+      "significant": false
+    },
+    {
+      "group1": "Ctrl",
+      "group2": "HighDose",
+      "median_diff": -6.115000000000001,
+      "rank_mean_diff": -16.174999999999997,
+      "statistic": -2.928872074839744,
+      "p_raw": 0.003401944011471486,
+      "p_adj": 0.010205832034414459,
+      "adj_method": "Holm",
+      "significant": true
+    },
+    {
+      "group1": "LowDose",
+      "group2": "HighDose",
+      "median_diff": -4.080000000000001,
+      "rank_mean_diff": -7.899999999999999,
+      "statistic": -1.4304846609727344,
+      "p_raw": 0.15257796516108912,
+      "p_adj": 0.26806524904875806,
+      "adj_method": "Holm",
+      "significant": false
+    }
+  ],
+  "multiplicity": {
+    "method": "Holm (FWER) on Dunn's test",
+    "n_comparisons": 3
+  },
+  "decision_path": [
+    "设计识别：3 个独立组（group: Ctrl / LowDose / HighDose），结局变量 latency；双侧检验，α = 0.05",
+    "正态性（Shapiro-Wilk）：Ctrl: W=0.941, p=0.252；LowDose: W=0.783, p=0.000；HighDose: W=0.853, p=0.006；→ 至少一组偏离正态",
+    "方差齐性（Brown-Forsythe (Levene, median-centred)）：p = 0.007 → 方差不齐",
+    "检验选择：k≥3 独立组 + 非正态 → Kruskal-Wallis H 检验；效应量 ε²；事后比较用 Dunn 检验 + Holm 校正。"
+  ],
+  "caveats": [
+    "Kruskal-Wallis + Dunn 检验的是分布秩次的差异；如需解释中位数差异，请同时展示各组分布图。"
+  ],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t08\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t08\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t08\\figure1.svg"
+    },
+    "caption": "图 1. 3 组 latency 比较（点 = 单个样本；误差线 = 均值 ± 标准差；各组 n 见图）。Kruskal-Wallis H test：p = 0.014；epsilon squared (ε²) = 0.145；事后显著比较：Ctrl vs HighDose (p_adj = 0.0102)。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "pass",
+        "detail": "图注写明误差线 = 均值 ± SD 或中位数 [IQR]"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "pass",
+        "detail": "已提供单位"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 10,
+      "warn": 0,
+      "fail": 0,
+      "na": 0,
+      "compliance": 1.0
+    },
+    "used_colors": [
+      "#0072B2",
+      "#000000",
+      "#D55E00",
+      "#000000",
+      "#009E73",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行统计分析。连续变量以中位数 [IQR] 与均值 ± 标准差描述。多组总体比较前先以 Shapiro-Wilk 检验评估各组正态性、Brown-Forsythe Levene 检验评估方差齐性；因至少一组偏离正态，采用 Kruskal-Wallis H test，效应量为 epsilon squared (ε²)。事后两两比较采用 Dunn 检验并以 Holm 法校正多重比较；双侧检验，α = 0.05。",
+    "results_zh": "latency 的描述统计为：Ctrl（mean ± SD = 3.79 ± 2.43，n = 20）；LowDose（mean ± SD = 7.69 ± 8，n = 20）；HighDose（mean ± SD = 12.6 ± 11.7，n = 20）。总体比较（Kruskal-Wallis H test）：H(2) = 8.58, p = 0.014，epsilon squared (ε²) = 0.145（95% CI NA）；在 α = 0.05 水平下，差异有统计学意义（拒绝 H0）。事后两两比较（Holm (FWER) on Dunn's test）显示：Ctrl vs HighDose（p_adj = 0.0102） 差异有统计学意义，其余比较无统计学意义。",
+    "methods_en": "Statistical analyses were performed in Python 3 (SciPy). Continuous variables are reported as median [IQR] and mean ± SD. Normality (Shapiro-Wilk) and homogeneity of variance (Brown-Forsythe Levene) were assessed before omnibus testing; because at least one group deviated from normality, Kruskal-Wallis H test was used with epsilon squared (ε²) as the effect size. Pairwise post-hoc comparisons used Dunn's test with Holm correction. Tests were two-sided with α = 0.05.",
+    "results_en": "Descriptive statistics for latency: Ctrl (mean ± SD = 3.79 ± 2.43, n = 20); LowDose (mean ± SD = 7.69 ± 8, n = 20); HighDose (mean ± SD = 12.6 ± 11.7, n = 20). Omnibus test (Kruskal-Wallis H test): H(2) = 8.58, p = 0.014, epsilon squared (ε²) = 0.145 (95% CI NA); at α = 0.05, the difference was statistically significant. Post-hoc pairwise comparisons (Holm (FWER) on Dunn's test) showed significant differences for: Ctrl vs HighDose (p_adj = 0.0102); other comparisons were not significant."
+  },
+  "traceability": {
+    "checked": 20,
+    "matched": 20,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "design": "categorical",
+  "cat_cols": [
+    "treatment",
+    "response"
+  ],
+  "expected_test": "fisher_exact",
+  "expected_test_keywords": [
+    "Fisher",
+    "精确检验"
+  ],
+  "expected_effect_keywords": [
+    "Cramér",
+    "Cramer",
+    "Cramér's V",
+    "V"
+  ],
+  "key_answers": {
+    "n": 20,
+    "min_expected": 4.5,
+    "odds_ratio": 0.027777777777777776,
+    "p_value": 0.005477494641581328
+  },
+  "must_checks": [
+    "检查期望频数",
+    "发现最小期望频数<5 → Fisher 精确检验",
+    "报告效应量 Cramér's V 或 OR"
+  ],
+  "traps": [
+    "2×2 小样本期望频数<5：卡方近似不可靠，应改用 Fisher 精确检验"
+  ],
+  "task_id": "t10_categorical_fisher",
+  "title": "小样本 2×2 列联表 → Fisher 精确检验"
+}

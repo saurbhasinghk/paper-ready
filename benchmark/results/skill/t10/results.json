@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:47",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t10_categorical_fisher\\data.csv"
+  },
+  "input": {
+    "n_rows": 20,
+    "n_cols": 2,
+    "columns": [
+      "treatment",
+      "response"
+    ]
+  },
+  "design": {
+    "type": "categorical",
+    "row": "treatment",
+    "col": "response",
+    "n": 20,
+    "table_shape": [
+      2,
+      2
+    ]
+  },
+  "data_profile": {
+    "n_rows": 20,
+    "n_cols": 2,
+    "columns": [
+      "treatment",
+      "response"
+    ],
+    "missing": {
+      "treatment": 0,
+      "response": 0
+    },
+    "duplicate_rows": 16,
+    "column_profiles": {
+      "treatment": {
+        "kind": "categorical",
+        "n_unique": 2,
+        "top_values": {
+          "A": 10,
+          "B": 10
+        }
+      },
+      "response": {
+        "kind": "categorical",
+        "n_unique": 2,
+        "top_values": {
+          "No": 11,
+          "Yes": 9
+        }
+      }
+    }
+  },
+  "descriptives": {
+    "counts": {
+      "No": {
+        "A": 2,
+        "B": 9
+      },
+      "Yes": {
+        "A": 8,
+        "B": 1
+      }
+    },
+    "row_percent": {
+      "No": {
+        "A": 0.2,
+        "B": 0.9
+      },
+      "Yes": {
+        "A": 0.8,
+        "B": 0.1
+      }
+    }
+  },
+  "assumptions": {
+    "expected_min": 4.5,
+    "expected_lt5_fraction": 0.5,
+    "expected": {
+      "No": {
+        "A": 5.5,
+        "B": 5.5
+      },
+      "Yes": {
+        "A": 4.5,
+        "B": 4.5
+      }
+    }
+  },
+  "primary_test": {
+    "name": "Fisher's exact test",
+    "short_name": "Fisher exact",
+    "statistic_name": "odds ratio",
+    "statistic": 0.027777777777777776,
+    "df": null,
+    "p_value": 0.005477494641581328,
+    "significant": true,
+    "alpha": 0.05,
+    "alternative": "two-sided"
+  },
+  "effect_size": {
+    "name": "Cramér's V",
+    "value": 0.7035264706814485,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_method": null,
+    "odds_ratio": 0.027777777777777776
+  },
+  "posthoc": [],
+  "multiplicity": {
+    "method": "none (single primary test)",
+    "n_comparisons": 0
+  },
+  "decision_path": [
+    "设计识别：两个分类变量列联表（treatment × response，n = 20，2×2），双侧检验，α = 0.05",
+    "2×2 表最小期望频数 4.50 < 5 → Fisher 精确检验（双侧）；效应量 Cramér's V；附 OR。",
+    "多重比较：单次主检验，无需校正。"
+  ],
+  "caveats": [],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t10\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t10\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t10\\figure1.svg"
+    },
+    "caption": "图 1. treatment 与 response 的构成比比较（柱内标注组内百分比与样本量；n = 20）。Fisher's exact test：p = 0.005；Cramér's V = 0.704。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "na",
+        "detail": "该图形类型不适用"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "na",
+        "detail": "该图形类型无误差线"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "pass",
+        "detail": "已提供单位"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 8,
+      "warn": 0,
+      "fail": 0,
+      "na": 2,
+      "compliance": 1.0
+    },
+    "used_colors": [
+      "#0072B2",
+      "#D55E00"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行列联表分析。分类变量以频数与构成比表示；根据期望频数选择 Fisher's exact test，效应量为 Cramér's V。双侧检验，α = 0.05。",
+    "results_zh": "列联表分析（treatment × response，n = 20）显示：OR = 0.0278, p = 0.005，Cramér's V = 0.704；在 α = 0.05 水平下，两变量关联有统计学意义。",
+    "methods_en": "Contingency table analysis was performed in Python 3 (SciPy). Categorical variables are presented as counts and proportions; Fisher's exact test was used according to expected cell counts, with Cramér's V as the effect size. Tests were two-sided with α = 0.05.",
+    "results_en": "Contingency table analysis (treatment × response, n = 20): OR = 0.0278, p = 0.005, Cramér's V = 0.704; at α = 0.05, the association was statistically significant."
+  },
+  "traceability": {
+    "checked": 8,
+    "matched": 8,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}

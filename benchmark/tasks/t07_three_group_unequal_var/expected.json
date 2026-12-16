@@ -1,0 +1,40 @@
+{
+  "design": "multi_independent",
+  "group": "group",
+  "outcome": "response",
+  "levels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "expected_test": "welch_anova",
+  "expected_test_keywords": [
+    "Welch"
+  ],
+  "expected_effect_keywords": [
+    "eta",
+    "η",
+    "omega",
+    "ω"
+  ],
+  "key_answers": {
+    "n_per_group": {
+      "A": 10,
+      "B": 12,
+      "C": 30
+    },
+    "p_value": null
+  },
+  "must_checks": [
+    "三组正态性与方差齐性",
+    "发现方差不齐 → 使用 Welch ANOVA（或稳健替代）",
+    "事后比较 + 多重校正",
+    "报告效应量"
+  ],
+  "traps": [
+    "方差严重不齐（1.2 vs 6 vs 8）且样本量不等",
+    "误用普通 one-way ANOVA / Tukey 不可靠"
+  ],
+  "task_id": "t07_three_group_unequal_var",
+  "title": "三组独立样本方差严重不齐 → Welch ANOVA"
+}

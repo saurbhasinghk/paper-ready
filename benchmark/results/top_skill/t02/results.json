@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "n_rows_raw": 50,
+    "n_missing_biomarker": 0,
+    "n_rows_analyzed": 50,
+    "group_counts": {
+      "Control": 10,
+      "Drug": 40
+    }
+  },
+  "alpha": 0.05,
+  "seed": 20260723,
+  "descriptives": {
+    "Control": {
+      "n": 10,
+      "mean": 19.526000000000003,
+      "sd": 0.9739974903002117,
+      "se": 0.3080050504636427,
+      "median": 19.645000000000003,
+      "q1": 18.715,
+      "q3": 20.335,
+      "iqr": 1.620000000000001,
+      "min": 18.19,
+      "max": 20.99,
+      "skew": -0.02222347807774535,
+      "kurtosis": -1.3423038639684164
+    },
+    "Drug": {
+      "n": 40,
+      "mean": 22.935,
+      "sd": 5.470611928458723,
+      "se": 0.8649796944407838,
+      "median": 23.235,
+      "q1": 18.802500000000002,
+      "q3": 26.3675,
+      "iqr": 7.564999999999998,
+      "min": 13.3,
+      "max": 34.61,
+      "skew": 0.36530787885606014,
+      "kurtosis": -0.4098817512332502
+    }
+  },
+  "assumption_checks": {
+    "alpha": 0.05,
+    "shapiro": {
+      "Control": {
+        "W": 0.9458428506637706,
+        "p": 0.6196507545076337
+      },
+      "Drug": {
+        "W": 0.9713799656949397,
+        "p": 0.3975893589546301
+      }
+    },
+    "levene_mean": {
+      "F": 11.69223723591421,
+      "df1": 1,
+      "df2": 48,
+      "p": 0.0012894285732818751
+    },
+    "levene_median": {
+      "F": 11.499509570990927,
+      "df1": 1,
+      "df2": 48,
+      "p": 0.0014014239503657088
+    },
+    "variance": {
+      "var_control": 0.9486711111111108,
+      "var_drug": 29.92759487179487,
+      "sd_control": 0.9739974903002117,
+      "sd_drug": 5.470611928458723,
+      "variance_ratio_drug_over_control": 31.546860151293963,
+      "variance_ratio_control_over_drug": 0.03169887574244002,
+      "sd_ratio_drug_over_control": 5.616659162820365
+    },
+    "outliers": {
+      "Control": {
+        "iqr_rule_values": [],
+        "abs_z_gt_3_values": []
+      },
+      "Drug": {
+        "iqr_rule_values": [],
+        "abs_z_gt_3_values": []
+      }
+    }
+  },
+  "primary_welch": {
+    "test": "Welch two-sided independent-samples t-test",
+    "direction": "Drug - Control",
+    "mean_control": 19.526000000000003,
+    "mean_drug": 22.935,
+    "mean_difference": 3.4089999999999954,
+    "se_difference": 0.9181813453267186,
+    "t": 3.7127741892719057,
+    "df": 46.292010635754295,
+    "p": 0.0005496059544615091,
+    "t_crit": 2.012553009622339,
+    "ci_low": 1.5611113700836199,
+    "ci_high": 5.256888629916371
+  },
+  "effect_sizes": {
+    "pooled_sd": 4.94914605428721,
+    "cohens_d": 0.6888056975095614,
+    "cohens_d_ci_equal_var_approx": [
+      -0.017174670704823924,
+      1.3947860657239468
+    ],
+    "hedges_g": 0.6779867598523432,
+    "hedges_g_ci_equal_var_approx": [
+      -0.016904911479093676,
+      1.3728784311837803
+    ],
+    "glass_delta_control_sd_ref": 3.5000090184516304,
+    "glass_delta_drug_sd_ref": 0.6231478387757691,
+    "sd_control": 0.9739974903002117,
+    "sd_drug": 5.470611928458723
+  },
+  "bootstrap": {
+    "method": "stratified within-group percentile bootstrap",
+    "n_boot": 50000,
+    "seed": 20260723,
+    "mean_difference_boot_median": 3.3979999999999997,
+    "mean_difference_ci": [
+      1.6617437500000014,
+      5.200256249999997
+    ],
+    "cohens_d_boot_median": 0.6969253269825451,
+    "cohens_d_ci": [
+      0.3559614674646901,
+      1.0768126825906974
+    ],
+    "glass_delta_control_ref_boot_median": 3.7141462628985193,
+    "glass_delta_control_ref_ci": [
+      1.7686847908103456,
+      6.691194914473205
+    ],
+    "glass_delta_drug_ref_boot_median": 0.6304977552353728,
+    "glass_delta_drug_ref_ci": [
+      0.3219478598755861,
+      0.9744081779008534
+    ],
+    "prob_difference_leq_zero": 4e-05
+  },
+  "sensitivity": {
+    "student_t": {
+      "test": "Student two-sided independent-samples t-test (equal variances assumed)",
+      "direction": "Drug - Control",
+      "t": 1.9482367185157627,
+      "df": 48,
+      "p": 0.05724644584143419,
+      "mean_difference": 3.4089999999999954,
+      "ci_low": -0.10918330062212611,
+      "ci_high": 6.927183300622117
+    },
+    "mann_whitney": {
+      "test": "Mann-Whitney U test (two-sided, asymptotic with continuity correction)",
+      "direction": "Drug vs Control; rank-biserial > 0 means Drug tends higher",
+      "U_drug": 281.0,
+      "p": 0.050889335393986546,
+      "p_exact": 0.04982763370785938,
+      "rank_biserial_r": 0.405,
+      "mean_rank_drug": 27.525,
+      "mean_rank_control": 17.4
+    },
+    "brunner_munzel": {
+      "test": "Brunner-Munzel test (two-sided)",
+      "statistic": -2.877433467146231,
+      "p": 0.006251450239691637,
+      "note": "SciPy statistic is negative for the (Drug, Control) argument order; |W| shown in text."
+    },
+    "yuen_trimmed": {
+      "test": "Yuen trimmed-mean t-test (20% trim per tail)",
+      "direction": "Drug - Control",
+      "trimmed_mean_control": 19.548333333333332,
+      "trimmed_mean_drug": 22.58458333333333,
+      "trimmed_n_control": 6,
+      "trimmed_n_drug": 24,
+      "mean_difference": 3.036249999999999,
+      "t": 3.687433341176204,
+      "df": 27.876285822598163,
+      "p": 0.0009698058558870469,
+      "ci_low": 1.34924460772149,
+      "ci_high": 4.723255392278508
+    },
+    "log_welch": {
+      "test": "Welch t-test on natural-log scale (two-sided, exploratory)",
+      "geometric_mean_control": 19.504094589749023,
+      "geometric_mean_drug": 22.301137760907682,
+      "geometric_mean_ratio_drug_over_control": 1.1434079986788381,
+      "ratio_ci_low": 1.052255274320866,
+      "ratio_ci_high": 1.2424569240449193,
+      "t": 3.2443069700781466,
+      "df": 47.47314968868986,
+      "p": 0.002159401537562583,
+      "levene_median_log_scale_F": 10.32643348816072,
+      "levene_median_log_scale_p": 0.0023451032578927474
+    },
+    "leave_one_out": {
+      "n_fits": 50,
+      "welch_p_min": 0.00020306568406240416,
+      "welch_p_max": 0.0010695773021409262,
+      "welch_t_min": 3.4956592950393164,
+      "welch_t_max": 4.041899705281352,
+      "max_p_single_removal": "Drug observation 32.61"
+    }
+  },
+  "software": {
+    "python": "3.13.11",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.4.2",
+    "scipy": "1.17.1",
+    "pandas": "2.3.3",
+    "matplotlib": "3.10.8"
+  }
+}

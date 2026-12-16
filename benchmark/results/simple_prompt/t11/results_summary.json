@@ -1,0 +1,83 @@
+{
+  "n_control": 3,
+  "n_drug": 3,
+  "control": {
+    "n": 3,
+    "mean": 11.133333333333333,
+    "sd": 1.1060440015358044,
+    "median": 11.0,
+    "min": 10.1,
+    "max": 12.3,
+    "ci_low": 8.385767718263,
+    "ci_high": 13.880898948403665
+  },
+  "drug": {
+    "n": 3,
+    "mean": 15.366666666666667,
+    "sd": 1.357694123627754,
+    "median": 15.2,
+    "min": 14.1,
+    "max": 16.8,
+    "ci_low": 11.993967493141149,
+    "ci_high": 18.739365840192185
+  },
+  "mean_difference_drug_minus_control": 4.233333333333334,
+  "mean_difference_ci_welch_95": [
+    1.3803732581948198,
+    7.086293408471849
+  ],
+  "welch_t": -4.1870660060632465,
+  "welch_df": 3.842923236881893,
+  "welch_p": 0.015046139190873517,
+  "student_t": -4.1870660060632465,
+  "student_df": 4,
+  "student_p": 0.013839204276175533,
+  "shapiro_control": {
+    "W": 0.9891008174386918,
+    "p": 0.8002483284602546
+  },
+  "shapiro_drug": {
+    "W": 0.9886980108499095,
+    "p": 0.796576886398457
+  },
+  "shapiro_residuals": {
+    "W": 0.9054197104839459,
+    "p": 0.40695521146393526
+  },
+  "levene_median": {
+    "F": 0.07485029940119747,
+    "p": 0.7979472044693193
+  },
+  "variance_ratio_drug_over_control": 1.5068119891008174,
+  "variance_F_p_two_sided": 0.7978260869565218,
+  "hedges_g": {
+    "d": 3.41872507806935,
+    "d_ci_low": 0.718150464276628,
+    "d_ci_high": 7.531901821207793,
+    "J": 0.8,
+    "g": 2.73498006245548,
+    "g_ci_low": 0.5745203714213024,
+    "g_ci_high": 6.025521456966235,
+    "sp": 1.2382783747337813
+  },
+  "permutation": {
+    "n_allocations": 20,
+    "observed_difference": 4.233333333333334,
+    "p_two_sided": 0.1,
+    "p_one_sided": 0.05,
+    "min_attainable_two_sided_p": 0.1
+  },
+  "mann_whitney": {
+    "U_control": 0.0,
+    "p_exact_two_sided": 0.1,
+    "rank_biserial": 1.0,
+    "probability_of_superiority": 1.0
+  },
+  "hodges_lehmann_shift": 4.199999999999999,
+  "mdes_d_80pct_power": 3.0708922663636877,
+  "mdes_g_80pct_power": 2.4567138130909503,
+  "bootstrap_diff_ci_95_percentile": [
+    2.5999999999999996,
+    5.866666666666665
+  ]
+}

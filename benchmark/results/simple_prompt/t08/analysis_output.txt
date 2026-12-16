@@ -1,0 +1,45 @@
+=== DESCRIPTIVES ===
+   group  n   mean     sd  median    q1     q3    iqr  min   max  skew   kurt  shapiro_W  shapiro_p
+    Ctrl 20  3.788  2.434   3.505 1.812  5.375  3.562 0.62  9.51 0.592 -0.197      0.941      0.252
+ LowDose 20  7.694  8.004   5.540 2.213  9.545  7.332 0.69 28.41 1.726  2.625      0.783      0.000
+HighDose 20 12.568 11.662   9.620 3.957 17.438 13.480 0.64 47.12 1.530  2.714      0.853      0.006
+
+=== ASSUMPTIONS ===
+Shapiro-Wilk per group: Ctrl: W=0.941, p=0.2516, LowDose: W=0.783, p=0.0005, HighDose: W=0.853, p=0.0060
+Levene (mean): F=7.936, p=0.0009111
+Levene (median): F=5.364, p=0.00734
+Bartlett: chi2=34.084, p=3.97e-08
+Log-scale Shapiro: Ctrl: W=0.944, p=0.2851, LowDose: W=0.963, p=0.6049, HighDose: W=0.971, p=0.7842
+Log-scale Levene (mean): F=1.304, p=0.2794
+
+=== KRUSKAL-WALLIS ===
+H=8.580, df=2, p=0.01371, epsilon2=0.145 (95% CI 0.035 to 0.350)
+
+=== DUNN POST-HOC (BH) ===
+               pair      g1       g2  rank_mean_1  rank_mean_2  rank_diff       z      p   p_bh
+    Ctrl vs LowDose    Ctrl  LowDose       22.350       30.625     -8.275 -1.4984 0.1340 0.1526
+   Ctrl vs HighDose    Ctrl HighDose       22.350       38.525    -16.175 -2.9289 0.0034 0.0102
+LowDose vs HighDose LowDose HighDose       30.625       38.525     -7.900 -1.4305 0.1526 0.1526
+
+=== PAIRWISE EFFECT SIZES ===
+               pair      g1       g2  cliffs_delta  delta_lo  delta_hi  HL_shift   HL_lo  HL_hi  median_diff  mdiff_lo  mdiff_hi  MW_U  MW_p
+    Ctrl vs LowDose    Ctrl  LowDose        -0.275    -0.620     0.095     -1.76  -5.320   0.50       -2.035    -5.560     1.785 145.0 0.140
+   Ctrl vs HighDose    Ctrl HighDose        -0.540    -0.815    -0.210     -5.62 -11.475  -1.40       -6.115   -12.186    -0.575  92.0 0.004
+LowDose vs HighDose LowDose HighDose        -0.262    -0.595     0.095     -2.94  -9.010   0.75       -4.080   -10.625     2.105 147.5 0.160
+
+=== GROUP MEDIAN/MEAN BOOTSTRAP CI ===
+          median  median_lo  median_hi    mean  mean_lo  mean_hi
+group                                                           
+Ctrl       3.505      1.915      5.180   3.788    2.764    4.849
+LowDose    5.540      2.745      8.405   7.694    4.583   11.333
+HighDose   9.620      4.420     14.955  12.568    8.120   17.938
+
+=== SENSITIVITY ===
+Classical ANOVA raw: F(2,57)=5.637, p=0.00584
+Welch ANOVA raw: F(2,28.42)=7.063, p=0.00323
+Permutation ANOVA raw: F=5.637, p=0.00390
+ANOVA log: F(2,57)=4.712, p=0.01277
+KRUSKAL-WALLIS log: H=8.580, p=0.01371
+Permutation ANOVA log: F=4.712, p=0.01340
+
+Saved figure1.png, figure1.pdf and summary CSVs to C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\simple_prompt\t08

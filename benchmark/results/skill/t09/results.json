@@ -1,0 +1,258 @@
+{
+  "meta": {
+    "tool": "paper-ready",
+    "version": "1.0.0",
+    "generated_at": "2026-12-16 18:22:43",
+    "environment": {
+      "python": "3.13.11",
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3",
+      "matplotlib": "3.10.8"
+    },
+    "title": "统计分析报告",
+    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t09_correlation_outlier\\data.csv"
+  },
+  "input": {
+    "n_rows": 31,
+    "n_cols": 2,
+    "columns": [
+      "x",
+      "y"
+    ]
+  },
+  "design": {
+    "type": "correlation",
+    "x": "x",
+    "y": "y",
+    "n": 31
+  },
+  "data_profile": {
+    "n_rows": 31,
+    "n_cols": 2,
+    "columns": [
+      "x",
+      "y"
+    ],
+    "missing": {
+      "x": 0,
+      "y": 0
+    },
+    "duplicate_rows": 0,
+    "column_profiles": {
+      "x": {
+        "kind": "numeric",
+        "n": 31,
+        "mean": 5.4961290322580645,
+        "sd": 3.888895882226175,
+        "sem": 0.6984663194779135,
+        "median": 4.94,
+        "q1": 4.025,
+        "q3": 6.21,
+        "iqr": 2.1849999999999996,
+        "min": 2.24,
+        "max": 25.0,
+        "skew": 4.400867255344179,
+        "n_outliers_iqr": 1,
+        "outlier_values": [
+          25.0
+        ]
+      },
+      "y": {
+        "kind": "numeric",
+        "n": 31,
+        "mean": 2.9983870967741937,
+        "sd": 6.329908423125985,
+        "sem": 1.136885114137369,
+        "median": 2.26,
+        "q1": 0.2,
+        "q3": 3.7199999999999998,
+        "iqr": 3.5199999999999996,
+        "min": -2.15,
+        "max": 35.0,
+        "skew": 4.530589403254957,
+        "n_outliers_iqr": 1,
+        "outlier_values": [
+          35.0
+        ]
+      }
+    }
+  },
+  "descriptives": {
+    "x": {
+      "n": 31,
+      "mean": 5.4961290322580645,
+      "sd": 3.888895882226175,
+      "sem": 0.6984663194779135,
+      "median": 4.94,
+      "q1": 4.025,
+      "q3": 6.21,
+      "iqr": 2.1849999999999996,
+      "min": 2.24,
+      "max": 25.0,
+      "skew": 4.400867255344179,
+      "n_outliers_iqr": 1,
+      "outlier_values": [
+        25.0
+      ]
+    },
+    "y": {
+      "n": 31,
+      "mean": 2.9983870967741937,
+      "sd": 6.329908423125985,
+      "sem": 1.136885114137369,
+      "median": 2.26,
+      "q1": 0.2,
+      "q3": 3.7199999999999998,
+      "iqr": 3.5199999999999996,
+      "min": -2.15,
+      "max": 35.0,
+      "skew": 4.530589403254957,
+      "n_outliers_iqr": 1,
+      "outlier_values": [
+        35.0
+      ]
+    }
+  },
+  "assumptions": {
+    "normality_x": {
+      "test": "Shapiro-Wilk",
+      "statistic": 0.5134696792133311,
+      "p_value": 5.178804807426628e-09,
+      "normal": false,
+      "n": 31,
+      "note": null
+    },
+    "normality_y": {
+      "test": "Shapiro-Wilk",
+      "statistic": 0.49410525033203245,
+      "p_value": 3.206177159685071e-09,
+      "normal": false,
+      "n": 31,
+      "note": null
+    }
+  },
+  "primary_test": {
+    "name": "Spearman rank correlation",
+    "short_name": "Spearman rho",
+    "statistic_name": "rho",
+    "statistic": 0.19296300128308683,
+    "df": null,
+    "p_value": 0.2983227314637604,
+    "significant": false,
+    "alpha": 0.05,
+    "alternative": "two-sided"
+  },
+  "effect_size": {
+    "name": "Spearman rho",
+    "value": 0.19296300128308683,
+    "ci_low": -0.17322762736242658,
+    "ci_high": 0.5122814777187532,
+    "ci_method": "Fisher z approximation (95%)"
+  },
+  "sensitivity": {
+    "name": "Pearson r (sensitivity)",
+    "statistic": 0.889603696062381,
+    "p_value": 2.2100142857258306e-11
+  },
+  "posthoc": [],
+  "multiplicity": {
+    "method": "none (single primary test)",
+    "n_comparisons": 0
+  },
+  "multiplicity_placeholder": null,
+  "decision_path": [
+    "设计识别：双连续变量相关分析（x vs y，n = 31），双侧检验，α = 0.05",
+    "正态性：至少一个变量偏离正态或无法判定 → Spearman 秩相关；附 Pearson 作为对照。",
+    "多重比较：单次主检验，无需校正。"
+  ],
+  "caveats": [
+    "相关不等于因果：横断面相关分析无法排除混杂因素与反向因果；如需因果结论，应使用实验或准实验设计。",
+    "Pearson r (0.89) 与 Spearman rho (0.19) 相差较大，提示存在离群点或非线性关系，解释需谨慎。"
+  ],
+  "warnings": [],
+  "figure": {
+    "stem": "figure1",
+    "files": {
+      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t09\\figure1.pdf",
+      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t09\\figure1.png",
+      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t09\\figure1.svg"
+    },
+    "caption": "图 1. x 与 y 的相关散点（n = 31；直线为最小二乘拟合）。Spearman rank correlation：rho = 0.193（95% CI [-0.173, 0.512]），p = 0.298。相关不等于因果。",
+    "audit": [
+      {
+        "item": "矢量输出 PDF/SVG",
+        "status": "pass",
+        "detail": "figure1.pdf / figure1.svg"
+      },
+      {
+        "item": "PNG 300 dpi",
+        "status": "pass",
+        "detail": "figure1.png @300dpi"
+      },
+      {
+        "item": "字号 ≥ 7 pt",
+        "status": "pass",
+        "detail": "最小字号 7.5 pt"
+      },
+      {
+        "item": "色盲友好配色（Okabe-Ito）",
+        "status": "pass",
+        "detail": "使用 Okabe-Ito 调色板"
+      },
+      {
+        "item": "展示个体数据点",
+        "status": "pass",
+        "detail": "散点展示每个样本"
+      },
+      {
+        "item": "误差线含义写明",
+        "status": "na",
+        "detail": "该图形类型无误差线"
+      },
+      {
+        "item": "标注样本量 n",
+        "status": "pass",
+        "detail": "坐标轴 / 图注含 n"
+      },
+      {
+        "item": "坐标轴含单位",
+        "status": "warn",
+        "detail": "未提供单位，请用 --unit 指定"
+      },
+      {
+        "item": "无文字重叠",
+        "status": "pass",
+        "detail": "未检出文字边界框重叠"
+      },
+      {
+        "item": "去除顶部/右侧边框",
+        "status": "pass",
+        "detail": "top/right spines removed"
+      }
+    ],
+    "audit_summary": {
+      "pass": 8,
+      "warn": 1,
+      "fail": 0,
+      "na": 1,
+      "compliance": 0.889
+    },
+    "used_colors": [
+      "#0072B2",
+      "#000000"
+    ]
+  },
+  "report_text": {
+    "methods_zh": "使用 Python 3（SciPy）进行双变量相关分析。连续变量以均值 ± 标准差与中位数 [IQR] 描述；先以 Shapiro-Wilk 检验评估两变量正态性，据此选择 Pearson 或 Spearman 相关，报告相关系数及其 95% 置信区间。双侧检验，α = 0.05。",
+    "results_zh": "共纳入 n = 31 对完整观测。x 与 y 的 Spearman rank correlation 结果为 ρ = 0.193, p = 0.298，Spearman rho = 0.193（95% CI [-0.173, 0.512]）；在 α = 0.05 水平下，相关无统计学意义。相关不等于因果。敏感性分析（Pearson r (sensitivity)）：0.89，p < 0.001。",
+    "methods_en": "Bivariate correlation analysis was performed in Python 3 (SciPy). Continuous variables are summarised as mean ± SD and median [IQR]. Normality of both variables was assessed with the Shapiro-Wilk test; Pearson or Spearman correlation was chosen accordingly, with the correlation coefficient and its 95% CI reported. Tests were two-sided with α = 0.05.",
+    "results_en": "A total of 31 complete pairs were analysed. Spearman rank correlation between x and y: ρ = 0.193, p = 0.298; Spearman rho = 0.193 (95% CI [-0.173, 0.512]); at α = 0.05, the correlation was not statistically significant. Correlation does not imply causation. Sensitivity analysis (Pearson r (sensitivity)): statistic = 0.89, p < 0.001."
+  },
+  "traceability": {
+    "checked": 14,
+    "matched": 14,
+    "rate": 1.0,
+    "unmatched": []
+  }
+}
