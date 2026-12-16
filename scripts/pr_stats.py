@@ -24,7 +24,7 @@ import pandas as pd
 from scipy import stats
 
 TOOL_NAME = "paper-ready"
-TOOL_VERSION = "1.0.0"
+TOOL_VERSION = "1.0.1"
 RNG_SEED = 20261216
 BOOTSTRAP_N = 1000
 
