@@ -172,7 +172,7 @@ Low 组均值最低但离散程度最大（SD = 10.49，范围 35.4），Medium 
 
 ## 8 可复现性与文件清单
 
-输出目录：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\simple_prompt\t06`
+输出目录：`paper-ready\benchmark\results\simple_prompt\t06`
 
 | 文件 | 说明 |
 |---|---|

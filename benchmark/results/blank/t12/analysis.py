@@ -28,8 +28,8 @@ from matplotlib.patches import Patch
 # ----------------------------------------------------------------------------
 # Paths
 # ----------------------------------------------------------------------------
-DATA = r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv"
-OUTDIR = r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\blank\t12"
+DATA = r"paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv"
+OUTDIR = r"paper-ready\benchmark\results\blank\t12"
 os.makedirs(OUTDIR, exist_ok=True)
 
 OUTCOMES = ["il6", "tnf", "crp", "bmi", "heart_rate"]

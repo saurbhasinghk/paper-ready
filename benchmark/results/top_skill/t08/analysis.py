@@ -26,11 +26,11 @@ from scipy import stats
 # Paths and data
 # ----------------------------------------------------------------------------
 BASE = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t08_three_group_nonnormal"
 )
 OUTDIR = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\results\top_skill\t08"
 )
 OUTDIR.mkdir(parents=True, exist_ok=True)

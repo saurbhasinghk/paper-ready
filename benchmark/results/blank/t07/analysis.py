@@ -25,11 +25,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
 TASK_DIR = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t07_three_group_unequal_var"
 )
 OUT_DIR = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\results\blank\t07"
 )
 OUT_DIR.mkdir(parents=True, exist_ok=True)

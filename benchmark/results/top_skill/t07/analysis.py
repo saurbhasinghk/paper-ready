@@ -41,7 +41,7 @@ from matplotlib.ticker import MultipleLocator
 
 SEED = 20261216
 DEFAULT_DATA = (
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv"
 )
 

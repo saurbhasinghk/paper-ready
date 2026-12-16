@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv` · 生成时间：2026-12-16 18:22:43
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv` · 生成时间：2026-12-16 18:22:43
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t09'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv' --outdir 'paper-ready\benchmark\results\skill\t09'
 ```
 
 ## 0. 结论速览
@@ -47,7 +47,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t09\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t09\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t09\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t09\figure1.pdf`、`paper-ready\benchmark\results\skill\t09\figure1.png`、`paper-ready\benchmark\results\skill\t09\figure1.svg`
 - 图注：图 1. x 与 y 的相关散点（n = 31；直线为最小二乘拟合）。Spearman rank correlation：rho = 0.193（95% CI [-0.173, 0.512]），p = 0.298。相关不等于因果。
 
 ### 图表自检
@@ -109,7 +109,7 @@ A total of 31 complete pairs were analysed. Spearman rank correlation between x 
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t09'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv' --outdir 'paper-ready\benchmark\results\skill\t09'
 ```
 
 - 数字溯源校验：14/14 个小数数字可在 results.json 中找到（匹配率 100%）。

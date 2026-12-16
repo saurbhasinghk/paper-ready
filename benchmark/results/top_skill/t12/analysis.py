@@ -44,7 +44,7 @@ TABLEDIR = OUTDIR / "tables"
 TABLEDIR.mkdir(parents=True, exist_ok=True)
 
 DATA_PATH = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv"
 )
 

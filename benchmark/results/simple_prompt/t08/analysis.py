@@ -20,9 +20,9 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 # ----------------------------------------------------------------------------- paths
-DATA = (r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+DATA = (r"."
         r"\paper-ready\benchmark\tasks\t08_three_group_nonnormal\data.csv")
-OUTDIR = (r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+OUTDIR = (r"."
           r"\paper-ready\benchmark\results\simple_prompt\t08")
 os.makedirs(OUTDIR, exist_ok=True)
 

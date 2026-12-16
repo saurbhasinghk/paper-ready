@@ -11,7 +11,7 @@
       "matplotlib": "3.10.8"
     },
     "title": "统计分析报告",
-    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t04_paired_before_after\\data.csv"
+    "input_file": "paper-ready\\benchmark\\tasks\\t04_paired_before_after\\data.csv"
   },
   "input": {
     "n_rows": 20,
@@ -210,9 +210,9 @@
   "figure": {
     "stem": "figure1",
     "files": {
-      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t04\\figure1.pdf",
-      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t04\\figure1.png",
-      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t04\\figure1.svg"
+      "pdf": "paper-ready\\benchmark\\results\\skill\\t04\\figure1.pdf",
+      "png": "paper-ready\\benchmark\\results\\skill\\t04\\figure1.png",
+      "svg": "paper-ready\\benchmark\\results\\skill\\t04\\figure1.svg"
     },
     "caption": "图 1. pre 与 post 的配对比较（灰线连接同一受试者的两次测量；点 = 单个样本；误差线 = 均值 ± 标准差；n = 20 对）。Paired samples t-test：p < 0.001；Cohen's d_z = 1.4（95% CI [0.781, 2.01]）。",
     "audit": [

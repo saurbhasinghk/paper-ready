@@ -11,7 +11,7 @@
       "matplotlib": "3.10.8"
     },
     "title": "统计分析报告",
-    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t03_two_group_skewed_outliers\\data.csv"
+    "input_file": "paper-ready\\benchmark\\tasks\\t03_two_group_skewed_outliers\\data.csv"
   },
   "input": {
     "n_rows": 60,
@@ -203,9 +203,9 @@
   "figure": {
     "stem": "figure1",
     "files": {
-      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t03\\figure1.pdf",
-      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t03\\figure1.png",
-      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t03\\figure1.svg"
+      "pdf": "paper-ready\\benchmark\\results\\skill\\t03\\figure1.pdf",
+      "png": "paper-ready\\benchmark\\results\\skill\\t03\\figure1.png",
+      "svg": "paper-ready\\benchmark\\results\\skill\\t03\\figure1.svg"
     },
     "caption": "图 1. Control 与 Stress 的 cortisol 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 30/30）。Mann-Whitney U test：p = 0.252；rank-biserial correlation r = -0.173（95% CI [-0.445, 0.116]）。",
     "audit": [

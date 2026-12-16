@@ -408,11 +408,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--data",
-        default=r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv",
+        default=r"paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv",
     )
     parser.add_argument(
         "--outdir",
-        default=r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\simple_prompt\t07",
+        default=r"paper-ready\benchmark\results\simple_prompt\t07",
     )
     args = parser.parse_args()
     os.makedirs(args.outdir, exist_ok=True)

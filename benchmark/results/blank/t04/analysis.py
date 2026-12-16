@@ -19,8 +19,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-TASK_DIR = r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t04_paired_before_after"
-OUT_DIR = r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\blank\t04"
+TASK_DIR = r"paper-ready\benchmark\tasks\t04_paired_before_after"
+OUT_DIR = r"paper-ready\benchmark\results\blank\t04"
 DATA_PATH = os.path.join(TASK_DIR, "data.csv")
 
 os.makedirs(OUT_DIR, exist_ok=True)

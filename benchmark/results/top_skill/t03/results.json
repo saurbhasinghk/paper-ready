@@ -1,6 +1,6 @@
 {
   "data": {
-    "path": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t03_two_group_skewed_outliers\\data.csv",
+    "path": "paper-ready\\benchmark\\tasks\\t03_two_group_skewed_outliers\\data.csv",
     "n_rows": 60,
     "n_control": 30,
     "n_stress": 30,

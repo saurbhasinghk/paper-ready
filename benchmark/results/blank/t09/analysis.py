@@ -28,7 +28,7 @@ from matplotlib.gridspec import GridSpec
 # ----------------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 DATA = (Path(sys.argv[1]) if len(sys.argv) > 1 else
-        Path(r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+        Path(r"."
              r"\paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv"))
 OUTDIR = HERE
 FIG1 = OUTDIR / "figure1.png"

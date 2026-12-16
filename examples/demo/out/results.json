@@ -11,7 +11,7 @@
       "matplotlib": "3.10.8"
     },
     "title": "示例：两组独立样本比较",
-    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\examples\\demo\\data.csv"
+    "input_file": "paper-ready\\examples\\demo\\data.csv"
   },
   "input": {
     "n_rows": 60,

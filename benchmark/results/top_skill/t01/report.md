@@ -2,8 +2,8 @@
 
 **任务编号**：t01（two-group normal equal baseline）  
 **分析日期**：2026-12-16  
-**数据文件**：`C:/Users/admin/.zcode/workspace/draft-23f97b43-4487-42bf-922c-735442f60496/paper-ready/benchmark/tasks/t01_two_group_normal_equal/data.csv`  
-**输出目录**：`C:/Users/admin/.zcode/workspace/draft-23f97b43-4487-42bf-922c-735442f60496/paper-ready/benchmark/results/top_skill/t01`  
+**数据文件**：`paper-ready/benchmark/tasks/t01_two_group_normal_equal/data.csv`  
+**输出目录**：`paper-ready/benchmark/results/top_skill/t01`  
 **可复现代码**：`analysis.py`（随机种子 `20261216`）
 
 ---
@@ -129,7 +129,7 @@
 
 ## 8. 可复现性与软件环境
 
-- **分析脚本**：`C:/Users/admin/.zcode/workspace/draft-23f97b43-4487-42bf-922c-735442f60496/paper-ready/benchmark/results/top_skill/t01/analysis.py`；直接运行即可复现本报告与全部图件。
+- **分析脚本**：`paper-ready/benchmark/results/top_skill/t01/analysis.py`；直接运行即可复现本报告与全部图件。
 - **环境**：Python 3.13.11；numpy 2.4.2；scipy 1.17.1；pandas 2.3.3；matplotlib 3.10.8；Pillow 11.3.0（PNG 导出为不透明 RGB）。
 - **随机种子**：`20261216`（用于面板抖动与非参数 Bootstrap）。
 - **数据处理**：原始 `data.csv` 只读；无缺失值、无异常值剔除、无变量变换、无多重插补；分析样本量 = 60（与原始行数一致）。

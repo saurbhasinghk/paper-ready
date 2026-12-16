@@ -42,4 +42,4 @@ ANOVA log: F(2,57)=4.712, p=0.01277
 KRUSKAL-WALLIS log: H=8.580, p=0.01371
 Permutation ANOVA log: F=4.712, p=0.01340
 
-Saved figure1.png, figure1.pdf and summary CSVs to C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\simple_prompt\t08
+Saved figure1.png, figure1.pdf and summary CSVs to paper-ready\benchmark\results\simple_prompt\t08

@@ -1,8 +1,8 @@
 # 任务 t03 分析报告：偏态分布与离群点下的两组比较（Control vs. Stress）
 
-**数据文件**：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv`
-**输出目录**：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\top_skill\t03`
-**分析代码**：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\top_skill\t03\analysis.py`（可完整复现本报告与全部图表）
+**数据文件**：`paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv`
+**输出目录**：`paper-ready\benchmark\results\top_skill\t03`
+**分析代码**：`paper-ready\benchmark\results\top_skill\t03\analysis.py`（可完整复现本报告与全部图表）
 
 ---
 

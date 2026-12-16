@@ -52,7 +52,7 @@ DATA_PATH = (
 # Fallback: explicit absolute path (robust if script is moved)
 if not DATA_PATH.exists():
     DATA_PATH = Path(
-        r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+        r"."
         r"\paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv"
     )
 

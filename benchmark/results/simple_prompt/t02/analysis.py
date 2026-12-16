@@ -35,7 +35,7 @@ from scipy import stats
 # Paths and constants
 # --------------------------------------------------------------------------- #
 TASK_DIR = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t02_two_group_unequal_var"
 )
 DATA_PATH = TASK_DIR / "data.csv"

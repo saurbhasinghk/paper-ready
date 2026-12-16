@@ -11,7 +11,7 @@
       "matplotlib": "3.10.8"
     },
     "title": "统计分析报告",
-    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t02_two_group_unequal_var\\data.csv"
+    "input_file": "paper-ready\\benchmark\\tasks\\t02_two_group_unequal_var\\data.csv"
   },
   "input": {
     "n_rows": 50,
@@ -186,9 +186,9 @@
   "figure": {
     "stem": "figure1",
     "files": {
-      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t02\\figure1.pdf",
-      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t02\\figure1.png",
-      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t02\\figure1.svg"
+      "pdf": "paper-ready\\benchmark\\results\\skill\\t02\\figure1.pdf",
+      "png": "paper-ready\\benchmark\\results\\skill\\t02\\figure1.png",
+      "svg": "paper-ready\\benchmark\\results\\skill\\t02\\figure1.svg"
     },
     "caption": "图 1. Control 与 Drug 的 biomarker 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 10/40）。Welch's t-test：p < 0.001；Hedges' g = -0.678（95% CI [-1.08, -0.335]）。",
     "audit": [

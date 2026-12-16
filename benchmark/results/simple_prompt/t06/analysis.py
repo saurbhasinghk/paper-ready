@@ -26,7 +26,7 @@ from matplotlib.lines import Line2D
 # ------------------------------------------------------------------------------
 OUT_DIR = Path(__file__).resolve().parent
 DATA_FILE = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t06_three_group_anova\data.csv"
 )
 GROUPS = ["Low", "Medium", "High"]

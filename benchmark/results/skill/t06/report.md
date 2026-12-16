@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t06_three_group_anova\data.csv` · 生成时间：2026-12-16 18:22:30
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t06_three_group_anova\data.csv` · 生成时间：2026-12-16 18:22:30
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t06_three_group_anova\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t06' --unit kg
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t06_three_group_anova\data.csv' --outdir 'paper-ready\benchmark\results\skill\t06' --unit kg
 ```
 
 ## 0. 结论速览
@@ -58,7 +58,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t06\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t06\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t06\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t06\figure1.pdf`、`paper-ready\benchmark\results\skill\t06\figure1.png`、`paper-ready\benchmark\results\skill\t06\figure1.svg`
 - 图注：图 1. 3 组 yield 比较（点 = 单个样本；误差线 = 均值 ± 标准差；各组 n 见图）。One-way ANOVA (Fisher)：p < 0.001；eta squared (η²) = 0.267；事后显著比较：Low vs High (p_adj = 5.92e-04)；Medium vs High (p_adj = 0.00369)。
 
 ### 图表自检
@@ -118,7 +118,7 @@ Descriptive statistics for yield: Low (mean ± SD = 49.9 ± 10.5, n = 18); Mediu
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t06_three_group_anova\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t06' --unit kg
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t06_three_group_anova\data.csv' --outdir 'paper-ready\benchmark\results\skill\t06' --unit kg
 ```
 
 - 数字溯源校验：20/20 个小数数字可在 results.json 中找到（匹配率 100%）。

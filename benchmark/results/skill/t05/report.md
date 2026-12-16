@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t05_paired_nonnormal\data.csv` · 生成时间：2026-12-16 18:22:26
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t05_paired_nonnormal\data.csv` · 生成时间：2026-12-16 18:22:26
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t05_paired_nonnormal\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t05'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t05_paired_nonnormal\data.csv' --outdir 'paper-ready\benchmark\results\skill\t05'
 ```
 
 ## 0. 结论速览
@@ -50,7 +50,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t05\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t05\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t05\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t05\figure1.pdf`、`paper-ready\benchmark\results\skill\t05\figure1.png`、`paper-ready\benchmark\results\skill\t05\figure1.svg`
 - 图注：图 1. pre 与 post 的配对比较（灰线连接同一受试者的两次测量；点 = 单个样本；误差线 = 均值 ± 标准差；n = 24 对）。Wilcoxon signed-rank test：p = 0.021；matched-pairs rank-biserial r = 0.533（95% CI [0.02, 0.993]）。
 
 ### 图表自检
@@ -110,7 +110,7 @@ A total of 24 paired observations were analysed: pre mean ± SD = 124 ± 9.67, p
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t05_paired_nonnormal\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t05'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t05_paired_nonnormal\data.csv' --outdir 'paper-ready\benchmark\results\skill\t05'
 ```
 
 - 数字溯源校验：22/22 个小数数字可在 results.json 中找到（匹配率 100%）。

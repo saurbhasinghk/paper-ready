@@ -29,7 +29,7 @@ from matplotlib.lines import Line2D
 # --------------------------------------------------------------------------
 HERE = Path(__file__).resolve().parent
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv"
 )
 OUT = HERE

@@ -33,8 +33,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-OUTDIR = r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\blank\t10"
-DATA = r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv"
+OUTDIR = r"paper-ready\benchmark\results\blank\t10"
+DATA = r"paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv"
 
 if len(sys.argv) > 1:
     DATA = sys.argv[1]

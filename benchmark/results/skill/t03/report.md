@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv` · 生成时间：2026-12-16 18:22:18
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv` · 生成时间：2026-12-16 18:22:18
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t03'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv' --outdir 'paper-ready\benchmark\results\skill\t03'
 ```
 
 ## 0. 结论速览
@@ -52,7 +52,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t03\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t03\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t03\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t03\figure1.pdf`、`paper-ready\benchmark\results\skill\t03\figure1.png`、`paper-ready\benchmark\results\skill\t03\figure1.svg`
 - 图注：图 1. Control 与 Stress 的 cortisol 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 30/30）。Mann-Whitney U test：p = 0.252；rank-biserial correlation r = -0.173（95% CI [-0.445, 0.116]）。
 
 ### 图表自检
@@ -113,7 +113,7 @@ For cortisol, the Control group (mean ± SD = 5.14 ± 3.46, n = 30) was compared
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t03'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t03_two_group_skewed_outliers\data.csv' --outdir 'paper-ready\benchmark\results\skill\t03'
 ```
 
 - 数字溯源校验：34/34 个小数数字可在 results.json 中找到（匹配率 100%）。

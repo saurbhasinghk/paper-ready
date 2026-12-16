@@ -22,7 +22,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 # ----------------------------------------------------------------------------- paths
-DATA = Path(r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+DATA = Path(r"."
             r"\paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv")
 OUTDIR = Path(__file__).resolve().parent
 OUTDIR.mkdir(parents=True, exist_ok=True)

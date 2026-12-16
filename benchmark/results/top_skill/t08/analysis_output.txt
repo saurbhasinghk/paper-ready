@@ -59,4 +59,4 @@ Ctrl     - LowDose : median diff = -2.04, 95% CI [-5.52, +1.83]
 Ctrl     - HighDose: median diff = -6.12, 95% CI [-11.90, -0.48]
 LowDose  - HighDose: median diff = -4.08, 95% CI [-10.62, +2.09]
 
-Saved figure1.png / figure1.pdf / figure1.svg to C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\top_skill\t08
+Saved figure1.png / figure1.pdf / figure1.svg to paper-ready\benchmark\results\top_skill\t08

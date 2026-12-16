@@ -11,7 +11,7 @@
       "matplotlib": "3.10.8"
     },
     "title": "统计分析报告",
-    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t12_multiple_outcomes\\data.csv"
+    "input_file": "paper-ready\\benchmark\\tasks\\t12_multiple_outcomes\\data.csv"
   },
   "input": {
     "n_rows": 56,
@@ -799,9 +799,9 @@
   "figure": {
     "stem": "figure1",
     "files": {
-      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t12\\figure1.pdf",
-      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t12\\figure1.png",
-      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t12\\figure1.svg"
+      "pdf": "paper-ready\\benchmark\\results\\skill\\t12\\figure1.pdf",
+      "png": "paper-ready\\benchmark\\results\\skill\\t12\\figure1.png",
+      "svg": "paper-ready\\benchmark\\results\\skill\\t12\\figure1.svg"
     },
     "caption": "图 1. il6: p = 0.141, p_adj = 0.424；tnf: p = 1.94e-06, p_adj = 9.69e-06；crp: p = 0.0444, p_adj = 0.177；bmi: p = 0.34, p_adj = 0.68；heart_rate: p = 0.583, p_adj = 0.68（点 = 单个样本；误差线 = 均值 ± 标准差；跨结局 p 值经 Holm 校正）。",
     "audit": [

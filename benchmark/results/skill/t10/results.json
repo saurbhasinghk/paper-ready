@@ -11,7 +11,7 @@
       "matplotlib": "3.10.8"
     },
     "title": "统计分析报告",
-    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t10_categorical_fisher\\data.csv"
+    "input_file": "paper-ready\\benchmark\\tasks\\t10_categorical_fisher\\data.csv"
   },
   "input": {
     "n_rows": 20,
@@ -132,9 +132,9 @@
   "figure": {
     "stem": "figure1",
     "files": {
-      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t10\\figure1.pdf",
-      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t10\\figure1.png",
-      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t10\\figure1.svg"
+      "pdf": "paper-ready\\benchmark\\results\\skill\\t10\\figure1.pdf",
+      "png": "paper-ready\\benchmark\\results\\skill\\t10\\figure1.png",
+      "svg": "paper-ready\\benchmark\\results\\skill\\t10\\figure1.svg"
     },
     "caption": "图 1. treatment 与 response 的构成比比较（柱内标注组内百分比与样本量；n = 20）。Fisher's exact test：p = 0.005；Cramér's V = 0.704。",
     "audit": [

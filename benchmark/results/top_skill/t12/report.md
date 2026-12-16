@@ -4,7 +4,7 @@
 - **数据**：`data.csv`（56 行 × 6 列：`group`, `il6`, `tnf`, `crp`, `bmi`, `heart_rate`）
 - **分析日期**：2026-12-16
 - **分析代码**：`analysis.py`（读取数据、计算全部统计量并生成图表、表格与本报告）
-- **输出目录**：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\top_skill\t12`
+- **输出目录**：`paper-ready\benchmark\results\top_skill\t12`
 
 ## 摘要
 

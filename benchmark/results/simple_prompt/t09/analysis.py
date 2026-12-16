@@ -41,7 +41,7 @@ from matplotlib.lines import Line2D
 import numpy.linalg as la
 
 DEFAULT_DATA = (
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t09_correlation_outlier\data.csv"
 )
 DEFAULT_OUTDIR = str(Path(__file__).resolve().parent)

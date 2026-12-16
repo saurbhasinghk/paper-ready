@@ -11,7 +11,7 @@
       "matplotlib": "3.10.8"
     },
     "title": "统计分析报告",
-    "input_file": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\tasks\\t09_correlation_outlier\\data.csv"
+    "input_file": "paper-ready\\benchmark\\tasks\\t09_correlation_outlier\\data.csv"
   },
   "input": {
     "n_rows": 31,
@@ -174,9 +174,9 @@
   "figure": {
     "stem": "figure1",
     "files": {
-      "pdf": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t09\\figure1.pdf",
-      "png": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t09\\figure1.png",
-      "svg": "C:\\Users\\admin\\.zcode\\workspace\\draft-23f97b43-4487-42bf-922c-735442f60496\\paper-ready\\benchmark\\results\\skill\\t09\\figure1.svg"
+      "pdf": "paper-ready\\benchmark\\results\\skill\\t09\\figure1.pdf",
+      "png": "paper-ready\\benchmark\\results\\skill\\t09\\figure1.png",
+      "svg": "paper-ready\\benchmark\\results\\skill\\t09\\figure1.svg"
     },
     "caption": "图 1. x 与 y 的相关散点（n = 31；直线为最小二乘拟合）。Spearman rank correlation：rho = 0.193（95% CI [-0.173, 0.512]），p = 0.298。相关不等于因果。",
     "audit": [

@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t02_two_group_unequal_var\data.csv` · 生成时间：2026-12-16 18:22:13
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t02_two_group_unequal_var\data.csv` · 生成时间：2026-12-16 18:22:13
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t02_two_group_unequal_var\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t02'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t02_two_group_unequal_var\data.csv' --outdir 'paper-ready\benchmark\results\skill\t02'
 ```
 
 ## 0. 结论速览
@@ -52,7 +52,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t02\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t02\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t02\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t02\figure1.pdf`、`paper-ready\benchmark\results\skill\t02\figure1.png`、`paper-ready\benchmark\results\skill\t02\figure1.svg`
 - 图注：图 1. Control 与 Drug 的 biomarker 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 10/40）。Welch's t-test：p < 0.001；Hedges' g = -0.678（95% CI [-1.08, -0.335]）。
 
 ### 图表自检
@@ -112,7 +112,7 @@ For biomarker, the Control group (mean ± SD = 19.5 ± 0.974, n = 10) was compar
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t02_two_group_unequal_var\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t02'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t02_two_group_unequal_var\data.csv' --outdir 'paper-ready\benchmark\results\skill\t02'
 ```
 
 - 数字溯源校验：34/34 个小数数字可在 results.json 中找到（匹配率 100%）。

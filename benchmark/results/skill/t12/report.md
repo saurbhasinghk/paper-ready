@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv` · 生成时间：2026-12-16 18:22:56
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv` · 生成时间：2026-12-16 18:22:56
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t12' --group group --outcomes il6,tnf,crp,bmi,heart_rate
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv' --outdir 'paper-ready\benchmark\results\skill\t12' --group group --outcomes il6,tnf,crp,bmi,heart_rate
 ```
 
 ## 0. 结论速览
@@ -55,7 +55,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t12\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t12\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t12\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t12\figure1.pdf`、`paper-ready\benchmark\results\skill\t12\figure1.png`、`paper-ready\benchmark\results\skill\t12\figure1.svg`
 - 图注：图 1. il6: p = 0.141, p_adj = 0.424；tnf: p = 1.94e-06, p_adj = 9.69e-06；crp: p = 0.0444, p_adj = 0.177；bmi: p = 0.34, p_adj = 0.68；heart_rate: p = 0.583, p_adj = 0.68（点 = 单个样本；误差线 = 均值 ± 标准差；跨结局 p 值经 Holm 校正）。
 
 ### 图表自检
@@ -115,7 +115,7 @@ il6: Student's independent samples t-test t(54) = -1.49, p = 0.141, adjusted p =
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t12' --group group --outcomes il6,tnf,crp,bmi,heart_rate
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t12_multiple_outcomes\data.csv' --outdir 'paper-ready\benchmark\results\skill\t12' --group group --outcomes il6,tnf,crp,bmi,heart_rate
 ```
 
 - 数字溯源校验：62/62 个小数数字可在 results.json 中找到（匹配率 100%）。

@@ -31,11 +31,11 @@ from matplotlib.ticker import FormatStrFormatter
 # Paths and global settings
 # ----------------------------------------------------------------------------
 TASK_DIR = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\tasks\t03_two_group_skewed_outliers"
 )
 OUT_DIR = Path(
-    r"C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496"
+    r"."
     r"\paper-ready\benchmark\results\simple_prompt\t03"
 )
 OUT_DIR.mkdir(parents=True, exist_ok=True)

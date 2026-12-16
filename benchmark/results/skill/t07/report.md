@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv` · 生成时间：2026-12-16 18:22:35
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv` · 生成时间：2026-12-16 18:22:35
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t07' --unit ms
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv' --outdir 'paper-ready\benchmark\results\skill\t07' --unit ms
 ```
 
 ## 0. 结论速览
@@ -58,7 +58,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t07\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t07\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t07\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t07\figure1.pdf`、`paper-ready\benchmark\results\skill\t07\figure1.png`、`paper-ready\benchmark\results\skill\t07\figure1.svg`
 - 图注：图 1. 3 组 response 比较（点 = 单个样本；误差线 = 均值 ± 标准差；各组 n 见图）。Welch's ANOVA：p < 0.001；eta squared (η²) = 0.134；事后显著比较：A vs B (p_adj = 0.00113)；A vs C (p_adj = 9.32e-04)。
 
 ### 图表自检
@@ -118,7 +118,7 @@ Descriptive statistics for response: A (mean ± SD = 50.2 ± 1.36, n = 10); B (m
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t07' --unit ms
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t07_three_group_unequal_var\data.csv' --outdir 'paper-ready\benchmark\results\skill\t07' --unit ms
 ```
 
 - 数字溯源校验：22/22 个小数数字可在 results.json 中找到（匹配率 100%）。

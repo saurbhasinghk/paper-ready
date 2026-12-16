@@ -1,9 +1,9 @@
 # 统计分析报告
 
-> 由 **paper-ready v1.0.0** 生成 · 输入文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv` · 生成时间：2026-12-16 18:22:47
+> 由 **paper-ready v1.0.0** 生成 · 输入文件：`paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv` · 生成时间：2026-12-16 18:22:47
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t10'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv' --outdir 'paper-ready\benchmark\results\skill\t10'
 ```
 
 ## 0. 结论速览
@@ -46,7 +46,7 @@ python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\dr
 
 ## 4. 图表
 
-- 文件：`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t10\figure1.pdf`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t10\figure1.png`、`C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t10\figure1.svg`
+- 文件：`paper-ready\benchmark\results\skill\t10\figure1.pdf`、`paper-ready\benchmark\results\skill\t10\figure1.png`、`paper-ready\benchmark\results\skill\t10\figure1.svg`
 - 图注：图 1. treatment 与 response 的构成比比较（柱内标注组内百分比与样本量；n = 20）。Fisher's exact test：p = 0.005；Cramér's V = 0.704。
 
 ### 图表自检
@@ -106,7 +106,7 @@ Contingency table analysis (treatment × response, n = 20): OR = 0.0278, p = 0.0
 - 复现命令：
 
 ```bash
-python scripts/paper_ready.py analyze --data 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv' --outdir 'C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\skill\t10'
+python scripts/paper_ready.py analyze --data 'paper-ready\benchmark\tasks\t10_categorical_fisher\data.csv' --outdir 'paper-ready\benchmark\results\skill\t10'
 ```
 
 - 数字溯源校验：8/8 个小数数字可在 results.json 中找到（匹配率 100%）。

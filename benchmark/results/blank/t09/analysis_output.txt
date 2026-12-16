@@ -54,5 +54,5 @@ R^2 check: full = 0.7914, clean = 0.0165
 Clean-model diagnostics: max h = 0.1454 (at x=2.24), max Cook's D = 0.1678 (at x=6.79), max |DFFITS| = 0.6041
 
 Figures saved:
-  C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\blank\t09\figure1.png
-  C:\Users\admin\.zcode\workspace\draft-23f97b43-4487-42bf-922c-735442f60496\paper-ready\benchmark\results\blank\t09\figure2.png
+  paper-ready\benchmark\results\blank\t09\figure1.png
+  paper-ready\benchmark\results\blank\t09\figure2.png
