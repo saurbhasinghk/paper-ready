@@ -35,10 +35,12 @@ import pr_stats
 import pr_verify
 
 
-def _split_cols(s: Optional[str]) -> Optional[List[str]]:
+def _split_cols(s: Any) -> Optional[List[str]]:
     if not s:
         return None
-    return [c.strip() for c in s.split(",") if c.strip()]
+    if isinstance(s, (list, tuple)):
+        return [str(c).strip() for c in s if str(c).strip()]
+    return [c.strip() for c in str(s).split(",") if c.strip()]
 
 
 def load_table(path: str | Path) -> pd.DataFrame:
@@ -103,7 +105,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--outdir", default="paper-ready-out", help="输出目录")
     p.add_argument("--design", default="auto",
                    choices=["auto", "two_independent", "multi_independent", "two_paired", "paired_long",
-                            "correlation", "linear_regression", "categorical", "multi_outcomes"])
+                            "correlation", "linear_regression", "logistic_regression", "categorical", "multi_outcomes"])
     p.add_argument("--outcome", help="结局/数值变量列名")
     p.add_argument("--group", help="分组列名")
     p.add_argument("--paired-cols", help="配对两列，逗号分隔，如 pre,post")
@@ -167,6 +169,7 @@ DESIGN_HELP = [
     ("paired_long", "同一批受试者多次测量（长表）", "--subject-col id --condition-col time --outcome Y"),
     ("correlation", "两个连续变量相关", "--x-col X --y-col Y"),
     ("linear_regression", "线性回归（OLS，多预测变量）", "--outcome Y --predictors X1,X2"),
+    ("logistic_regression", "二分类 Logistic 回归（OR/95% CI）", "--outcome Y --predictors X1,X2"),
     ("categorical", "两个分类变量列联表", "--cat-cols A,B"),
     ("multi_outcomes", "多个结局变量 + 跨结局 Holm 校正", "--group G --outcomes Y1,Y2,Y3"),
 ]
@@ -230,11 +233,23 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
         encoding="utf-8",
     )
     (outdir / "report.md").write_text(md, encoding="utf-8")
+    html_path = None
+    try:
+        import pr_html
+        html_path = pr_html.render_html(md, result, outdir, title=args.title, command=cmd,
+                                        data_file=str(Path(args.data)))
+    except Exception as exc:
+        result["warnings"] = list(result.get("warnings", [])) + [f"HTML 报告生成失败: {exc}"]
+        (outdir / "results.json").write_text(
+            json.dumps(_json_safe(result), ensure_ascii=False, indent=2, default=_json_default),
+            encoding="utf-8",
+        )
 
     brief = {
         "design": result["design"]["type"],
         "primary_test": result.get("primary_test", {}).get("name") if result["design"]["type"] != "multi_outcomes" else "multi_outcomes",
         "report": str(outdir / "report.md"),
+        "html_report": str(html_path) if html_path else None,
         "results_json": str(outdir / "results.json"),
         "figure": result.get("figure", {}).get("files") if result.get("figure") else None,
         "traceability_rate": result["traceability"]["rate"],
@@ -249,6 +264,36 @@ ANALYZE_DEFAULTS: dict[str, Any] = {
     "condition_col": None, "x_col": None, "y_col": None, "cat_cols": None, "outcomes": None,
     "predictors": None, "alpha": 0.05, "unit": None, "y_label": None, "title": None, "no_figures": False,
 }
+
+
+MULTI_VALUE_FIELDS = ("paired_cols", "cat_cols", "outcomes", "predictors")
+CLI_FLAG_FIELDS = [
+    ("outcome", "--outcome"), ("group", "--group"), ("paired_cols", "--paired-cols"),
+    ("subject_col", "--subject-col"), ("condition_col", "--condition-col"),
+    ("x_col", "--x-col"), ("y_col", "--y-col"), ("predictors", "--predictors"),
+    ("cat_cols", "--cat-cols"), ("outcomes", "--outcomes"),
+    ("unit", "--unit"), ("y_label", "--y-label"), ("title", "--title"),
+]
+
+
+def build_analyze_command(spec: dict[str, Any], data_path: Path, outdir: Path) -> str:
+    """Serialize the effective analyze parameters so batch reports are fully reproducible."""
+    argv = ["python", "scripts/paper_ready.py", "analyze", "--data", str(data_path), "--outdir", str(outdir)]
+    if spec.get("design") and spec.get("design") != "auto":
+        argv += ["--design", str(spec["design"])]
+    for key, flag in CLI_FLAG_FIELDS:
+        value = spec.get(key)
+        if value is None or value == "":
+            continue
+        if isinstance(value, (list, tuple)):
+            value = ",".join(str(v) for v in value)
+        argv += [flag, str(value)]
+    alpha = spec.get("alpha")
+    if alpha is not None and float(alpha) != 0.05:
+        argv += ["--alpha", str(alpha)]
+    if spec.get("no_figures"):
+        argv.append("--no-figures")
+    return " ".join(shlex.quote(a) for a in argv)
 
 
 def cmd_batch(args: argparse.Namespace) -> int:
@@ -276,6 +321,9 @@ def cmd_batch(args: argparse.Namespace) -> int:
             continue
         spec = dict(ANALYZE_DEFAULTS)
         spec.update(item)
+        for key in MULTI_VALUE_FIELDS:
+            if isinstance(spec.get(key), (list, tuple)):
+                spec[key] = ",".join(str(v) for v in spec[key])
         if args.no_figures:
             spec["no_figures"] = True
         data_path = Path(spec["data"])
@@ -290,10 +338,7 @@ def cmd_batch(args: argparse.Namespace) -> int:
             outdir = base_out / f"{i:02d}_{data_path.stem}"
         ns_fields = {k: v for k, v in spec.items() if k not in ("data", "outdir")}
         ns = argparse.Namespace(data=str(data_path), outdir=str(outdir), **ns_fields)
-        fake_argv = ["analyze", "--data", str(data_path), "--outdir", str(outdir)]
-        if spec.get("title"):
-            fake_argv += ["--title", str(spec["title"])]
-        cmd_str = "python scripts/paper_ready.py " + " ".join(shlex.quote(a) for a in fake_argv)
+        cmd_str = build_analyze_command(spec, data_path, outdir)
         try:
             with contextlib.redirect_stdout(io.StringIO()):
                 cmd_analyze(ns, command_override=cmd_str)

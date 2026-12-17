@@ -71,7 +71,8 @@ def test_doctor_command(tmp_path: Path):
 def test_list_designs_command():
     proc = run_cli("list-designs")
     assert proc.returncode == 0
-    for key in ("two_independent", "multi_independent", "two_paired", "correlation", "categorical", "multi_outcomes"):
+    for key in ("two_independent", "multi_independent", "two_paired", "paired_long", "correlation",
+                "linear_regression", "logistic_regression", "categorical", "multi_outcomes"):
         assert key in proc.stdout
 
 
@@ -104,6 +105,8 @@ def test_demo_cli_with_figure_and_traceability(tmp_path: Path):
     assert result["figure"]["audit_summary"]["compliance"] == 1.0
     assert (outdir / "figure1.png").exists()
     assert (outdir / "report.md").exists()
+    html = (outdir / "report.html").read_text(encoding="utf-8")
+    assert "data:image/png;base64," in html and "<table>" in html and "目录" in html
 
 
 def test_excel_input_and_missing_values(tmp_path: Path):
@@ -167,6 +170,47 @@ def test_linear_regression_end_to_end(tmp_path: Path):
     assert result["figure"]["audit_summary"]["compliance"] == 1.0
 
 
+def test_logistic_regression_end_to_end(tmp_path: Path):
+    rng = np.random.default_rng(11)
+    n = 240
+    x1 = rng.normal(0, 1, n)
+    sex = rng.choice(["F", "M"], size=n)
+    eta = -0.5 + 1.3 * x1 + 0.8 * (sex == "M")
+    event = rng.random(n) < 1 / (1 + np.exp(-eta))
+    data = tmp_path / "logit.csv"
+    pd.DataFrame({"x1": x1, "sex": sex, "event": np.where(event, "yes", "no")}).to_csv(data, index=False)
+    outdir = tmp_path / "logit_out"
+    proc = run_cli("analyze", "--data", str(data), "--design", "logistic_regression",
+                   "--outcome", "event", "--predictors", "x1,sex", "--title", "Logistic Demo",
+                   "--outdir", str(outdir))
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["design"]["type"] == "logistic_regression"
+    assert result["design"]["event_level"] == "yes"
+    assert result["design"]["encoded_predictors"]["sex"] == {"F": 0.0, "M": 1.0}
+    assert "Logistic regression" in result["primary_test"]["name"]
+    coefs = {c["term"]: c for c in result["coefficients"]}
+    assert coefs["x1"]["odds_ratio"] > 2.0
+    assert coefs["sex"]["odds_ratio"] > 1.0
+    assert 0.5 <= result["effect_size"]["auc"] <= 1.0
+    assert result["traceability"]["rate"] == 1.0
+    assert result["figure"]["audit_summary"]["fail"] == 0
+    md = (outdir / "report.md").read_text(encoding="utf-8")
+    assert "Logistic 回归" in md and "OR" in md and "AUC" in md
+    html = (outdir / "report.html").read_text(encoding="utf-8")
+    assert "Logistic" in html and "data:image/png;base64," in html
+
+
+def test_auto_detects_binary_outcome_as_logistic():
+    rng = np.random.default_rng(5)
+    n = 80
+    x = rng.normal(0, 1, n)
+    y = (x + rng.normal(0, 0.5, n) > 0).astype(int)
+    df = pd.DataFrame({"x": x, "y": y})
+    spec = pr_stats.infer_columns_and_design(df, outcome="y", predictors=["x"])
+    assert spec["design"] == "logistic_regression"
+
+
 def test_batch_manifest(tmp_path: Path):
     manifest = tmp_path / "manifest.json"
     manifest.write_text(json.dumps({"analyses": [
@@ -181,6 +225,10 @@ def test_batch_manifest(tmp_path: Path):
     summary = json.loads((outdir / "batch_summary.json").read_text(encoding="utf-8"))
     assert summary["total"] == 2 and summary["failed"] == 0
     assert all(item["ok"] and item["traceability_rate"] == 1.0 for item in summary["items"])
+    first_report_path = Path(summary["items"][0]["report"])
+    first_report = first_report_path.read_text(encoding="utf-8")
+    assert "--group treatment" in first_report and "--outcome score" in first_report
+    assert first_report_path.with_name("report.html").exists()
 
 
 def test_infer_design_requires_explicit_columns_when_ambiguous():

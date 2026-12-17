@@ -112,7 +112,8 @@ def _audit_and_save(fig, outdir: Path, stem: str, *, caption: str, used_colors: 
     min_font = min([plt.rcParams["xtick.labelsize"], plt.rcParams["ytick.labelsize"], plt.rcParams["axes.labelsize"]])
     all_text = "\n".join(t for t, _ in texts) + "\n" + caption
     has_n = ("n=" in all_text.replace(" ", "")) or ("n =" in all_text)
-    has_units = bool(unit) or any("(" in t and ")" in t for t in (ax.get_ylabel() for ax in fig.axes) if t)
+    axis_labels = [ax.get_ylabel() for ax in fig.axes] + [ax.get_xlabel() for ax in fig.axes]
+    has_units = bool(unit) or any("(" in t and ")" in t for t in axis_labels if t)
 
     audit = [
         {"item": "矢量输出 PDF/SVG", "status": "pass", "detail": f"{stem}.pdf / {stem}.svg"},
@@ -359,6 +360,37 @@ def _linear_regression(result: Dict[str, Any], df: pd.DataFrame, title: Optional
     return fig, caption, used_colors, "pass", True
 
 
+
+def _logistic_regression(result: Dict[str, Any], df: pd.DataFrame, title: Optional[str] = None, unit: Optional[str] = None):
+    _setup_style()
+    design = result["design"]
+    outcome = design["outcome"]
+    pt = result["primary_test"]
+    es = result["effect_size"]
+    coefs = [c for c in result.get("coefficients", []) if c["term"] != "(Intercept)"]
+    fig, ax = plt.subplots(figsize=(max(3.5, 1.15 * len(coefs) + 0.8), 3.1))
+    for i, c in enumerate(coefs):
+        est, lo, hi = c.get("odds_ratio"), c.get("or_ci_low"), c.get("or_ci_high")
+        if est is None or lo is None or hi is None or est <= 0 or lo <= 0:
+            continue
+        ax.errorbar(est, i, xerr=[[est - lo], [hi - est]], fmt="o", color=OKABE_ITO[0],
+                    ecolor="black", capsize=3, ms=5, lw=1.0)
+    ax.axvline(1.0, color="black", lw=0.8, ls="--", alpha=0.4)
+    ax.set_xscale("log")
+    ax.set_yticks(list(range(len(coefs))))
+    ax.set_yticklabels([c["term"] for c in coefs])
+    ax.set_xlabel("Odds ratio (95% CI, log scale)")
+    ax.set_ylabel("Predictor")
+    ax.margins(y=0.15)
+    ax.set_title(f"Logistic: AUC = {fmt_num(es.get('auc'))}; {fmt_p(pt['p_value'])}", loc="left", fontsize=8)
+    if title:
+        fig.suptitle(title, fontsize=8.5)
+    caption = (f"图 1. 二分类 Logistic 回归的 OR 及 95% 置信区间（因变量 {outcome}；n = {design['n']}，"
+               f"事件 {design['events']} 例；横轴为对数刻度，虚线为 OR = 1）。整体 LR 检验：{fmt_p(pt['p_value'])}；"
+               f"McFadden 伪 R² = {fmt_num(es.get('value'))}，AUC = {fmt_num(es.get('auc'))}。")
+    return fig, caption, [OKABE_ITO[0], "#000000"], "na", None
+
+
 def _categorical(result: Dict[str, Any], df: pd.DataFrame, title: Optional[str] = None, unit: Optional[str] = None):
     _setup_style()
     design = result["design"]
@@ -454,6 +486,8 @@ def make_figure(result: Dict[str, Any], df: pd.DataFrame, outdir: str | Path, *,
         fig, caption, colors, indiv, errbar = _correlation(result, df, title=title, unit=unit)
     elif dtype == "linear_regression":
         fig, caption, colors, indiv, errbar = _linear_regression(result, df, title=title, unit=unit)
+    elif dtype == "logistic_regression":
+        fig, caption, colors, indiv, errbar = _logistic_regression(result, df, title=title, unit=unit)
     elif dtype == "categorical":
         fig, caption, colors, indiv, errbar = _categorical(result, df, title=title, unit=unit)
     elif dtype == "multi_outcomes":

@@ -3,7 +3,7 @@ name: paper-ready
 description: >-
   科研数据统计体检 + 投稿级作图。输入 CSV/TSV/Excel 实验数据，自动完成数据画像、正态性/方差齐性等前提检查、
   统计检验决策树选型（Student/Welch t、配对 t、Wilcoxon 符号秩、单因素/Welch ANOVA、Kruskal-Wallis、
-  Spearman/Pearson、Fisher 精确/卡方、跨结局 Holm 校正）、效应量与 95% 置信区间、事后两两比较（Tukey/Dunn/
+  Spearman/Pearson、OLS/Logistic 回归、Fisher 精确/卡方、跨结局 Holm 校正）、效应量与 95% 置信区间、事后两两比较（Tukey/Dunn/
   Holm）、Okabe-Ito 投稿级图表（含自动图表自检）以及可直接写入论文的中英文方法/结果段落；报告中每个数字
   都可追溯到 results.json，避免统计幻觉。适用于“帮我做统计检验 / 这组数据用什么检验 / 算效应量 / 画论文图 /
   审稿人挑错 / 多组比较 / 多重比较校正”等科研数据分析场景。
@@ -42,6 +42,7 @@ description: >-
 | 配对设计（长表） | 受试者 ID 列 + 条件/时间列 + 结局列 | `--subject-col ID --condition-col TIME --outcome Y` |
 | 双变量相关 | 两列连续变量 | `--x-col X --y-col Y` |
 | 线性回归（OLS） | 一个连续结局 + 一个或多个连续预测变量 | `--design linear_regression --outcome Y --predictors X1,X2` |
+| Logistic 回归 | 一个二分类结局 + 一个或多个预测变量 | `--design logistic_regression --outcome Y --predictors X1,X2` |
 | 分类列联表 | 两列分类变量 | `--cat-cols A,B` |
 | 多结局比较 | 一个分组列 + 多个数值结局列 | `--group G --outcomes Y1,Y2,Y3` |
 
@@ -71,6 +72,7 @@ python scripts/paper_ready.py analyze \
 | ≥3 组，非正态 | Kruskal-Wallis | ε² | Dunn + Holm |
 | 两个连续变量 | 正态→Pearson；否则→Spearman（另一个作敏感性分析） | r/ρ + Fisher z CI | — |
 | 线性回归（OLS） | 连续结局 + 预测变量 | 各系数 β + 95% CI、p；整体 F、R²、调整 R² | —（单个模型；VIF/残差诊断） |
+| Logistic 回归 | 二分类结局 + 预测变量 | 各系数 β、OR + 95% CI、p；整体 LR χ²、McFadden 伪 R²、AUC | —（单个模型；VIF/EPV/分离诊断） |
 | 2×2 且最小期望频数 <5 | Fisher 精确检验 | Cramér's V、OR | — |
 | 列联表其他 | Pearson 卡方（不做 Yates 校正） | Cramér's V | — |
 | 多结局 | 各结局分别按独立组决策树；跨结局 Holm 校正 | 各结局效应量 | — |
@@ -79,7 +81,7 @@ python scripts/paper_ready.py analyze \
 
 输出目录会包含：
 
-- `report.md`：数据画像、检验选择路径、前提检查、结果、图表与自检、中英文 Methods/Results 段落、审稿人自查、复现命令
+- `report.md` / `report.html`：数据画像、检验选择路径、前提检查、结果、图表与自检、中英文 Methods/Results 段落、审稿人自查、复现命令（HTML 为离线单文件，内嵌图）
 - `results.json`：所有数字的唯一来源（含假设检验、效应量、CI、描述统计、溯源校验结果）
 - `figure1.pdf` / `figure1.png`（300 dpi）/ `figure1.svg`：投稿级图
 
@@ -103,8 +105,9 @@ python scripts/paper_ready.py analyze \
 
 ### 5. 遇到不支持的设计
 
-本 Skill v1 支持上表的设计；若用户需要 Logistic/Cox 回归、重复测量混合模型、生存分析、贝叶斯、
-多重插补、倾向性评分等：明确说明超出范围，不要用 t 检验硬凑；可给出 R/Python 方案建议。
+本 Skill 支持上表的设计（含 OLS 与二分类 Logistic 回归）；若用户需要 Cox 回归/生存分析、重复测量混合模型、
+多分类/有序 Logistic、贝叶斯、多重插补、倾向性评分等：明确说明超出范围，不要用 t 检验硬凑；
+可给出 R/Python 方案建议。
 
 ## 铁律（不可违反）
 
@@ -129,6 +132,7 @@ python scripts/paper_ready.py analyze \
 | “同一批人前后测” | `--paired-cols pre,post` 或长表 `--subject-col id --condition-col time --outcome y` |
 | “x 和 y 相关吗” | `--x-col x --y-col y` |
 | “用 x1、x2 预测 y” | `--design linear_regression --outcome y --predictors x1,x2` |
+| “用 x1、x2 预测二分类结局 y” | `--design logistic_regression --outcome y --predictors x1,x2` |
 | “男女患病率有差异吗” | `--cat-cols sex,disease` |
 | “这几个指标两组间有差异吗” | `--group group --outcomes y1,y2,y3` |
 | 不知道参数 | 先 `--design auto`（仍需能推断出列）；报错时按提示补参数 |
@@ -144,6 +148,6 @@ python scripts/paper_ready.py analyze \
 
 - 所有 p 值、统计量、效应量、CI 均由 SciPy 函数与本 Skill 内公式计算，结果写入 `results.json`；
   报告文字由 `pr_report.py` 仅从 `results.json` 渲染，`pr_verify.py` 会校验文字中的小数数字 100% 可溯源。
-- 不支持的：回归/混合模型/生存/贝叶斯/缺失值多重插补；这些请使用 statsmodels/R 等专业工具。
+- 不支持的：Cox/生存分析、混合模型、多分类/有序 Logistic、贝叶斯、缺失值多重插补；这些请使用 statsmodels/R 等专业工具。
 - 方法学参考：Welch (1951) Welch ANOVA；Dunn (1964) Dunn's test；Holm (1979) Holm correction；
   Tukey HSD（SciPy `tukey_hsd`）；Hedges' g；Okabe & Ito (2008) 色盲友好配色。详见 README 引用与致敬。

@@ -21,10 +21,11 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
-from scipy import stats
+from scipy import optimize, stats
+from scipy.special import expit
 
 TOOL_NAME = "paper-ready"
-TOOL_VERSION = "1.0.1"
+TOOL_VERSION = "1.1.0"
 RNG_SEED = 20261216
 BOOTSTRAP_N = 1000
 
@@ -805,6 +806,195 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
     }
 
 
+
+def _encode_binary_target(series: pd.Series, name: str) -> Tuple[pd.Series, List[Any], str, Optional[Dict[str, float]]]:
+    """Encode a two-level outcome to 0/1; the sorted upper level is the event level."""
+    s = series.dropna()
+    if s.empty:
+        raise ValueError(f"logistic_regression outcome '{name}' has no non-missing values")
+    num = pd.to_numeric(s, errors="coerce")
+    if bool(num.notna().all()):
+        levels = sorted({float(v) for v in num.unique()})
+        if len(levels) != 2:
+            raise ValueError(f"logistic_regression requires a binary outcome; '{name}' has {len(levels)} numeric levels")
+        event = levels[1]
+        encoded = series.map(lambda v: np.nan if pd.isna(v) else (1.0 if float(v) == event else 0.0))
+        return encoded.astype(float), levels, str(event), None
+    levels = sorted({str(v) for v in s.astype(str).unique()})
+    if len(levels) != 2:
+        raise ValueError(f"logistic_regression requires a binary outcome; '{name}' has {len(levels)} levels")
+    mapping = {levels[0]: 0.0, levels[1]: 1.0}
+    encoded = series.map(lambda v: np.nan if pd.isna(v) else mapping.get(str(v), np.nan))
+    return encoded.astype(float), levels, levels[1], mapping
+
+
+def _encode_logistic_predictor(series: pd.Series, name: str) -> Tuple[pd.Series, Optional[Dict[str, float]]]:
+    """Numeric predictors pass through; binary string predictors are encoded 0/1."""
+    nonnull = series.dropna()
+    num = pd.to_numeric(nonnull, errors="coerce")
+    if bool(num.notna().all()):
+        return pd.to_numeric(series, errors="coerce").astype(float), None
+    levels = sorted({str(v) for v in nonnull.astype(str).unique()})
+    if len(levels) == 2:
+        mapping = {levels[0]: 0.0, levels[1]: 1.0}
+        encoded = series.map(lambda v: np.nan if pd.isna(v) else mapping.get(str(v), np.nan))
+        return encoded.astype(float), mapping
+    raise ValueError(
+        f"logistic_regression predictor '{name}' must be numeric or binary; "
+        f"got {len(levels)} non-numeric levels (create dummy variables first)"
+    )
+
+
+def _auc_score(y: np.ndarray, prob: np.ndarray) -> Optional[float]:
+    pos = prob[y == 1]
+    neg = prob[y == 0]
+    if len(pos) == 0 or len(neg) == 0:
+        return None
+    u = stats.mannwhitneyu(pos, neg, alternative="two-sided").statistic
+    return _f(float(u) / (len(pos) * len(neg)))
+
+
+def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_cols: Sequence[str],
+                                alpha: float = 0.05) -> Dict[str, Any]:
+    """Binary logistic regression with likelihood-ratio test, OR/95% CI, AUC and VIF."""
+    predictors = [c for c in predictor_cols if c]
+    if not predictors:
+        raise ValueError("logistic_regression requires at least one predictor column")
+    y_encoded, out_levels, event_level, outcome_mapping = _encode_binary_target(df[outcome_col], outcome_col)
+    encoded_predictors: Dict[str, Dict[str, float]] = {}
+    encoded_cols: Dict[str, pd.Series] = {}
+    for c in predictors:
+        enc, mapping = _encode_logistic_predictor(df[c], c)
+        if mapping:
+            encoded_predictors[c] = mapping
+        encoded_cols[c] = enc
+    sub = pd.DataFrame({"__y": y_encoded, **encoded_cols}).dropna()
+    n = int(len(sub))
+    k = len(predictors)
+    if n < k + 2:
+        raise ValueError(f"logistic_regression needs at least {k + 2} complete rows, got {n}")
+    y = sub["__y"].to_numpy(dtype=float)
+    n_events = int(y.sum())
+    if n_events == 0 or n_events == n:
+        raise ValueError("logistic_regression requires both events and non-events in complete rows")
+    X = np.column_stack([np.ones(n)] + [sub[c].to_numpy(dtype=float) for c in predictors])
+
+    p0 = float(n_events / n)
+    beta0 = np.zeros(k + 1)
+    beta0[0] = math.log(p0 / (1.0 - p0))
+
+    def _nll(b: np.ndarray) -> float:
+        eta = X @ b
+        return float(np.sum(np.logaddexp(0.0, eta) - y * eta))
+
+    def _grad(b: np.ndarray) -> np.ndarray:
+        return X.T @ (expit(X @ b) - y)
+
+    opt = optimize.minimize(_nll, beta0, jac=_grad, method="BFGS",
+                            options={"maxiter": 500, "gtol": 1e-8})
+    beta = np.asarray(opt.x, dtype=float)
+    eta = X @ beta
+    prob = expit(eta)
+    ll_model = float(np.sum(y * eta - np.logaddexp(0.0, eta)))
+    ll_null = float(n_events * math.log(p0) + (n - n_events) * math.log(1.0 - p0))
+    lr_stat = max(0.0, 2.0 * (ll_model - ll_null))
+    p_lr = float(stats.chi2.sf(lr_stat, k))
+    mcfadden = (1.0 - ll_model / ll_null) if ll_null != 0 else float("nan")
+    auc = _auc_score(y, prob)
+    brier = float(np.mean((prob - y) ** 2))
+
+    w = np.clip(prob * (1.0 - prob), 1e-12, None)
+    hessian = X.T @ (X * w[:, None])
+    try:
+        cov = np.linalg.inv(hessian)
+    except np.linalg.LinAlgError:
+        cov = np.linalg.pinv(hessian)
+    se = np.sqrt(np.maximum(np.diag(cov), 0.0))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        z_vals = beta / se
+    p_vals = 2.0 * stats.norm.sf(np.abs(z_vals))
+    zcrit = float(stats.norm.ppf(1.0 - alpha / 2.0))
+    names = ["(Intercept)", *predictors]
+    coefficients = []
+    for i, term in enumerate(names):
+        lo = beta[i] - zcrit * se[i]
+        hi = beta[i] + zcrit * se[i]
+        coefficients.append({
+            "term": term, "estimate": _f(beta[i]), "se": _f(se[i]), "z": _f(z_vals[i]),
+            "p_value": _f(p_vals[i]), "ci_low": _f(lo), "ci_high": _f(hi),
+            "odds_ratio": _f(math.exp(beta[i])) if abs(beta[i]) < 700 else None,
+            "or_ci_low": _f(math.exp(lo)) if abs(lo) < 700 else None,
+            "or_ci_high": _f(math.exp(hi)) if abs(hi) < 700 else None,
+        })
+
+    vifs: Dict[str, Optional[float]] = {}
+    if k > 1:
+        for col in predictors:
+            others = [c for c in predictors if c != col]
+            Xo = np.column_stack([np.ones(n)] + [sub[c].to_numpy(dtype=float) for c in others])
+            yo = sub[col].to_numpy(dtype=float)
+            bo, *_ = np.linalg.lstsq(Xo, yo, rcond=None)
+            res_o = yo - Xo @ bo
+            sst_o = float(np.sum((yo - yo.mean()) ** 2))
+            r2_o = 1.0 - float(np.sum(res_o ** 2)) / sst_o if sst_o > 0 else 0.0
+            vifs[col] = None if r2_o >= 0.9999 else _f(1.0 / (1.0 - r2_o))
+
+    converged = bool(opt.success) and bool(np.all(np.isfinite(beta))) and bool(np.all(np.isfinite(se)))
+    separation = (not converged) or bool(np.any(np.abs(beta) > 10.0)) or bool(np.any(se > 10.0))
+    epv = n_events / k
+
+    decision = [f"设计识别：二分类 Logistic 回归（因变量 {outcome_col}，事件水平 = {event_level}；"
+                f"预测变量 {', '.join(predictors)}；n = {n}，事件数 = {n_events}）",
+                "模型：logit(P(Y=1)) = β0 + Σβj·xj，最大似然估计；整体显著性使用似然比检验（LR χ²），"
+                "系数同时报告 log-odds β 与 OR（95% CI）。"]
+    decision.append(f"模型收敛：{'是' if converged else '否（解释需谨慎）'}；事件数/预测变量数（EPV）= {epv:.1f}。")
+    if vifs:
+        decision.append("多重共线性（VIF）：" + "；".join(
+            f"{c}: {v:.2f}" if v is not None else f"{c}: NA" for c, v in vifs.items()))
+    decision.append("多重比较：单个回归模型，无需额外校正。")
+
+    caveats = ["Logistic 回归假设观测独立、logit 线性、无完全分离；OR 不是风险比（RR），横断面/观察性数据不能推断因果。",
+               "应检查连续预测变量的 logit 线性与高杠杆/强影响点；必要时使用惩罚回归或 Firth logistic。"]
+    if separation:
+        caveats.append("检测到完全分离或模型未收敛的迹象（系数或 SE 异常偏大）；OR 与 CI 可能不可靠，建议使用 Firth/惩罚回归。")
+    if epv < 10:
+        caveats.append(f"事件数/预测变量数 = {epv:.1f} < 10，模型可能过拟合，OR 与 CI 不稳定。")
+    if vifs and any(v is not None and v > 5 for v in vifs.values()):
+        caveats.append("存在 VIF > 5 的预测变量，提示多重共线性；解释单个系数时应谨慎。")
+    if encoded_predictors:
+        caveats.append("部分预测变量为二分类文本编码（0 = 低/排序在前水平，1 = 高/排序在后水平）："
+                       + "；".join(f"{c}: {m}" for c, m in encoded_predictors.items()))
+
+    warnings: List[str] = []
+    if not converged:
+        warnings.append(f"Logistic 回归优化未正常收敛：{opt.message}")
+    if separation:
+        warnings.append("可能存在完全分离/系数不稳定（|β| 或 SE 异常偏大）")
+
+    return {
+        "design": {"type": "logistic_regression", "outcome": outcome_col, "predictors": predictors,
+                   "n": n, "events": n_events, "non_events": n - n_events, "event_level": event_level,
+                   "levels": out_levels, "encoded_predictors": encoded_predictors,
+                   "outcome_mapping": outcome_mapping},
+        "descriptives": {outcome_col: describe(sub["__y"].to_numpy(dtype=float)),
+                         **{c: describe(sub[c].to_numpy(dtype=float)) for c in predictors}},
+        "assumptions": {"vif": vifs, "converged": converged, "separation_suspected": separation,
+                        "events_per_predictor": _f(epv)},
+        "primary_test": {"name": "Logistic regression (likelihood ratio test)", "short_name": "Logistic regression",
+                         "statistic_name": "LR χ²", "statistic": _f(lr_stat), "df": k, "df1": k,
+                         "p_value": _f(p_lr), "significant": bool(p_lr < alpha), "alpha": alpha},
+        "effect_size": {"name": "McFadden pseudo-R²", "value": _f(mcfadden), "ci_low": None, "ci_high": None,
+                        "ci_method": None, "auc": auc, "brier": _f(brier),
+                        "log_likelihood": _f(ll_model), "null_log_likelihood": _f(ll_null)},
+        "coefficients": coefficients,
+        "posthoc": [],
+        "multiplicity": {"method": "none (single regression model)", "n_comparisons": 0},
+        "decision_path": decision,
+        "caveats": caveats,
+        "warnings": warnings,
+    }
+
+
 def analyze_paired_long(df: pd.DataFrame, subject_col: str, condition_col: str, outcome_col: str,
                         alpha: float = 0.05) -> Dict[str, Any]:
     """Paired analysis for long-format data: one row per subject × condition."""
@@ -965,7 +1155,8 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
         elif paired_cols:
             design = "two_paired"
         elif predictors and outcome:
-            design = "linear_regression"
+            out_vals = df[outcome].dropna()
+            design = "logistic_regression" if out_vals.nunique() == 2 else "linear_regression"
         elif outcomes:
             design = "multi_outcomes"
         elif cat_cols:
@@ -1003,7 +1194,7 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
                 design = "categorical"
             else:
                 raise ValueError(
-                    "无法自动推断设计。请显式指定：--design {two_independent,multi_independent,two_paired,correlation,categorical,multi_outcomes} "
+                    "无法自动推断设计。请显式指定：--design {two_independent,multi_independent,two_paired,paired_long,correlation,linear_regression,logistic_regression,categorical,multi_outcomes} "
                     "以及 --group/--outcome、--paired-cols、--x-col/--y-col 或 --cat-cols。"
                 )
 
@@ -1022,6 +1213,9 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
     elif design == "linear_regression":
         if not outcome or not predictors:
             raise ValueError("design 'linear_regression' 需要 --outcome 与 --predictors col1,col2,...")
+    elif design == "logistic_regression":
+        if not outcome or not predictors:
+            raise ValueError("design 'logistic_regression' 需要 --outcome 与 --predictors col1,col2,...")
     elif design == "categorical":
         if not cat_cols or len(cat_cols) != 2:
             raise ValueError("design 'categorical' 需要 --cat-cols col1,col2")
@@ -1088,6 +1282,9 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
         design = body.pop("design")
     elif d == "linear_regression":
         body = analyze_linear_regression(df, spec["outcome"], spec["predictors"], alpha=alpha)
+        design = body.pop("design")
+    elif d == "logistic_regression":
+        body = analyze_logistic_regression(df, spec["outcome"], spec["predictors"], alpha=alpha)
         design = body.pop("design")
     elif d == "categorical":
         body = analyze_categorical(df, spec["cat_cols"][0], spec["cat_cols"][1], alpha=alpha)

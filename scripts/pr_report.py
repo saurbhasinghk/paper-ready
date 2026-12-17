@@ -18,6 +18,7 @@ DESIGN_ZH = {
     "two_paired": "配对样本比较",
     "correlation": "双变量相关分析",
     "linear_regression": "线性回归分析",
+    "logistic_regression": "Logistic 回归分析",
     "categorical": "分类变量列联表分析",
     "multi_outcomes": "多结局变量比较",
 }
@@ -47,7 +48,7 @@ def _stat_text(pt: Dict[str, Any]) -> str:
         return f"H({_df_fmt(pt['df'])}) = {v}, {p}"
     if st in ("U", "W"):
         return f"{st} = {v}, {p}"
-    if st == "χ²":
+    if st in ("χ²", "LR χ²"):
         return f"χ²({float(pt['df']):.0f}) = {v}, {p}"
     if st == "r":
         return f"r = {v}, {p}"
@@ -273,6 +274,41 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
                 + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else ""))
         return {"methods_zh": m_zh, "results_zh": r_zh, "methods_en": m_en, "results_en": r_en}
 
+    if dtype == "logistic_regression":
+        d = result["design"]
+        outcome = d["outcome"]
+        preds = d["predictors"]
+        pt = ts
+        m_zh = (f"使用 Python 3（SciPy）进行二分类 Logistic 回归。因变量为 {outcome}（事件水平为 {d['event_level']}），"
+                f"预测变量为 {', '.join(preds)}；采用最大似然估计，整体显著性使用似然比检验（LR χ²），"
+                f"报告 McFadden 伪 R²、AUC，以及各系数的 log-odds β、OR、95% 置信区间与 Wald p 值；"
+                f"以 VIF 评估多重共线性。双侧检验，α = {alpha}。")
+        m_en = (f"Binary logistic regression was performed in Python 3 (SciPy). The outcome was {outcome} "
+                f"(event level: {d['event_level']}) and predictors were {', '.join(preds)}. Maximum likelihood estimation "
+                f"was used with a likelihood-ratio test (LR χ²) for the overall model; McFadden pseudo-R², AUC, and "
+                f"log-odds coefficients with ORs, 95% CIs and Wald p-values are reported. Multicollinearity was assessed "
+                f"with VIF. Tests were two-sided with α = {alpha}.")
+        coef_parts = []
+        coef_parts_en = []
+        for c in result.get("coefficients", []):
+            coef_parts.append(
+                f"{c['term']} β = {fmt_num(c.get('estimate'))}，OR = {fmt_num(c.get('odds_ratio'))}"
+                f"（95% CI [{fmt_num(c.get('or_ci_low'))}, {fmt_num(c.get('or_ci_high'))}]），{fmt_p(c.get('p_value'))}")
+            coef_parts_en.append(
+                f"{c['term']} β = {fmt_num(c.get('estimate'))}, OR = {fmt_num(c.get('odds_ratio'))} "
+                f"(95% CI [{fmt_num(c.get('or_ci_low'))}, {fmt_num(c.get('or_ci_high'))}]), {fmt_p(c.get('p_value'))}")
+        r_zh = (f"共纳入 n = {d['n']} 例完整观测（事件 {d['events']} 例，非事件 {d['non_events']} 例；"
+                f"事件水平 = {d['event_level']}）。Logistic 回归整体似然比检验：{_stat_text(pt)}，{_effect_text(es)}，"
+                f"AUC = {fmt_num(es.get('auc'))}；在 α = {alpha} 水平下，模型整体"
+                f"{'有统计学意义' if pt.get('significant') else '无统计学意义'}。"
+                + ("系数：" + "；".join(coef_parts) + "。" if coef_parts else ""))
+        r_en = (f"A total of {d['n']} complete observations were analysed ({d['events']} events and "
+                f"{d['non_events']} non-events; event level: {d['event_level']}). Overall likelihood-ratio test: "
+                f"{_stat_text(pt)}; {_effect_text_en(es)}; AUC = {fmt_num(es.get('auc'))}. At α = {alpha}, the overall "
+                f"model was {'statistically significant' if pt.get('significant') else 'not statistically significant'}. "
+                + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else ""))
+        return {"methods_zh": m_zh, "results_zh": r_zh, "methods_en": m_en, "results_en": r_en}
+
     if dtype == "categorical":
         d = result["design"]
         pt = ts
@@ -355,6 +391,8 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
             concl = "相关有统计学意义" if pt.get("significant") else "相关无统计学意义（不拒绝 H0；不等于证明两变量无关）"
         elif dtype == "linear_regression":
             concl = "回归模型整体有统计学意义" if pt.get("significant") else "回归模型整体无统计学意义（不拒绝 H0）"
+        elif dtype == "logistic_regression":
+            concl = "Logistic 回归模型整体有统计学意义" if pt.get("significant") else "Logistic 回归模型整体无统计学意义（不拒绝 H0）"
         elif dtype == "categorical":
             concl = "两变量关联有统计学意义" if pt.get("significant") else "未发现两变量关联有统计学意义（不拒绝 H0）"
         else:
@@ -428,6 +466,12 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
                          + f" → {'未见明显偏离' if rn.get('normal') else '偏离正态/无法判定'}")
             lines.append(f"- 异方差（{bp.get('test') or 'N/A'}）：统计量 = {fmt_num(bp.get('statistic'))}, p = {fmt_p_eq(bp.get('p_value'))}"
                          + f" → {'未见明显异方差' if bp.get('homoscedastic') else '存在异方差迹象/无法判定'}")
+            if asm.get("vif"):
+                lines.append("- 多重共线性 VIF：" + "；".join(f"{k} = {fmt_num(v)}" for k, v in asm["vif"].items()))
+        elif dtype == "logistic_regression":
+            lines.append(f"- 模型收敛：{'是' if asm.get('converged') else '否'}")
+            lines.append(f"- 事件数 / 预测变量数（EPV）：{fmt_num(asm.get('events_per_predictor'))}")
+            lines.append(f"- 完全分离迹象：{'疑似（系数/SE 异常偏大）' if asm.get('separation_suspected') else '未检测到'}")
             if asm.get("vif"):
                 lines.append("- 多重共线性 VIF：" + "；".join(f"{k} = {fmt_num(v)}" for k, v in asm["vif"].items()))
         elif dtype == "categorical":
@@ -515,6 +559,18 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
             lines.append(f"| {c['term']} | {fmt_num(c.get('estimate'))} | {fmt_num(c.get('se'))} | {fmt_num(c.get('t'))} | "
                          f"{fmt_p_eq(c.get('p_value'))} | [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}] |")
         lines.append("")
+    elif dtype == "logistic_regression":
+        pt, es = result["primary_test"], result["effect_size"]
+        lines.append(f"- **整体检验**：{pt['name']}，{_stat_text(pt)}（α = {alpha}）")
+        lines.append(f"- **效应量**：{_effect_text(es)}；AUC = {fmt_num(es.get('auc'))}；Brier score = {fmt_num(es.get('brier'))}")
+        lines.append("")
+        lines.append("| 项 | log-odds β | SE | z | p | OR (95% CI) |")
+        lines.append("|---|---:|---:|---:|---:|---|")
+        for c in result.get("coefficients", []):
+            or_ci = f"{fmt_num(c.get('odds_ratio'))} [{fmt_num(c.get('or_ci_low'))}, {fmt_num(c.get('or_ci_high'))}]"
+            lines.append(f"| {c['term']} | {fmt_num(c.get('estimate'))} | {fmt_num(c.get('se'))} | {fmt_num(c.get('z'))} | "
+                         f"{fmt_p_eq(c.get('p_value'))} | {or_ci} |")
+        lines.append("")
     elif dtype == "categorical":
         counts = result["descriptives"].get("counts", {})
         lines.append("**列联表（频数）**")
@@ -587,6 +643,8 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
     lines.append("")
     checks: List[tuple] = []
     es_ci = result.get("effect_size", {}).get("ci_low") is not None
+    if dtype in ("linear_regression", "logistic_regression"):
+        es_ci = bool(result.get("coefficients")) and all(c.get("ci_low") is not None for c in result.get("coefficients", []))
     if dtype == "multi_outcomes":
         es_ci = any(it.get("effect_size", {}).get("ci_low") is not None for it in result["outcomes"])
     checks.append(("报告了效应量与置信区间", "pass" if es_ci else "warn",

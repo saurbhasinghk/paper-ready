@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paper-ready"
-version = "1.0.1"
-description = "科研数据统计体检 + 投稿级作图：决策树、效应量/CI、多重校正、图表自检与数字溯源"
+version = "1.1.0"
+description = "科研数据统计体检 + 投稿级作图：决策树、效应量/CI、多重校正、回归、图表自检与数字溯源"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -26,7 +26,7 @@ paper-ready = "paper_ready:main"
 
 [tool.setuptools]
 package-dir = {"" = "scripts"}
-py-modules = ["paper_ready", "pr_stats", "pr_figures", "pr_report", "pr_verify", "pr_util"]
+py-modules = ["paper_ready", "pr_stats", "pr_figures", "pr_report", "pr_html", "pr_verify", "pr_util"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
