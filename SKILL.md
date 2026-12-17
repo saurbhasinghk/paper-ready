@@ -20,6 +20,7 @@ description: >-
 - 安装：`pip install -e .`（推荐，安装后可直接运行 `paper-ready analyze ...`）；或 `pip install -r requirements.txt` 后运行 `python scripts/paper_ready.py analyze ...`
 - 自测：`pip install -e ".[dev]" && pytest -q`
 - 环境自检：`paper-ready doctor`；查看支持的设计：`paper-ready list-designs`
+- 批量分析：`paper-ready batch --manifest manifest.json --outdir out`（JSON 数组或 `{"analyses": [...]}`）
 - 无需 API Key、无需联网（生成本地文件）
 
 ## 何时使用
@@ -37,7 +38,8 @@ description: >-
 |---|---|---|
 | 两组独立样本 | 一个分组列（2 水平）+ 一个数值列 | `--group G --outcome Y` |
 | 多组独立样本 | 一个分组列（≥3 水平）+ 一个数值列 | `--group G --outcome Y`（自动） |
-| 配对设计 | 同一受试者两次测量两列（前/后、t0/t1、pre/post） | `--paired-cols PRE,POST` |
+| 配对设计（宽表） | 同一受试者两次测量两列（前/后、t0/t1、pre/post） | `--paired-cols PRE,POST` |
+| 配对设计（长表） | 受试者 ID 列 + 条件/时间列 + 结局列 | `--subject-col ID --condition-col TIME --outcome Y` |
 | 双变量相关 | 两列连续变量 | `--x-col X --y-col Y` |
 | 线性回归（OLS） | 一个连续结局 + 一个或多个连续预测变量 | `--design linear_regression --outcome Y --predictors X1,X2` |
 | 分类列联表 | 两列分类变量 | `--cat-cols A,B` |
@@ -124,7 +126,7 @@ python scripts/paper_ready.py analyze \
 |---|---|
 | “比较 treatment 和 control 的 score” | `--group treatment --outcome score` |
 | “A/B/C 三组有没有差异” | `--group dose --outcome yield`（自动 ANOVA/Welch/KW） |
-| “同一批人前后测” | `--paired-cols pre,post` |
+| “同一批人前后测” | `--paired-cols pre,post` 或长表 `--subject-col id --condition-col time --outcome y` |
 | “x 和 y 相关吗” | `--x-col x --y-col y` |
 | “用 x1、x2 预测 y” | `--design linear_regression --outcome y --predictors x1,x2` |
 | “男女患病率有差异吗” | `--cat-cols sex,disease` |

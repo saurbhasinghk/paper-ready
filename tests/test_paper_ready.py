@@ -125,6 +125,26 @@ def test_traceability_rejects_fabricated_number():
     assert "9.99" in tr["unmatched"]
 
 
+def test_paired_long_format_end_to_end(tmp_path: Path):
+    rng = np.random.default_rng(7)
+    n = 20
+    pre = rng.normal(100, 10, n)
+    post = pre - 6 + rng.normal(0, 4, n)
+    data = tmp_path / "long.csv"
+    pd.DataFrame({"sid": [f"S{i}" for i in range(n)] * 2,
+                  "time": ["pre"] * n + ["post"] * n,
+                  "y": np.r_[pre, post]}).to_csv(data, index=False)
+    outdir = tmp_path / "long_out"
+    proc = run_cli("analyze", "--data", str(data), "--subject-col", "sid", "--condition-col", "time",
+                   "--outcome", "y", "--unit", "unit", "--outdir", str(outdir))
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["design"]["type"] == "two_paired"
+    assert "Paired" in result["primary_test"]["name"]
+    assert result["traceability"]["rate"] == 1.0
+    assert result["figure"]["audit_summary"]["compliance"] == 1.0
+
+
 def test_linear_regression_end_to_end(tmp_path: Path):
     rng = np.random.default_rng(42)
     n = 60
@@ -145,6 +165,22 @@ def test_linear_regression_end_to_end(tmp_path: Path):
     assert result["effect_size"]["value"] > 0.4
     assert result["traceability"]["rate"] == 1.0
     assert result["figure"]["audit_summary"]["compliance"] == 1.0
+
+
+def test_batch_manifest(tmp_path: Path):
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"analyses": [
+        {"data": str(ROOT / "benchmark" / "tasks" / "t01_two_group_normal_equal" / "data.csv"),
+         "group": "treatment", "outcome": "score", "title": "Batch t01"},
+        {"data": str(ROOT / "benchmark" / "tasks" / "t12_multiple_outcomes" / "data.csv"),
+         "group": "group", "outcomes": "il6,tnf,crp,bmi,heart_rate", "title": "Batch t12"},
+    ]}, ensure_ascii=False), encoding="utf-8")
+    outdir = tmp_path / "batch_out"
+    proc = run_cli("batch", "--manifest", str(manifest), "--outdir", str(outdir), "--no-figures")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    summary = json.loads((outdir / "batch_summary.json").read_text(encoding="utf-8"))
+    assert summary["total"] == 2 and summary["failed"] == 0
+    assert all(item["ok"] and item["traceability_rate"] == 1.0 for item in summary["items"])
 
 
 def test_infer_design_requires_explicit_columns_when_ambiguous():

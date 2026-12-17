@@ -201,7 +201,17 @@ def _two_paired(result: Dict[str, Any], df: pd.DataFrame, title: Optional[str] =
     _setup_style()
     design = result["design"]
     ca, cb = design["col_a"], design["col_b"]
-    sub = df[[ca, cb]].apply(pd.to_numeric, errors="coerce").dropna()
+    long_format = design.get("long_format")
+    if long_format:
+        lf = long_format
+        sub = df[[lf["subject_col"], lf["condition_col"], lf["outcome"]]].copy()
+        sub[lf["outcome"]] = pd.to_numeric(sub[lf["outcome"]], errors="coerce")
+        sub = sub.dropna()
+        piv = sub.pivot_table(index=lf["subject_col"], columns=lf["condition_col"],
+                              values=lf["outcome"], aggfunc="mean")
+        sub = piv[[ca, cb]].apply(pd.to_numeric, errors="coerce").dropna()
+    else:
+        sub = df[[ca, cb]].apply(pd.to_numeric, errors="coerce").dropna()
     a, b = sub[ca].to_numpy(dtype=float), sub[cb].to_numpy(dtype=float)
     fig, ax = plt.subplots(figsize=(3.2, 3.1))
     used_colors = [OKABE_ITO[0], OKABE_ITO[1], "#000000"]

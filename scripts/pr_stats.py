@@ -805,6 +805,33 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
     }
 
 
+def analyze_paired_long(df: pd.DataFrame, subject_col: str, condition_col: str, outcome_col: str,
+                        alpha: float = 0.05) -> Dict[str, Any]:
+    """Paired analysis for long-format data: one row per subject × condition."""
+    cols = [subject_col, condition_col, outcome_col]
+    sub = df[cols].copy()
+    sub[outcome_col] = pd.to_numeric(sub[outcome_col], errors="coerce")
+    sub = sub.dropna(subset=cols)
+    if sub.empty:
+        raise ValueError("paired_long has no complete rows")
+    sub[subject_col] = sub[subject_col].astype(str)
+    sub[condition_col] = sub[condition_col].astype(str)
+    levels = list(pd.unique(sub[condition_col]))
+    if len(levels) != 2:
+        raise ValueError(f"paired_long requires exactly 2 conditions, got {levels}")
+    piv = sub.pivot_table(index=subject_col, columns=condition_col, values=outcome_col, aggfunc="mean")
+    piv = piv[[levels[0], levels[1]]].dropna().reset_index()
+    if len(piv) < 2:
+        raise ValueError("paired_long needs at least 2 subjects with both conditions")
+    result = analyze_two_paired(piv, levels[0], levels[1], alpha=alpha)
+    result["design"]["long_format"] = {"subject_col": subject_col, "condition_col": condition_col,
+                                       "outcome": outcome_col, "levels": levels}
+    result["decision_path"].insert(
+        0, f"设计识别：长表配对数据（subject={subject_col}, condition={condition_col}, outcome={outcome_col}, "
+           f"n={len(piv)} 对；条件={levels[0]} vs {levels[1]}）")
+    return result
+
+
 def analyze_categorical(df: pd.DataFrame, col_a: str, col_b: str, alpha: float = 0.05) -> Dict[str, Any]:
     sub = df[[col_a, col_b]].dropna().astype(str)
     tab = pd.crosstab(sub[col_a], sub[col_b])
@@ -928,10 +955,14 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
                              x_col: Optional[str] = None, y_col: Optional[str] = None,
                              cat_cols: Optional[Sequence[str]] = None,
                              outcomes: Optional[Sequence[str]] = None,
-                             predictors: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+                             predictors: Optional[Sequence[str]] = None,
+                             subject_col: Optional[str] = None,
+                             condition_col: Optional[str] = None) -> Dict[str, Any]:
     """Resolve user intent + heuristics into a concrete design and column mapping."""
     if design == "auto":
-        if paired_cols:
+        if subject_col and condition_col and outcome:
+            design = "paired_long"
+        elif paired_cols:
             design = "two_paired"
         elif predictors and outcome:
             design = "linear_regression"
@@ -982,6 +1013,9 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
     elif design == "two_paired":
         if not paired_cols or len(paired_cols) != 2:
             raise ValueError("design 'two_paired' 需要 --paired-cols col1,col2")
+    elif design == "paired_long":
+        if not subject_col or not condition_col or not outcome:
+            raise ValueError("design 'paired_long' 需要 --subject-col、--condition-col 与 --outcome")
     elif design == "correlation":
         if not x_col or not y_col:
             raise ValueError("design 'correlation' 需要 --x-col 与 --y-col")
@@ -1000,7 +1034,7 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
         raise ValueError(f"unknown design: {design}")
 
     # validate columns exist
-    cols_to_check = [c for c in [outcome, group, x_col, y_col] if c]
+    cols_to_check = [c for c in [outcome, group, x_col, y_col, subject_col, condition_col] if c]
     if paired_cols:
         cols_to_check += list(paired_cols)
     if predictors:
@@ -1015,18 +1049,21 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
 
     return {"design": design, "outcome": outcome, "group": group, "paired_cols": paired_cols,
             "x_col": x_col, "y_col": y_col, "cat_cols": cat_cols, "outcomes": outcomes,
-            "predictors": predictors}
+            "predictors": predictors, "subject_col": subject_col, "condition_col": condition_col}
 
 
 def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = None,
             group: Optional[str] = None, paired_cols: Optional[Sequence[str]] = None,
             x_col: Optional[str] = None, y_col: Optional[str] = None,
             cat_cols: Optional[Sequence[str]] = None, outcomes: Optional[Sequence[str]] = None,
-            predictors: Optional[Sequence[str]] = None, alpha: float = 0.05) -> Dict[str, Any]:
+            predictors: Optional[Sequence[str]] = None,
+            subject_col: Optional[str] = None, condition_col: Optional[str] = None,
+            alpha: float = 0.05) -> Dict[str, Any]:
     """Top-level analysis entry: returns the complete result dict (minus figures)."""
     spec = infer_columns_and_design(df, design=design, outcome=outcome, group=group,
                                     paired_cols=paired_cols, x_col=x_col, y_col=y_col,
-                                    cat_cols=cat_cols, outcomes=outcomes, predictors=predictors)
+                                    cat_cols=cat_cols, outcomes=outcomes, predictors=predictors,
+                                    subject_col=subject_col, condition_col=condition_col)
     d = spec["design"]
     if d == "two_independent":
         body = _independent_core(df, spec["group"], spec["outcome"], alpha=alpha)
@@ -1042,6 +1079,9 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
             design = body.pop("design")
     elif d == "two_paired":
         body = analyze_two_paired(df, spec["paired_cols"][0], spec["paired_cols"][1], alpha=alpha)
+        design = body.pop("design")
+    elif d == "paired_long":
+        body = analyze_paired_long(df, spec["subject_col"], spec["condition_col"], spec["outcome"], alpha=alpha)
         design = body.pop("design")
     elif d == "correlation":
         body = analyze_correlation(df, spec["x_col"], spec["y_col"], alpha=alpha)

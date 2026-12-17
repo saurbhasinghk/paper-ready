@@ -102,11 +102,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--data", required=True, help="数据文件（CSV/TSV/XLSX）")
     p.add_argument("--outdir", default="paper-ready-out", help="输出目录")
     p.add_argument("--design", default="auto",
-                   choices=["auto", "two_independent", "multi_independent", "two_paired",
+                   choices=["auto", "two_independent", "multi_independent", "two_paired", "paired_long",
                             "correlation", "linear_regression", "categorical", "multi_outcomes"])
     p.add_argument("--outcome", help="结局/数值变量列名")
     p.add_argument("--group", help="分组列名")
     p.add_argument("--paired-cols", help="配对两列，逗号分隔，如 pre,post")
+    p.add_argument("--subject-col", help="长表配对数据的受试者 ID 列")
+    p.add_argument("--condition-col", help="长表配对数据的条件/时间点列")
     p.add_argument("--x-col", help="相关分析 X 列")
     p.add_argument("--y-col", help="相关分析 Y 列")
     p.add_argument("--predictors", help="线性回归预测变量列名，逗号分隔，如 age,bmi,sex")
@@ -122,6 +124,11 @@ def build_parser() -> argparse.ArgumentParser:
     d.add_argument("--outdir", default="paper-ready-out", help="用于写入测试的目录")
 
     sub.add_parser("list-designs", help="列出支持的研究设计及对应参数")
+
+    b = sub.add_parser("batch", help="按 manifest 批量运行多个分析（同一进程，适合多数据集/多结局）")
+    b.add_argument("--manifest", required=True, help="JSON manifest 路径（数组或 {'analyses': [...]}）")
+    b.add_argument("--outdir", default="paper-ready-batch", help="批量输出根目录")
+    b.add_argument("--no-figures", action="store_true", help="所有任务都不生成图表")
     return parser
 
 
@@ -156,7 +163,8 @@ def cmd_doctor(args: argparse.Namespace) -> int:
 DESIGN_HELP = [
     ("two_independent", "2 个独立组比较", "--group G --outcome Y"),
     ("multi_independent", "≥3 个独立组比较（自动 ANOVA/Welch/Kruskal）", "--group G --outcome Y"),
-    ("two_paired", "同一批受试者前后测（配对）", "--paired-cols pre,post"),
+    ("two_paired", "同一批受试者前后测（宽表两列）", "--paired-cols pre,post"),
+    ("paired_long", "同一批受试者多次测量（长表）", "--subject-col id --condition-col time --outcome Y"),
     ("correlation", "两个连续变量相关", "--x-col X --y-col Y"),
     ("linear_regression", "线性回归（OLS，多预测变量）", "--outcome Y --predictors X1,X2"),
     ("categorical", "两个分类变量列联表", "--cat-cols A,B"),
@@ -172,7 +180,7 @@ def cmd_list_designs(args: argparse.Namespace) -> int:
     return 0
 
 
-def cmd_analyze(args: argparse.Namespace) -> int:
+def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None) -> int:
     df = load_table(args.data)
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -181,7 +189,8 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         df, design=args.design, outcome=args.outcome, group=args.group,
         paired_cols=_split_cols(args.paired_cols), x_col=args.x_col, y_col=args.y_col,
         cat_cols=_split_cols(args.cat_cols), outcomes=_split_cols(args.outcomes),
-        predictors=_split_cols(args.predictors), alpha=args.alpha,
+        predictors=_split_cols(args.predictors), subject_col=args.subject_col,
+        condition_col=args.condition_col, alpha=args.alpha,
     )
 
     env = {"python": platform.python_version(), "numpy": np.__version__,
@@ -213,7 +222,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     trace_text = result["report_text"].get("results_zh", "") + "\n" + result["report_text"].get("results_en", "")
     result["traceability"] = pr_verify.trace_check(trace_text, result)
 
-    cmd = "python scripts/paper_ready.py " + " ".join(shlex.quote(a) for a in sys.argv[1:])
+    cmd = command_override or ("python scripts/paper_ready.py " + " ".join(shlex.quote(a) for a in sys.argv[1:]))
     md = pr_report.render_report(result, command=cmd, data_file=str(Path(args.data)), outdir=str(outdir))
 
     (outdir / "results.json").write_text(
@@ -235,6 +244,76 @@ def cmd_analyze(args: argparse.Namespace) -> int:
     return 0
 
 
+ANALYZE_DEFAULTS: dict[str, Any] = {
+    "design": "auto", "outcome": None, "group": None, "paired_cols": None, "subject_col": None,
+    "condition_col": None, "x_col": None, "y_col": None, "cat_cols": None, "outcomes": None,
+    "predictors": None, "alpha": 0.05, "unit": None, "y_label": None, "title": None, "no_figures": False,
+}
+
+
+def cmd_batch(args: argparse.Namespace) -> int:
+    import contextlib
+    import io
+
+    manifest_path = Path(args.manifest)
+    if not manifest_path.exists():
+        print(f"manifest 不存在: {manifest_path}", file=sys.stderr)
+        return 1
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    items = payload.get("analyses") if isinstance(payload, dict) else payload
+    if not isinstance(items, list) or not items:
+        print("manifest 需要是非空数组，或包含非空 analyses 数组的对象", file=sys.stderr)
+        return 1
+    base_dir = manifest_path.parent
+    base_out = Path(args.outdir)
+    base_out.mkdir(parents=True, exist_ok=True)
+    summaries: list[dict[str, Any]] = []
+    failures = 0
+    for i, item in enumerate(items, 1):
+        if not isinstance(item, dict) or not item.get("data"):
+            failures += 1
+            summaries.append({"index": i, "error": "missing data path"})
+            continue
+        spec = dict(ANALYZE_DEFAULTS)
+        spec.update(item)
+        if args.no_figures:
+            spec["no_figures"] = True
+        data_path = Path(spec["data"])
+        if not data_path.is_absolute():
+            data_path = base_dir / data_path
+        out_value = spec.get("outdir")
+        if out_value:
+            outdir = Path(out_value)
+            if not outdir.is_absolute():
+                outdir = base_out / outdir
+        else:
+            outdir = base_out / f"{i:02d}_{data_path.stem}"
+        ns_fields = {k: v for k, v in spec.items() if k not in ("data", "outdir")}
+        ns = argparse.Namespace(data=str(data_path), outdir=str(outdir), **ns_fields)
+        fake_argv = ["analyze", "--data", str(data_path), "--outdir", str(outdir)]
+        if spec.get("title"):
+            fake_argv += ["--title", str(spec["title"])]
+        cmd_str = "python scripts/paper_ready.py " + " ".join(shlex.quote(a) for a in fake_argv)
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                cmd_analyze(ns, command_override=cmd_str)
+            result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+            summaries.append({
+                "index": i, "data": str(data_path), "report": str(outdir / "report.md"),
+                "design": result["design"]["type"],
+                "primary_test": result.get("primary_test", {}).get("name") if result["design"]["type"] != "multi_outcomes" else "multi_outcomes",
+                "traceability_rate": result.get("traceability", {}).get("rate"),
+                "ok": True,
+            })
+        except Exception as exc:  # noqa: BLE001 - batch continues and reports per-item failure
+            failures += 1
+            summaries.append({"index": i, "data": str(data_path), "ok": False, "error": f"{type(exc).__name__}: {exc}"})
+    summary = {"manifest": str(manifest_path), "total": len(items), "failed": failures, "items": summaries}
+    (base_out / "batch_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({k: v for k, v in summary.items() if k != "items"}, ensure_ascii=False, indent=2))
+    return 0 if failures == 0 else 1
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -244,6 +323,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         return cmd_doctor(args)
     if args.cmd == "list-designs":
         return cmd_list_designs(args)
+    if args.cmd == "batch":
+        return cmd_batch(args)
     return 1
 
 
