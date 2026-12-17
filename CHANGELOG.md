@@ -1,4 +1,16 @@
-# Changelog
+## [1.5.0] - 2026-12-17
+
+### Added
+- Logistic `--event-level` / positive-class selection; report clearly states the event level.
+- Complete-case accounting for OLS/Logistic (`n_input`, `n_complete`, `n_excluded`) in results, decision path, caveats and manuscript text.
+- Input metadata now includes `input_file_name`, `input_sha256`, `input_path_redacted` and a reproduction note when paths are sanitized.
+
+### Fixed
+- Linear regression now rejects non-numeric predictor/outcome content instead of silently coercing/dropping rows.
+- Portable path fallback also handles relative paths that resolve outside cwd.
+
+### Tests
+- 31 tests passing locally and in GitHub Actions CI.
 
 ## [1.4.1] - 2026-12-17
 

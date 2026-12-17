@@ -25,7 +25,7 @@ from scipy import optimize, stats
 from scipy.special import expit
 
 TOOL_NAME = "paper-ready"
-TOOL_VERSION = "1.4.1"
+TOOL_VERSION = "1.5.0"
 RNG_SEED = 20261216
 BOOTSTRAP_N = 1000
 
@@ -698,8 +698,15 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
     if not predictors:
         raise ValueError("linear_regression requires at least one predictor column")
     cols = [outcome_col, *predictors]
-    sub = df[cols].apply(pd.to_numeric, errors="coerce").dropna()
+    raw_n = len(df)
+    coerced = df[cols].apply(pd.to_numeric, errors="coerce")
+    nonnumeric = {c: int((df[c].notna() & coerced[c].isna()).sum()) for c in cols}
+    bad_cols = {c: count for c, count in nonnumeric.items() if count > 0}
+    if bad_cols:
+        raise ValueError(f"linear_regression 检测到非数值内容，拒绝静默剔除: {bad_cols}")
+    sub = coerced.dropna()
     n = int(len(sub))
+    n_excluded = raw_n - n
     k = len(predictors)
     if n < k + 2:
         raise ValueError(f"linear_regression needs at least {k + 2} complete rows, got {n}")
@@ -812,7 +819,8 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
             vifs[col] = None if r2_o >= 0.9999 else _f(1.0 / (1.0 - r2_o))
 
     decision = [f"设计识别：线性回归（因变量 {outcome_col}；预测变量 {', '.join(predictors)}；n = {n}）",
-                "模型：y = β0 + Σβj·xj + ε，OLS 估计；整体显著性使用 F 检验，系数报告 95% CI。"]
+                "模型：y = β0 + Σβj·xj + ε，OLS 估计；整体显著性使用 F 检验，系数报告 95% CI。",
+                f"完整案例：原始 {raw_n} 行，纳入 {n} 行，排除 {n_excluded} 行（缺失值；非数值内容已拒绝）。"]
     if robust_se == "hc3":
         if robust_info is not None:
             decision.append("系数推断：HC3 异方差稳健标准误（sandwich）；稳健 Wald χ² = "
@@ -844,6 +852,8 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
             caveats.append("Breusch-Pagan 提示异方差：考虑稳健标准误（HC3）或变量变换。")
     if vifs and any(v is not None and v > 5 for v in vifs.values()):
         caveats.append("存在 VIF > 5 的预测变量，提示多重共线性；解释单个系数时应谨慎。")
+    if n_excluded > 0:
+        caveats.append(f"完整案例分析排除了 {n_excluded}/{raw_n} 行（缺失值）；请确认缺失机制并做敏感性分析。")
 
     assumptions: Dict[str, Any] = {"residual_normality": norm_res, "breusch_pagan": bp, "vif": vifs,
                                   "covariance_method": robust_se}
@@ -853,7 +863,8 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
             "df": robust_info["wald_df"], "p_value": robust_info["wald_p_value"],
         }
     return {
-        "design": {"type": "linear_regression", "outcome": outcome_col, "predictors": predictors, "n": n},
+        "design": {"type": "linear_regression", "outcome": outcome_col, "predictors": predictors,
+                   "n": n, "n_input": raw_n, "n_complete": n, "n_excluded": n_excluded},
         "descriptives": {c: describe(sub[c].to_numpy(dtype=float)) for c in cols},
         "assumptions": assumptions,
         "primary_test": {"name": "OLS linear regression (overall F-test)", "short_name": "OLS regression",
@@ -872,8 +883,9 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
 
 
 
-def _encode_binary_target(series: pd.Series, name: str) -> Tuple[pd.Series, List[Any], str, Optional[Dict[str, float]]]:
-    """Encode a two-level outcome to 0/1; the sorted upper level is the event level."""
+def _encode_binary_target(series: pd.Series, name: str,
+                          event_level: Optional[str] = None) -> Tuple[pd.Series, List[Any], str, Optional[Dict[str, float]]]:
+    """Encode a two-level outcome to 0/1; default event is the sorted upper level."""
     s = series.dropna()
     if s.empty:
         raise ValueError(f"logistic_regression outcome '{name}' has no non-missing values")
@@ -883,14 +895,28 @@ def _encode_binary_target(series: pd.Series, name: str) -> Tuple[pd.Series, List
         if len(levels) != 2:
             raise ValueError(f"logistic_regression requires a binary outcome; '{name}' has {len(levels)} numeric levels")
         event = levels[1]
+        if event_level is not None:
+            try:
+                requested = float(event_level)
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"event level {event_level!r} is not numeric; available levels: {levels}") from exc
+            if requested not in levels:
+                raise ValueError(f"event level {event_level!r} not found; available levels: {levels}")
+            event = requested
         encoded = series.map(lambda v: np.nan if pd.isna(v) else (1.0 if float(v) == event else 0.0))
         return encoded.astype(float), levels, str(event), None
     levels = sorted({str(v) for v in s.astype(str).unique()})
     if len(levels) != 2:
         raise ValueError(f"logistic_regression requires a binary outcome; '{name}' has {len(levels)} levels")
-    mapping = {levels[0]: 0.0, levels[1]: 1.0}
+    event = levels[1]
+    if event_level is not None:
+        requested = str(event_level)
+        if requested not in levels:
+            raise ValueError(f"event level {event_level!r} not found; available levels: {levels}")
+        event = requested
+    mapping = {level: (1.0 if level == event else 0.0) for level in levels}
     encoded = series.map(lambda v: np.nan if pd.isna(v) else mapping.get(str(v), np.nan))
-    return encoded.astype(float), levels, levels[1], mapping
+    return encoded.astype(float), levels, event, mapping
 
 
 def _encode_logistic_predictor(series: pd.Series, name: str) -> Tuple[pd.Series, Optional[Dict[str, float]]]:
@@ -920,14 +946,18 @@ def _auc_score(y: np.ndarray, prob: np.ndarray) -> Optional[float]:
 
 
 def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_cols: Sequence[str],
-                                alpha: float = 0.05, robust_se: str = "classical") -> Dict[str, Any]:
+                                alpha: float = 0.05, robust_se: str = "classical",
+                                event_level: Optional[str] = None) -> Dict[str, Any]:
     """Binary logistic regression with likelihood-ratio test, OR/95% CI, AUC and VIF."""
     if robust_se not in ("classical", "hc3"):
         raise ValueError("robust_se must be 'classical' or 'hc3'")
     predictors = [c for c in predictor_cols if c]
     if not predictors:
         raise ValueError("logistic_regression requires at least one predictor column")
-    y_encoded, out_levels, event_level, outcome_mapping = _encode_binary_target(df[outcome_col], outcome_col)
+    raw_n = len(df)
+    y_encoded, out_levels, event_level, outcome_mapping = _encode_binary_target(
+        df[outcome_col], outcome_col, event_level=event_level
+    )
     encoded_predictors: Dict[str, Dict[str, float]] = {}
     encoded_cols: Dict[str, pd.Series] = {}
     for c in predictors:
@@ -937,6 +967,7 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
         encoded_cols[c] = enc
     sub = pd.DataFrame({"__y": y_encoded, **encoded_cols}).dropna()
     n = int(len(sub))
+    n_excluded = raw_n - n
     k = len(predictors)
     if n < k + 2:
         raise ValueError(f"logistic_regression needs at least {k + 2} complete rows, got {n}")
@@ -1059,6 +1090,7 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
                 f"预测变量 {', '.join(predictors)}；n = {n}，事件数 = {n_events}）",
                 "模型：logit(P(Y=1)) = β0 + Σβj·xj，最大似然估计；整体显著性使用似然比检验（LR χ²），"
                 "系数同时报告 log-odds β 与 OR（95% CI）。"]
+    decision.append(f"完整案例：原始 {raw_n} 行，纳入 {n} 行，排除 {n_excluded} 行（缺失值；非数值预测变量已拒绝）。")
     decision.append(f"模型收敛：{'是' if converged else '否（解释需谨慎）'}；事件数/预测变量数（EPV）= {epv:.1f}。")
     if robust_se == "hc3":
         if robust_info is not None:
@@ -1085,6 +1117,8 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
                        + "；".join(f"{c}: {m}" for c, m in encoded_predictors.items()))
     if robust_se == "hc3" and robust_info is not None:
         caveats.append("HC3 稳健标准误依赖大样本近似；小样本或完全分离时仍可能不稳定。")
+    if n_excluded > 0:
+        caveats.append(f"完整案例分析排除了 {n_excluded}/{raw_n} 行（缺失值）；请确认缺失机制并做敏感性分析。")
 
     if not converged:
         warnings.append(f"Logistic 回归优化未正常收敛：{opt.message}")
@@ -1093,7 +1127,8 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
 
     return {
         "design": {"type": "logistic_regression", "outcome": outcome_col, "predictors": predictors,
-                   "n": n, "events": n_events, "non_events": n - n_events, "event_level": event_level,
+                   "n": n, "n_input": raw_n, "n_complete": n, "n_excluded": n_excluded,
+                   "events": n_events, "non_events": n - n_events, "event_level": event_level,
                    "levels": out_levels, "encoded_predictors": encoded_predictors,
                    "outcome_mapping": outcome_mapping},
         "descriptives": {outcome_col: describe(sub["__y"].to_numpy(dtype=float)),
@@ -1377,7 +1412,8 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
             cat_cols: Optional[Sequence[str]] = None, outcomes: Optional[Sequence[str]] = None,
             predictors: Optional[Sequence[str]] = None,
             subject_col: Optional[str] = None, condition_col: Optional[str] = None,
-            alpha: float = 0.05, robust_se: str = "classical") -> Dict[str, Any]:
+            alpha: float = 0.05, robust_se: str = "classical",
+            event_level: Optional[str] = None) -> Dict[str, Any]:
     """Top-level analysis entry: returns the complete result dict (minus figures)."""
     spec = infer_columns_and_design(df, design=design, outcome=outcome, group=group,
                                     paired_cols=paired_cols, x_col=x_col, y_col=y_col,
@@ -1388,6 +1424,8 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
         raise ValueError("robust_se must be 'classical' or 'hc3'")
     if robust_se != "classical" and d not in ("linear_regression", "logistic_regression"):
         raise ValueError(f"--robust-se {robust_se} 仅支持 linear_regression / logistic_regression，当前设计为 '{d}'")
+    if event_level is not None and d != "logistic_regression":
+        raise ValueError(f"--event-level 仅支持 logistic_regression，当前设计为 '{d}'")
     if d == "two_independent":
         body = _independent_core(df, spec["group"], spec["outcome"], alpha=alpha)
         design = body.pop("design")
@@ -1414,7 +1452,7 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
         design = body.pop("design")
     elif d == "logistic_regression":
         body = analyze_logistic_regression(df, spec["outcome"], spec["predictors"], alpha=alpha,
-                                           robust_se=robust_se)
+                                           robust_se=robust_se, event_level=event_level)
         design = body.pop("design")
     elif d == "categorical":
         body = analyze_categorical(df, spec["cat_cols"][0], spec["cat_cols"][1], alpha=alpha)

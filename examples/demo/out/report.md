@@ -1,6 +1,6 @@
 # 示例：两组独立样本比较
 
-> 由 **paper-ready v1.4.1** 生成 · 输入文件：`examples/demo/data.csv` · 生成时间：2026-12-17 14:28:29
+> 由 **paper-ready v1.5.0** 生成 · 输入文件：`examples/demo/data.csv` · 生成时间：2026-12-17 17:47:43
 
 ```bash
 python scripts/paper_ready.py analyze --data examples/demo/data.csv --outdir examples/demo/out --unit '分' --title '示例：两组独立样本比较'
@@ -108,6 +108,7 @@ For score, the Control group (mean ± SD = 51.2 ± 12.2, n = 30) was compared wi
 ## 7. 复现与溯源
 
 - 结果文件：`results.json`（所有报告数字的唯一来源）
+- 输入文件 SHA-256：`2a7157634dbb1078a299ffa008192fd66319eb5609e5785f0359c085071da92f`
 - 复现命令：
 
 ```bash

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import hashlib
 import importlib
 import json
 import platform
@@ -40,12 +41,26 @@ def _portable_path(value: str | Path, *, redact: bool = False) -> str:
     p = Path(value)
     if redact:
         return p.name
-    if not p.is_absolute():
-        return p.as_posix()
     try:
         return p.resolve().relative_to(Path.cwd().resolve()).as_posix()
     except ValueError:
         return p.name
+
+
+def _sha256_file(path: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _path_is_under_cwd(path: str | Path) -> bool:
+    try:
+        Path(path).resolve().relative_to(Path.cwd().resolve())
+        return True
+    except ValueError:
+        return False
 
 
 def _split_cols(s: Any) -> Optional[List[str]]:
@@ -131,7 +146,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--outcomes", help="多结局列名，逗号分隔，如 y1,y2,y3")
     p.add_argument("--alpha", type=float, default=0.05)
     p.add_argument("--robust-se", default="classical", choices=["classical", "hc3"],
-                   help="线性回归系数标准误：classical（默认）或 hc3 异方差稳健标准误")
+                   help="回归系数标准误：classical（默认）或 hc3 异方差稳健标准误")
+    p.add_argument("--event-level", help="Logistic 回归的事件/阳性类别；默认取排序后的较大类别")
     p.add_argument("--unit", help="结局变量的单位（写入图轴与图注，如 mg/dL）")
     p.add_argument("--y-label", help="直接覆盖 Y 轴标签")
     p.add_argument("--title", help="报告标题")
@@ -212,6 +228,7 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
         predictors=_split_cols(args.predictors), subject_col=args.subject_col,
         condition_col=args.condition_col, alpha=args.alpha,
         robust_se=getattr(args, "robust_se", "classical"),
+        event_level=getattr(args, "event_level", None),
     )
 
     env = {"python": platform.python_version(), "numpy": np.__version__,
@@ -224,12 +241,19 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
     redact = bool(getattr(args, "redact_paths", False))
     data_display = _portable_path(args.data, redact=redact)
     outdir_display = _portable_path(outdir, redact=redact)
+    input_path_redacted = redact or not _path_is_under_cwd(args.data)
+    input_sha256 = _sha256_file(args.data)
+    repro_note = "输入路径已脱敏；复现时请恢复原始路径，并用 SHA-256 核对文件。" if input_path_redacted else ""
     result.setdefault("meta", {})
     result["meta"].update({
         "generated_at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "environment": env,
         "title": args.title or "统计分析报告",
         "input_file": data_display,
+        "input_file_name": Path(args.data).name,
+        "input_sha256": input_sha256,
+        "input_path_redacted": input_path_redacted,
+        "repro_note": repro_note,
     })
 
     if not args.no_figures:
@@ -291,7 +315,7 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
 ANALYZE_DEFAULTS: dict[str, Any] = {
     "design": "auto", "outcome": None, "group": None, "paired_cols": None, "subject_col": None,
     "condition_col": None, "x_col": None, "y_col": None, "cat_cols": None, "outcomes": None,
-    "predictors": None, "alpha": 0.05, "robust_se": "classical",
+    "predictors": None, "alpha": 0.05, "robust_se": "classical", "event_level": None,
     "unit": None, "y_label": None, "title": None, "no_figures": False,
     "redact_paths": False,
 }
@@ -303,7 +327,7 @@ CLI_FLAG_FIELDS = [
     ("subject_col", "--subject-col"), ("condition_col", "--condition-col"),
     ("x_col", "--x-col"), ("y_col", "--y-col"), ("predictors", "--predictors"),
     ("cat_cols", "--cat-cols"), ("outcomes", "--outcomes"),
-    ("unit", "--unit"), ("y_label", "--y-label"), ("title", "--title"),
+    ("unit", "--unit"), ("y_label", "--y-label"), ("title", "--title"), ("event_level", "--event-level"),
 ]
 
 

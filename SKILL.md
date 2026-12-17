@@ -42,7 +42,7 @@ description: >-
 | 配对设计（长表） | 受试者 ID 列 + 条件/时间列 + 结局列 | `--subject-col ID --condition-col TIME --outcome Y` |
 | 双变量相关 | 两列连续变量 | `--x-col X --y-col Y` |
 | 线性回归（OLS） | 一个连续结局 + 一个或多个连续预测变量 | `--design linear_regression --outcome Y --predictors X1,X2`（异方差可选 `--robust-se hc3`） |
-| Logistic 回归 | 一个二分类结局 + 一个或多个预测变量 | `--design logistic_regression --outcome Y --predictors X1,X2`（异方差可选 `--robust-se hc3`） |
+| Logistic 回归 | 一个二分类结局 + 一个或多个预测变量 | `--design logistic_regression --outcome Y --predictors X1,X2`（可用 `--event-level` 指定事件；异方差可选 `--robust-se hc3`） |
 | 分类列联表 | 两列分类变量 | `--cat-cols A,B` |
 | 多结局比较 | 一个分组列 + 多个数值结局列 | `--group G --outcomes Y1,Y2,Y3` |
 
@@ -132,7 +132,7 @@ python scripts/paper_ready.py analyze \
 | “同一批人前后测” | `--paired-cols pre,post` 或长表 `--subject-col id --condition-col time --outcome y` |
 | “x 和 y 相关吗” | `--x-col x --y-col y` |
 | “用 x1、x2 预测 y” | `--design linear_regression --outcome y --predictors x1,x2`（异方差加 `--robust-se hc3`） |
-| “用 x1、x2 预测二分类结局 y” | `--design logistic_regression --outcome y --predictors x1,x2`（异方差加 `--robust-se hc3`） |
+| “用 x1、x2 预测二分类结局 y” | `--design logistic_regression --outcome y --predictors x1,x2`（`--event-level` 指定阳性；异方差加 `--robust-se hc3`） |
 | “男女患病率有差异吗” | `--cat-cols sex,disease` |
 | “这几个指标两组间有差异吗” | `--group group --outcomes y1,y2,y3` |
 | 不知道参数 | 先 `--design auto`（仍需能推断出列）；报错时按提示补参数 |
@@ -150,5 +150,6 @@ python scripts/paper_ready.py analyze \
   报告文字由 `pr_report.py` 仅从 `results.json` 渲染，`pr_verify.py` 会校验文字中的小数数字 100% 可溯源。
 - 不支持的：Cox/生存分析、混合模型、多分类/有序 Logistic、贝叶斯、缺失值多重插补；这些请使用 statsmodels/R 等专业工具。
 - OLS 与 Logistic 回归均支持 `--robust-se hc3`（HC3 异方差稳健标准误 + 稳健 Wald 检验；经典推断保留在 `classical_*` 字段）。
+- Logistic 可用 `--event-level` 显式指定事件/阳性类别；回归会报告原始行数、完整案例数与排除行数，非数值预测变量不再被静默剔除。
 - 方法学参考：Welch (1951) Welch ANOVA；Dunn (1964) Dunn's test；Holm (1979) Holm correction；
   Tukey HSD（SciPy `tukey_hsd`）；Hedges' g；Okabe & Ito (2008) 色盲友好配色。详见 README 引用与致敬。

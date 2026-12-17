@@ -1,8 +1,8 @@
 {
   "meta": {
     "tool": "paper-ready",
-    "version": "1.4.1",
-    "generated_at": "2026-12-17 14:28:29",
+    "version": "1.5.0",
+    "generated_at": "2026-12-17 17:47:43",
     "environment": {
       "python": "3.13.11",
       "numpy": "2.4.2",
@@ -11,7 +11,11 @@
       "matplotlib": "3.10.8"
     },
     "title": "示例：两组独立样本比较",
-    "input_file": "examples/demo/data.csv"
+    "input_file": "examples/demo/data.csv",
+    "input_file_name": "data.csv",
+    "input_sha256": "2a7157634dbb1078a299ffa008192fd66319eb5609e5785f0359c085071da92f",
+    "input_path_redacted": false,
+    "repro_note": ""
   },
   "input": {
     "n_rows": 60,

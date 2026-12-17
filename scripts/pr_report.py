@@ -269,14 +269,18 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
             coef_parts.append(f"{c['term']} β = {fmt_num(c.get('estimate'))}（95% CI [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}]），{fmt_p(c.get('p_value'))}")
         r_zh = (f"共纳入 n = {d['n']} 例完整观测。OLS 模型整体检验：{_stat_text(pt)}，{_effect_text(es)}，调整 R² = {fmt_num(es.get('adjusted_r2'))}；"
                 f"在 α = {alpha} 水平下，模型整体{'有统计学意义' if pt.get('significant') else '无统计学意义'}。"
-                + ("系数：" + "；".join(coef_parts) + "。" if coef_parts else ""))
+                + ("系数：" + "；".join(coef_parts) + "。" if coef_parts else "")
+                + (f" 原始 {d.get('n_input', d['n'])} 行，完整案例纳入 {d['n']} 行，排除 {d.get('n_excluded', 0)} 行。"
+                   if d.get("n_excluded", 0) else ""))
         coef_parts_en = []
         for c in result.get("coefficients", []):
             coef_parts_en.append(f"{c['term']} β = {fmt_num(c.get('estimate'))} (95% CI [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}]), {fmt_p(c.get('p_value'))}")
         r_en = (f"A total of {d['n']} complete observations were analysed. Overall OLS model: {_stat_text(pt)}; {_effect_text_en(es)}; "
                 f"adjusted R² = {fmt_num(es.get('adjusted_r2'))}. At α = {alpha}, the overall model was "
                 f"{'statistically significant' if pt.get('significant') else 'not statistically significant'}. "
-                + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else ""))
+                + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else "")
+                + (f" Of {d.get('n_input', d['n'])} input rows, {d['n']} complete cases were analysed "
+                   f"({d.get('n_excluded', 0)} excluded)." if d.get("n_excluded", 0) else ""))
         if cov_method == "hc3":
             if robust_wald:
                 r_zh += (f" 系数推断采用 HC3 稳健标准误；稳健 Wald χ²({robust_wald.get('df')}) = "
@@ -320,12 +324,16 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
                 f"事件水平 = {d['event_level']}）。Logistic 回归整体似然比检验：{_stat_text(pt)}，{_effect_text(es)}，"
                 f"AUC = {fmt_num(es.get('auc'))}；在 α = {alpha} 水平下，模型整体"
                 f"{'有统计学意义' if pt.get('significant') else '无统计学意义'}。"
-                + ("系数：" + "；".join(coef_parts) + "。" if coef_parts else ""))
+                + ("系数：" + "；".join(coef_parts) + "。" if coef_parts else "")
+                + (f" 原始 {d.get('n_input', d['n'])} 行，完整案例纳入 {d['n']} 行，排除 {d.get('n_excluded', 0)} 行。"
+                   if d.get("n_excluded", 0) else ""))
         r_en = (f"A total of {d['n']} complete observations were analysed ({d['events']} events and "
                 f"{d['non_events']} non-events; event level: {d['event_level']}). Overall likelihood-ratio test: "
                 f"{_stat_text(pt)}; {_effect_text_en(es)}; AUC = {fmt_num(es.get('auc'))}. At α = {alpha}, the overall "
                 f"model was {'statistically significant' if pt.get('significant') else 'not statistically significant'}. "
-                + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else ""))
+                + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else "")
+                + (f" Of {d.get('n_input', d['n'])} input rows, {d['n']} complete cases were analysed "
+                   f"({d.get('n_excluded', 0)} excluded)." if d.get("n_excluded", 0) else ""))
         if cov_method == "hc3":
             if robust_wald:
                 r_zh += (f" 系数推断采用 HC3 稳健标准误；稳健 Wald χ²({robust_wald.get('df')}) = "
@@ -391,6 +399,7 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
     lines.append("")
     lines.append(f"> 由 **{meta.get('tool', 'paper-ready')} v{meta.get('version', '1.0.0')}** 生成"
                  + (f" · 输入文件：`{data_file}`" if data_file else "")
+                 + (" · 路径已脱敏" if meta.get("input_path_redacted") else "")
                  + (f" · 生成时间：{meta.get('generated_at')}" if meta.get("generated_at") else ""))
     lines.append("")
     if command:
@@ -739,6 +748,11 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
     lines.append("## 7. 复现与溯源")
     lines.append("")
     lines.append("- 结果文件：`results.json`（所有报告数字的唯一来源）")
+    if meta.get("input_path_redacted"):
+        lines.append(f"- {meta.get('repro_note') or '输入路径已脱敏；复现时请恢复原始路径。'}"
+                     f" 文件：`{meta.get('input_file_name', data_file)}`；SHA-256：`{meta.get('input_sha256', 'NA')}`。")
+    elif meta.get("input_sha256"):
+        lines.append(f"- 输入文件 SHA-256：`{meta.get('input_sha256')}`")
     if command:
         lines.append("- 复现命令：")
         lines.append("")

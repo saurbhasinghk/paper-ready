@@ -323,10 +323,14 @@ def test_paths_are_portable_and_redactable(tmp_path: Path):
     result_text = (outdir / "results.json").read_text(encoding="utf-8")
     result = json.loads(result_text)
     assert result["meta"]["input_file"] == "private_user_data.csv"
+    assert result["meta"]["input_file_name"] == "private_user_data.csv"
+    assert len(result["meta"]["input_sha256"]) == 64
+    assert result["meta"]["input_path_redacted"] is True
     assert str(tmp_path) not in result_text
     md = (outdir / "report.md").read_text(encoding="utf-8")
     assert str(tmp_path) not in md
     assert "--data private_user_data.csv" in md
+    assert "路径已脱敏" in md and "SHA-256" in md
     html = (outdir / "report.html").read_text(encoding="utf-8")
     assert str(tmp_path) not in html
 
@@ -337,3 +341,48 @@ def test_paths_are_portable_and_redactable(tmp_path: Path):
     md2 = (outdir2 / "report.md").read_text(encoding="utf-8")
     assert "--redact-paths" in md2
     assert str(tmp_path) not in md2
+
+def test_logistic_event_level_controls_positive_class(tmp_path: Path):
+    rng = np.random.default_rng(31)
+    n = 160
+    x = rng.normal(0, 1, n)
+    prob = 1 / (1 + np.exp(-(0.2 + 1.1 * x)))
+    y = np.where(rng.random(n) < prob, "good", "bad")
+    data = tmp_path / "event.csv"
+    pd.DataFrame({"x": x, "y": y}).to_csv(data, index=False)
+    outdir = tmp_path / "event_out"
+    proc = run_cli("analyze", "--data", str(data), "--design", "logistic_regression",
+                   "--outcome", "y", "--predictors", "x", "--event-level", "good",
+                   "--outdir", str(outdir), "--title", "Event level demo")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["design"]["event_level"] == "good"
+    assert result["design"]["events"] == int((y == "good").sum())
+    md = (outdir / "report.md").read_text(encoding="utf-8")
+    assert "事件水平 = good" in md
+    assert result["traceability"]["rate"] == 1.0
+
+
+def test_regression_complete_case_accounting_and_nonnumeric_guard(tmp_path: Path):
+    rng = np.random.default_rng(32)
+    n = 40
+    x = rng.normal(size=n)
+    y = 1.0 + 0.8 * x + rng.normal(0, 0.2, n)
+    df = pd.DataFrame({"x": x, "y": y})
+    df.loc[[0, 1], "x"] = np.nan
+    data = tmp_path / "missing.csv"
+    df.to_csv(data, index=False)
+    outdir = tmp_path / "missing_out"
+    proc = run_cli("analyze", "--data", str(data), "--design", "linear_regression",
+                   "--outcome", "y", "--predictors", "x", "--outdir", str(outdir), "--no-figures")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["design"]["n_input"] == 40
+    assert result["design"]["n_complete"] == 38
+    assert result["design"]["n_excluded"] == 2
+    assert any("完整案例" in step for step in result["decision_path"])
+    assert result["traceability"]["rate"] == 1.0
+
+    bad = pd.DataFrame({"x": [1.0, 2.0, "oops", 4.0], "y": [1.0, 2.0, 3.0, 4.0]})
+    with pytest.raises(ValueError, match="非数值"):
+        pr_stats.analyze_linear_regression(bad, "y", ["x"])
