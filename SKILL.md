@@ -55,7 +55,7 @@ python scripts/paper_ready.py analyze \
   --data <数据文件.csv> --outdir <输出目录> \
   [--group 分组列 --outcome 结局列] [--paired-cols 列A,列B] \
   [--x-col X --y-col Y] [--cat-cols A,B] [--outcomes Y1,Y2,Y3] \
-  [--unit 单位] [--title "标题"] [--alpha 0.05] [--no-figures]
+  [--unit 单位] [--title "标题"] [--alpha 0.05] [--no-figures] [--redact-paths]
 ```
 
 脚本会按固定决策树自动选检验，不需要你手算：

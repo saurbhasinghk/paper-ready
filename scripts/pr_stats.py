@@ -25,7 +25,7 @@ from scipy import optimize, stats
 from scipy.special import expit
 
 TOOL_NAME = "paper-ready"
-TOOL_VERSION = "1.4.0"
+TOOL_VERSION = "1.4.1"
 RNG_SEED = 20261216
 BOOTSTRAP_N = 1000
 
@@ -1384,6 +1384,10 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
                                     cat_cols=cat_cols, outcomes=outcomes, predictors=predictors,
                                     subject_col=subject_col, condition_col=condition_col)
     d = spec["design"]
+    if robust_se not in ("classical", "hc3"):
+        raise ValueError("robust_se must be 'classical' or 'hc3'")
+    if robust_se != "classical" and d not in ("linear_regression", "logistic_regression"):
+        raise ValueError(f"--robust-se {robust_se} 仅支持 linear_regression / logistic_regression，当前设计为 '{d}'")
     if d == "two_independent":
         body = _independent_core(df, spec["group"], spec["outcome"], alpha=alpha)
         design = body.pop("design")

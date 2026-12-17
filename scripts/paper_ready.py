@@ -35,6 +35,19 @@ import pr_stats
 import pr_verify
 
 
+def _portable_path(value: str | Path, *, redact: bool = False) -> str:
+    """Return a shareable path: basename when redacted, relative when under cwd, else basename."""
+    p = Path(value)
+    if redact:
+        return p.name
+    if not p.is_absolute():
+        return p.as_posix()
+    try:
+        return p.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return p.name
+
+
 def _split_cols(s: Any) -> Optional[List[str]]:
     if not s:
         return None
@@ -123,6 +136,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--y-label", help="直接覆盖 Y 轴标签")
     p.add_argument("--title", help="报告标题")
     p.add_argument("--no-figures", action="store_true", help="不生成图表")
+    p.add_argument("--redact-paths", action="store_true",
+                   help="报告中只保留输入/输出文件名（默认保留相对路径，避免泄露本机绝对路径）")
 
     d = sub.add_parser("doctor", help="检查 Python、依赖包与输出目录是否可用")
     d.add_argument("--outdir", default="paper-ready-out", help="用于写入测试的目录")
@@ -206,12 +221,15 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
         env["matplotlib"] = matplotlib.__version__
     except Exception:
         pass
+    redact = bool(getattr(args, "redact_paths", False))
+    data_display = _portable_path(args.data, redact=redact)
+    outdir_display = _portable_path(outdir, redact=redact)
     result.setdefault("meta", {})
     result["meta"].update({
         "generated_at": _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "environment": env,
         "title": args.title or "统计分析报告",
-        "input_file": str(Path(args.data).resolve()),
+        "input_file": data_display,
     })
 
     if not args.no_figures:
@@ -219,6 +237,8 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
             import pr_figures
             fig = pr_figures.make_figure(result, df, outdir, title=args.title,
                                          unit=args.unit, y_label=args.y_label)
+            if isinstance(fig.get("files"), dict):
+                fig["files"] = {k: _portable_path(v, redact=redact) for k, v in fig["files"].items()}
             result["figure"] = fig
         except Exception as exc:  # figures should not kill the analysis
             result["warnings"] = list(result.get("warnings", [])) + [f"图表生成失败: {exc}"]
@@ -228,8 +248,14 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
     trace_text = result["report_text"].get("results_zh", "") + "\n" + result["report_text"].get("results_en", "")
     result["traceability"] = pr_verify.trace_check(trace_text, result)
 
-    cmd = command_override or ("python scripts/paper_ready.py " + " ".join(shlex.quote(a) for a in sys.argv[1:]))
-    md = pr_report.render_report(result, command=cmd, data_file=str(Path(args.data)), outdir=str(outdir))
+    if command_override:
+        cmd = command_override
+    else:
+        spec = {k: getattr(args, k, ANALYZE_DEFAULTS.get(k)) for k in ANALYZE_DEFAULTS}
+        if redact:
+            spec["redact_paths"] = True
+        cmd = build_analyze_command(spec, Path(args.data), outdir, redact=redact)
+    md = pr_report.render_report(result, command=cmd, data_file=data_display, outdir=outdir_display)
 
     (outdir / "results.json").write_text(
         json.dumps(_json_safe(result), ensure_ascii=False, indent=2, default=_json_default),
@@ -240,7 +266,7 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
     try:
         import pr_html
         html_path = pr_html.render_html(md, result, outdir, title=args.title, command=cmd,
-                                        data_file=str(Path(args.data)))
+                                        data_file=data_display)
     except Exception as exc:
         result["warnings"] = list(result.get("warnings", [])) + [f"HTML 报告生成失败: {exc}"]
         (outdir / "results.json").write_text(
@@ -267,6 +293,7 @@ ANALYZE_DEFAULTS: dict[str, Any] = {
     "condition_col": None, "x_col": None, "y_col": None, "cat_cols": None, "outcomes": None,
     "predictors": None, "alpha": 0.05, "robust_se": "classical",
     "unit": None, "y_label": None, "title": None, "no_figures": False,
+    "redact_paths": False,
 }
 
 
@@ -280,9 +307,12 @@ CLI_FLAG_FIELDS = [
 ]
 
 
-def build_analyze_command(spec: dict[str, Any], data_path: Path, outdir: Path) -> str:
+def build_analyze_command(spec: dict[str, Any], data_path: Path, outdir: Path, *, redact: bool = False) -> str:
     """Serialize the effective analyze parameters so batch reports are fully reproducible."""
-    argv = ["python", "scripts/paper_ready.py", "analyze", "--data", str(data_path), "--outdir", str(outdir)]
+    redact = redact or bool(spec.get("redact_paths"))
+    argv = ["python", "scripts/paper_ready.py", "analyze",
+            "--data", _portable_path(data_path, redact=redact),
+            "--outdir", _portable_path(outdir, redact=redact)]
     if spec.get("design") and spec.get("design") != "auto":
         argv += ["--design", str(spec["design"])]
     for key, flag in CLI_FLAG_FIELDS:
@@ -299,6 +329,8 @@ def build_analyze_command(spec: dict[str, Any], data_path: Path, outdir: Path) -
         argv += ["--robust-se", str(spec["robust_se"])]
     if spec.get("no_figures"):
         argv.append("--no-figures")
+    if spec.get("redact_paths"):
+        argv.append("--redact-paths")
     return " ".join(shlex.quote(a) for a in argv)
 
 

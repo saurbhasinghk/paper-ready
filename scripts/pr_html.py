@@ -202,8 +202,11 @@ def render_html(md_text: str, result: Dict[str, Any], outdir: str | Path, *, tit
     fig_html = ""
     fig = result.get("figure")
     if fig and fig.get("files", {}).get("png"):
-        png_path = Path(fig["files"]["png"])
-        if png_path.exists():
+        raw_png = Path(fig["files"]["png"])
+        candidates = [raw_png, raw_png if raw_png.is_absolute() else outdir / raw_png.name,
+                      outdir / "figure1.png"]
+        png_path = next((cand for cand in candidates if cand.exists()), None)
+        if png_path is not None:
             b64 = base64.b64encode(png_path.read_bytes()).decode("ascii")
             caption = html.escape(fig.get("caption", ""))
             fig_html = (f'<figure><img alt="figure1" src="data:image/png;base64,{b64}">'

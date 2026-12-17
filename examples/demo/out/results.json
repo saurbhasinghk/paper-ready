@@ -1,8 +1,8 @@
 {
   "meta": {
     "tool": "paper-ready",
-    "version": "1.4.0",
-    "generated_at": "2026-12-17 14:09:03",
+    "version": "1.4.1",
+    "generated_at": "2026-12-17 14:28:29",
     "environment": {
       "python": "3.13.11",
       "numpy": "2.4.2",
@@ -187,9 +187,9 @@
   "figure": {
     "stem": "figure1",
     "files": {
-      "pdf": "examples\\demo\\out\\figure1.pdf",
-      "png": "examples\\demo\\out\\figure1.png",
-      "svg": "examples\\demo\\out\\figure1.svg"
+      "pdf": "examples/demo/out/figure1.pdf",
+      "png": "examples/demo/out/figure1.png",
+      "svg": "examples/demo/out/figure1.svg"
     },
     "caption": "图 1. Control 与 Treated 的 score 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 30/30）。Student's independent samples t-test：p = 0.029；Hedges' g = -0.57（95% CI [-1.05, -0.107]）。",
     "audit": [

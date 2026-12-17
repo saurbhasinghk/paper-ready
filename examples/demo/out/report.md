@@ -1,6 +1,6 @@
 # 示例：两组独立样本比较
 
-> 由 **paper-ready v1.4.0** 生成 · 输入文件：`examples\demo\data.csv` · 生成时间：2026-12-17 14:09:03
+> 由 **paper-ready v1.4.1** 生成 · 输入文件：`examples/demo/data.csv` · 生成时间：2026-12-17 14:28:29
 
 ```bash
 python scripts/paper_ready.py analyze --data examples/demo/data.csv --outdir examples/demo/out --unit '分' --title '示例：两组独立样本比较'
@@ -51,7 +51,7 @@ python scripts/paper_ready.py analyze --data examples/demo/data.csv --outdir exa
 
 ## 4. 图表
 
-- 文件：`examples\demo\out\figure1.pdf`、`examples\demo\out\figure1.png`、`examples\demo\out\figure1.svg`
+- 文件：`examples/demo/out/figure1.pdf`、`examples/demo/out/figure1.png`、`examples/demo/out/figure1.svg`
 - 图注：图 1. Control 与 Treated 的 score 比较（点 = 单个样本；误差线 = 均值 ± 标准差；n = 30/30）。Student's independent samples t-test：p = 0.029；Hedges' g = -0.57（95% CI [-1.05, -0.107]）。
 
 ### 图表自检

@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.1] - 2026-12-17
+
+### Fixed
+- `--robust-se hc3` now errors clearly when used with non-regression designs instead of being silently ignored.
+- Reports/results no longer store machine-specific absolute paths by default: paths inside cwd are relative, external paths use basename; new `--redact-paths` keeps only filenames. Figure file paths in results are portable too and HTML embeds still resolve.
+
+### Tests
+- Added robust-se rejection and portable/redacted path tests (29 tests total).
+
 ## [1.4.0] - 2026-12-17
 
 ### Added

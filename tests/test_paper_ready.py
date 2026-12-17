@@ -305,3 +305,35 @@ def test_regression_extension_tasks_suite(tmp_path: Path):
     summary = json.loads(out.read_text(encoding="utf-8"))
     assert summary["total"] == 3 and summary["failed"] == 0
     assert all(item["ok"] and item["score"] == item["max"] for item in summary["tasks"])
+
+def test_robust_se_rejected_for_non_regression_design(tmp_path: Path):
+    proc = run_cli("analyze", "--data", str(ROOT / "benchmark" / "tasks" / "t01_two_group_normal_equal" / "data.csv"),
+                   "--group", "treatment", "--outcome", "score", "--robust-se", "hc3",
+                   "--outdir", str(tmp_path / "bad_robust"), "--no-figures")
+    assert proc.returncode != 0
+    assert "robust-se" in (proc.stderr + proc.stdout)
+
+
+def test_paths_are_portable_and_redactable(tmp_path: Path):
+    src = tmp_path / "private_user_data.csv"
+    pd.read_csv(ROOT / "examples" / "demo" / "data.csv").to_csv(src, index=False)
+    outdir = tmp_path / "private_out"
+    proc = run_cli("analyze", "--data", str(src), "--outdir", str(outdir), "--unit", "分")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result_text = (outdir / "results.json").read_text(encoding="utf-8")
+    result = json.loads(result_text)
+    assert result["meta"]["input_file"] == "private_user_data.csv"
+    assert str(tmp_path) not in result_text
+    md = (outdir / "report.md").read_text(encoding="utf-8")
+    assert str(tmp_path) not in md
+    assert "--data private_user_data.csv" in md
+    html = (outdir / "report.html").read_text(encoding="utf-8")
+    assert str(tmp_path) not in html
+
+    outdir2 = tmp_path / "redacted_out"
+    proc = run_cli("analyze", "--data", str(src), "--outdir", str(outdir2), "--unit", "分",
+                   "--redact-paths", "--no-figures")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    md2 = (outdir2 / "report.md").read_text(encoding="utf-8")
+    assert "--redact-paths" in md2
+    assert str(tmp_path) not in md2
