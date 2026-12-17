@@ -688,6 +688,123 @@ def analyze_correlation(df: pd.DataFrame, x_col: str, y_col: str, alpha: float =
     }
 
 
+def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols: Sequence[str],
+                              alpha: float = 0.05) -> Dict[str, Any]:
+    """OLS multiple linear regression with overall F-test, coefficient CIs and diagnostics."""
+    predictors = [c for c in predictor_cols if c]
+    if not predictors:
+        raise ValueError("linear_regression requires at least one predictor column")
+    cols = [outcome_col, *predictors]
+    sub = df[cols].apply(pd.to_numeric, errors="coerce").dropna()
+    n = int(len(sub))
+    k = len(predictors)
+    if n < k + 2:
+        raise ValueError(f"linear_regression needs at least {k + 2} complete rows, got {n}")
+    y = sub[outcome_col].to_numpy(dtype=float)
+    X = np.column_stack([np.ones(n)] + [sub[c].to_numpy(dtype=float) for c in predictors])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    fitted = X @ beta
+    resid = y - fitted
+    sse = float(np.sum(resid ** 2))
+    sst = float(np.sum((y - y.mean()) ** 2))
+    df_model = k
+    df_res = n - k - 1
+    r2 = (1.0 - sse / sst) if sst > 0 else float("nan")
+    adj_r2 = (1.0 - (1.0 - r2) * (n - 1) / df_res) if df_res > 0 and not math.isnan(r2) else float("nan")
+    if df_res > 0 and sse > 0 and sst > 0:
+        f_stat = ((sst - sse) / df_model) / (sse / df_res)
+        p_f = float(stats.f.sf(f_stat, df_model, df_res))
+    else:
+        f_stat, p_f = float("nan"), float("nan")
+    sigma2 = sse / df_res if df_res > 0 else float("nan")
+    try:
+        cov = sigma2 * np.linalg.inv(X.T @ X)
+        se = np.sqrt(np.maximum(np.diag(cov), 0.0))
+    except Exception:
+        se = np.full(k + 1, float("nan"))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t_vals = beta / se
+    p_vals = 2.0 * stats.t.sf(np.abs(t_vals), df_res)
+    tcrit = float(stats.t.ppf(0.975, df_res))
+    names = ["(Intercept)", *predictors]
+    coefficients = []
+    for i, term in enumerate(names):
+        coefficients.append({
+            "term": term, "estimate": _f(beta[i]), "se": _f(se[i]), "t": _f(t_vals[i]),
+            "p_value": _f(p_vals[i]), "ci_low": _f(beta[i] - tcrit * se[i]),
+            "ci_high": _f(beta[i] + tcrit * se[i]),
+        })
+    norm_res = normality_check(resid)
+    # Breusch-Pagan test: regress squared residuals on the design matrix
+    bp = {"test": "Breusch-Pagan", "statistic": None, "df": df_model, "p_value": None, "homoscedastic": None}
+    try:
+        e2 = resid ** 2
+        b_aux, *_ = np.linalg.lstsq(X, e2, rcond=None)
+        fit_aux = X @ b_aux
+        sst_aux = float(np.sum((e2 - e2.mean()) ** 2))
+        sse_aux = float(np.sum((e2 - fit_aux) ** 2))
+        r2_aux = 1.0 - sse_aux / sst_aux if sst_aux > 0 else 0.0
+        lm = n * r2_aux
+        p_bp = float(stats.chi2.sf(lm, df_model))
+        bp = {"test": "Breusch-Pagan", "statistic": _f(lm), "df": df_model,
+              "p_value": _f(p_bp), "homoscedastic": bool(p_bp > alpha)}
+    except Exception:
+        pass
+    vifs = {}
+    if k > 1:
+        for col in predictors:
+            others = [c for c in predictors if c != col]
+            Xo = np.column_stack([np.ones(n)] + [sub[c].to_numpy(dtype=float) for c in others])
+            yo = sub[col].to_numpy(dtype=float)
+            bo, *_ = np.linalg.lstsq(Xo, yo, rcond=None)
+            res_o = yo - Xo @ bo
+            sst_o = float(np.sum((yo - yo.mean()) ** 2))
+            r2_o = 1.0 - float(np.sum(res_o ** 2)) / sst_o if sst_o > 0 else 0.0
+            vifs[col] = None if r2_o >= 0.9999 else _f(1.0 / (1.0 - r2_o))
+
+    decision = [f"设计识别：线性回归（因变量 {outcome_col}；预测变量 {', '.join(predictors)}；n = {n}）",
+                "模型：y = β0 + Σβj·xj + ε，OLS 估计；整体显著性使用 F 检验，系数报告 95% CI。"]
+    if norm_res.get("p_value") is None:
+        decision.append("残差正态性无法检验（n 过小或残差为常数）；按需谨慎解释。")
+    else:
+        decision.append(f"残差正态性（Shapiro-Wilk）：W = {norm_res['statistic']:.3f}, p = {norm_res['p_value']:.3f} → "
+                        + ("未见明显偏离" if norm_res.get("normal") else "残差偏离正态，关注系数 CI 与稳健性"))
+    if bp.get("p_value") is not None:
+        decision.append(f"异方差（Breusch-Pagan）：LM = {bp['statistic']:.3f}, p = {bp['p_value']:.3f} → "
+                        + ("未见明显异方差" if bp.get("homoscedastic") else "存在异方差迹象，系数标准误需谨慎"))
+    if vifs:
+        decision.append("多重共线性（VIF）：" + "；".join(
+            f"{c}: {v:.2f}" if v is not None else f"{c}: NA" for c, v in vifs.items()))
+    decision.append("多重比较：单个回归模型，无需额外校正。")
+
+    caveats = ["线性回归假设线性关系、独立观测、同方差与残差近似正态；观察性数据不能推断因果。",
+               "应检查高杠杆点/离群点；必要时使用稳健回归或广义线性模型。"]
+    if norm_res.get("normal") is False:
+        caveats.append("残差偏离正态：小样本下系数 p 值和 CI 可能不稳健。")
+    if bp.get("homoscedastic") is False:
+        caveats.append("Breusch-Pagan 提示异方差：考虑稳健标准误（HC3）或变量变换。")
+    if vifs and any(v is not None and v > 5 for v in vifs.values()):
+        caveats.append("存在 VIF > 5 的预测变量，提示多重共线性；解释单个系数时应谨慎。")
+
+    return {
+        "design": {"type": "linear_regression", "outcome": outcome_col, "predictors": predictors, "n": n},
+        "descriptives": {c: describe(sub[c].to_numpy(dtype=float)) for c in cols},
+        "assumptions": {"residual_normality": norm_res, "breusch_pagan": bp, "vif": vifs},
+        "primary_test": {"name": "OLS linear regression (overall F-test)", "short_name": "OLS regression",
+                         "statistic_name": "F", "statistic": _f(f_stat), "df1": df_model, "df2": df_res,
+                         "p_value": _f(p_f), "significant": bool(p_f < alpha) if not math.isnan(p_f) else False,
+                         "alpha": alpha},
+        "effect_size": {"name": "R squared (R²)", "value": _f(r2), "adjusted_r2": _f(adj_r2),
+                        "ci_low": None, "ci_high": None, "ci_method": None},
+        "coefficients": coefficients,
+        "posthoc": [],
+        "multiplicity": {"method": "none (single regression model)", "n_comparisons": 0},
+        "decision_path": decision,
+        "caveats": caveats,
+        "warnings": [],
+    }
+
+
 def analyze_categorical(df: pd.DataFrame, col_a: str, col_b: str, alpha: float = 0.05) -> Dict[str, Any]:
     sub = df[[col_a, col_b]].dropna().astype(str)
     tab = pd.crosstab(sub[col_a], sub[col_b])
@@ -810,11 +927,14 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
                              group: Optional[str] = None, paired_cols: Optional[Sequence[str]] = None,
                              x_col: Optional[str] = None, y_col: Optional[str] = None,
                              cat_cols: Optional[Sequence[str]] = None,
-                             outcomes: Optional[Sequence[str]] = None) -> Dict[str, Any]:
+                             outcomes: Optional[Sequence[str]] = None,
+                             predictors: Optional[Sequence[str]] = None) -> Dict[str, Any]:
     """Resolve user intent + heuristics into a concrete design and column mapping."""
     if design == "auto":
         if paired_cols:
             design = "two_paired"
+        elif predictors and outcome:
+            design = "linear_regression"
         elif outcomes:
             design = "multi_outcomes"
         elif cat_cols:
@@ -865,6 +985,9 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
     elif design == "correlation":
         if not x_col or not y_col:
             raise ValueError("design 'correlation' 需要 --x-col 与 --y-col")
+    elif design == "linear_regression":
+        if not outcome or not predictors:
+            raise ValueError("design 'linear_regression' 需要 --outcome 与 --predictors col1,col2,...")
     elif design == "categorical":
         if not cat_cols or len(cat_cols) != 2:
             raise ValueError("design 'categorical' 需要 --cat-cols col1,col2")
@@ -880,6 +1003,8 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
     cols_to_check = [c for c in [outcome, group, x_col, y_col] if c]
     if paired_cols:
         cols_to_check += list(paired_cols)
+    if predictors:
+        cols_to_check += list(predictors)
     if cat_cols:
         cols_to_check += list(cat_cols)
     if outcomes:
@@ -889,18 +1014,19 @@ def infer_columns_and_design(df: pd.DataFrame, *, design: str = "auto", outcome:
         raise ValueError(f"列不存在: {missing_cols}; 可用列: {list(df.columns)}")
 
     return {"design": design, "outcome": outcome, "group": group, "paired_cols": paired_cols,
-            "x_col": x_col, "y_col": y_col, "cat_cols": cat_cols, "outcomes": outcomes}
+            "x_col": x_col, "y_col": y_col, "cat_cols": cat_cols, "outcomes": outcomes,
+            "predictors": predictors}
 
 
 def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = None,
             group: Optional[str] = None, paired_cols: Optional[Sequence[str]] = None,
             x_col: Optional[str] = None, y_col: Optional[str] = None,
             cat_cols: Optional[Sequence[str]] = None, outcomes: Optional[Sequence[str]] = None,
-            alpha: float = 0.05) -> Dict[str, Any]:
+            predictors: Optional[Sequence[str]] = None, alpha: float = 0.05) -> Dict[str, Any]:
     """Top-level analysis entry: returns the complete result dict (minus figures)."""
     spec = infer_columns_and_design(df, design=design, outcome=outcome, group=group,
                                     paired_cols=paired_cols, x_col=x_col, y_col=y_col,
-                                    cat_cols=cat_cols, outcomes=outcomes)
+                                    cat_cols=cat_cols, outcomes=outcomes, predictors=predictors)
     d = spec["design"]
     if d == "two_independent":
         body = _independent_core(df, spec["group"], spec["outcome"], alpha=alpha)
@@ -919,6 +1045,9 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
         design = body.pop("design")
     elif d == "correlation":
         body = analyze_correlation(df, spec["x_col"], spec["y_col"], alpha=alpha)
+        design = body.pop("design")
+    elif d == "linear_regression":
+        body = analyze_linear_regression(df, spec["outcome"], spec["predictors"], alpha=alpha)
         design = body.pop("design")
     elif d == "categorical":
         body = analyze_categorical(df, spec["cat_cols"][0], spec["cat_cols"][1], alpha=alpha)

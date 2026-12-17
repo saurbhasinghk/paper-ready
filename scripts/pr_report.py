@@ -17,6 +17,7 @@ DESIGN_ZH = {
     "multi_independent": "多组独立样本比较",
     "two_paired": "配对样本比较",
     "correlation": "双变量相关分析",
+    "linear_regression": "线性回归分析",
     "categorical": "分类变量列联表分析",
     "multi_outcomes": "多结局变量比较",
 }
@@ -59,16 +60,18 @@ def _stat_text(pt: Dict[str, Any]) -> str:
 
 def _effect_text(es: Dict[str, Any]) -> str:
     val = fmt_num(es.get("value"))
-    ci = fmt_ci(es.get("ci_low"), es.get("ci_high"))
     name = es.get("name", "effect size")
-    return f"{name} = {val}（{ci}）"
+    if es.get("ci_low") is None or es.get("ci_high") is None:
+        return f"{name} = {val}"
+    return f"{name} = {val}（{fmt_ci(es.get('ci_low'), es.get('ci_high'))}）"
 
 
 def _effect_text_en(es: Dict[str, Any]) -> str:
     val = fmt_num(es.get("value"))
-    ci = fmt_ci(es.get("ci_low"), es.get("ci_high"))
     name = es.get("name", "effect size")
-    return f"{name} = {val} ({ci.replace('95% CI', '95% CI')})"
+    if es.get("ci_low") is None or es.get("ci_high") is None:
+        return f"{name} = {val}"
+    return f"{name} = {val} ({fmt_ci(es.get('ci_low'), es.get('ci_high'))})"
 
 
 def _sig_sentence(pt: Dict[str, Any], lang: str = "zh") -> str:
@@ -243,6 +246,33 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
             r_en += f" Sensitivity analysis ({sens['name']}): statistic = {fmt_num(sens.get('statistic'))}, {fmt_p(sens.get('p_value'))}."
         return {"methods_zh": m_zh, "results_zh": r_zh, "methods_en": m_en, "results_en": r_en}
 
+    if dtype == "linear_regression":
+        d = result["design"]
+        outcome = d["outcome"]
+        preds = d["predictors"]
+        pt = ts
+        m_zh = (f"使用 Python 3（SciPy）进行多变量线性回归（OLS）。因变量为 {outcome}，预测变量为 {', '.join(preds)}；"
+                f"报告整体 F 检验、R²、调整 R² 以及各系数的估计值、95% 置信区间与 p 值；"
+                f"残差以 Shapiro-Wilk 检验正态性、Breusch-Pagan 检验异方差、VIF 评估多重共线性。双侧检验，α = {alpha}。")
+        m_en = (f"Multiple linear regression (OLS) was performed in Python 3 (SciPy). The outcome was {outcome} and predictors were "
+                f"{', '.join(preds)}. The overall F-test, R², adjusted R², and coefficient estimates with 95% CIs and p-values are reported. "
+                f"Residual normality was assessed with Shapiro-Wilk, heteroscedasticity with Breusch-Pagan, and multicollinearity with VIF. "
+                f"Tests were two-sided with α = {alpha}.")
+        coef_parts = []
+        for c in result.get("coefficients", []):
+            coef_parts.append(f"{c['term']} β = {fmt_num(c.get('estimate'))}（95% CI [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}]），{fmt_p(c.get('p_value'))}")
+        r_zh = (f"共纳入 n = {d['n']} 例完整观测。OLS 模型整体检验：{_stat_text(pt)}，{_effect_text(es)}，调整 R² = {fmt_num(es.get('adjusted_r2'))}；"
+                f"在 α = {alpha} 水平下，模型整体{'有统计学意义' if pt.get('significant') else '无统计学意义'}。"
+                + ("系数：" + "；".join(coef_parts) + "。" if coef_parts else ""))
+        coef_parts_en = []
+        for c in result.get("coefficients", []):
+            coef_parts_en.append(f"{c['term']} β = {fmt_num(c.get('estimate'))} (95% CI [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}]), {fmt_p(c.get('p_value'))}")
+        r_en = (f"A total of {d['n']} complete observations were analysed. Overall OLS model: {_stat_text(pt)}; {_effect_text_en(es)}; "
+                f"adjusted R² = {fmt_num(es.get('adjusted_r2'))}. At α = {alpha}, the overall model was "
+                f"{'statistically significant' if pt.get('significant') else 'not statistically significant'}. "
+                + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else ""))
+        return {"methods_zh": m_zh, "results_zh": r_zh, "methods_en": m_en, "results_en": r_en}
+
     if dtype == "categorical":
         d = result["design"]
         pt = ts
@@ -323,6 +353,8 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
         lines.append(f"- **效应量**：{_effect_text(es)}")
         if dtype == "correlation":
             concl = "相关有统计学意义" if pt.get("significant") else "相关无统计学意义（不拒绝 H0；不等于证明两变量无关）"
+        elif dtype == "linear_regression":
+            concl = "回归模型整体有统计学意义" if pt.get("significant") else "回归模型整体无统计学意义（不拒绝 H0）"
         elif dtype == "categorical":
             concl = "两变量关联有统计学意义" if pt.get("significant") else "未发现两变量关联有统计学意义（不拒绝 H0）"
         else:
@@ -388,6 +420,16 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
             nx, ny = asm.get("normality_x", {}), asm.get("normality_y", {})
             lines.append(f"- {result['design']['x']} 正态性：W = {fmt_num(nx.get('statistic'))}, p = {fmt_p_eq(nx.get('p_value'))} → {'近似正态' if nx.get('normal') else '偏离正态/无法判定'}")
             lines.append(f"- {result['design']['y']} 正态性：W = {fmt_num(ny.get('statistic'))}, p = {fmt_p_eq(ny.get('p_value'))} → {'近似正态' if ny.get('normal') else '偏离正态/无法判定'}")
+        elif dtype == "linear_regression":
+            rn = asm.get("residual_normality", {})
+            bp = asm.get("breusch_pagan", {})
+            lines.append(f"- 残差正态性（{rn.get('test') or 'N/A'}）：W = {fmt_num(rn.get('statistic'))}, p = {fmt_p_eq(rn.get('p_value'))}"
+                         + (f"（{rn.get('note')}）" if rn.get("note") else "")
+                         + f" → {'未见明显偏离' if rn.get('normal') else '偏离正态/无法判定'}")
+            lines.append(f"- 异方差（{bp.get('test') or 'N/A'}）：统计量 = {fmt_num(bp.get('statistic'))}, p = {fmt_p_eq(bp.get('p_value'))}"
+                         + f" → {'未见明显异方差' if bp.get('homoscedastic') else '存在异方差迹象/无法判定'}")
+            if asm.get("vif"):
+                lines.append("- 多重共线性 VIF：" + "；".join(f"{k} = {fmt_num(v)}" for k, v in asm["vif"].items()))
         elif dtype == "categorical":
             lines.append(f"- 最小期望频数：{fmt_num(asm.get('expected_min'))}；期望频数 < 5 的格子占比：{fmt_num(asm.get('expected_lt5_fraction'))}")
     lines.append("")
@@ -460,6 +502,18 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
         if result.get("sensitivity"):
             s = result["sensitivity"]
             lines.append(f"- **敏感性分析**：{s['name']} → 统计量 = {fmt_num(s.get('statistic'))}，{fmt_p(s.get('p_value'))}")
+        lines.append("")
+    elif dtype == "linear_regression":
+        _desc_table(result["descriptives"])
+        pt, es = result["primary_test"], result["effect_size"]
+        lines.append(f"- **整体检验**：{pt['name']}，{_stat_text(pt)}（α = {alpha}）")
+        lines.append(f"- **效应量**：{_effect_text(es)}；调整 R² = {fmt_num(es.get('adjusted_r2'))}")
+        lines.append("")
+        lines.append("| 项 | 估计值 | SE | t | p | 95% CI |")
+        lines.append("|---|---:|---:|---:|---:|---|")
+        for c in result.get("coefficients", []):
+            lines.append(f"| {c['term']} | {fmt_num(c.get('estimate'))} | {fmt_num(c.get('se'))} | {fmt_num(c.get('t'))} | "
+                         f"{fmt_p_eq(c.get('p_value'))} | [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}] |")
         lines.append("")
     elif dtype == "categorical":
         counts = result["descriptives"].get("counts", {})

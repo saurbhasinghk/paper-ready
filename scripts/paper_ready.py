@@ -103,12 +103,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--outdir", default="paper-ready-out", help="输出目录")
     p.add_argument("--design", default="auto",
                    choices=["auto", "two_independent", "multi_independent", "two_paired",
-                            "correlation", "categorical", "multi_outcomes"])
+                            "correlation", "linear_regression", "categorical", "multi_outcomes"])
     p.add_argument("--outcome", help="结局/数值变量列名")
     p.add_argument("--group", help="分组列名")
     p.add_argument("--paired-cols", help="配对两列，逗号分隔，如 pre,post")
     p.add_argument("--x-col", help="相关分析 X 列")
     p.add_argument("--y-col", help="相关分析 Y 列")
+    p.add_argument("--predictors", help="线性回归预测变量列名，逗号分隔，如 age,bmi,sex")
     p.add_argument("--cat-cols", help="列联表两列，逗号分隔，如 sex,outcome")
     p.add_argument("--outcomes", help="多结局列名，逗号分隔，如 y1,y2,y3")
     p.add_argument("--alpha", type=float, default=0.05)
@@ -157,6 +158,7 @@ DESIGN_HELP = [
     ("multi_independent", "≥3 个独立组比较（自动 ANOVA/Welch/Kruskal）", "--group G --outcome Y"),
     ("two_paired", "同一批受试者前后测（配对）", "--paired-cols pre,post"),
     ("correlation", "两个连续变量相关", "--x-col X --y-col Y"),
+    ("linear_regression", "线性回归（OLS，多预测变量）", "--outcome Y --predictors X1,X2"),
     ("categorical", "两个分类变量列联表", "--cat-cols A,B"),
     ("multi_outcomes", "多个结局变量 + 跨结局 Holm 校正", "--group G --outcomes Y1,Y2,Y3"),
 ]
@@ -179,7 +181,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         df, design=args.design, outcome=args.outcome, group=args.group,
         paired_cols=_split_cols(args.paired_cols), x_col=args.x_col, y_col=args.y_col,
         cat_cols=_split_cols(args.cat_cols), outcomes=_split_cols(args.outcomes),
-        alpha=args.alpha,
+        predictors=_split_cols(args.predictors), alpha=args.alpha,
     )
 
     env = {"python": platform.python_version(), "numpy": np.__version__,

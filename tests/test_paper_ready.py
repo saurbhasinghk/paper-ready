@@ -6,9 +6,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
-
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -123,6 +123,28 @@ def test_traceability_rejects_fabricated_number():
     tr = pr_verify.trace_check("Hedges' g = 9.99", {"value": 0.57})
     assert tr["matched"] == 0
     assert "9.99" in tr["unmatched"]
+
+
+def test_linear_regression_end_to_end(tmp_path: Path):
+    rng = np.random.default_rng(42)
+    n = 60
+    x1 = rng.normal(0, 1, n)
+    x2 = rng.normal(0, 1, n)
+    y = 2 + 1.5 * x1 - 0.8 * x2 + rng.normal(0, 1, n)
+    data = tmp_path / "lr.csv"
+    pd.DataFrame({"x1": x1, "x2": x2, "y": y}).to_csv(data, index=False)
+    outdir = tmp_path / "lr_out"
+    proc = run_cli("analyze", "--data", str(data), "--design", "linear_regression",
+                   "--outcome", "y", "--predictors", "x1,x2", "--outdir", str(outdir), "--unit", "unit")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["design"]["type"] == "linear_regression"
+    assert "OLS linear regression" in result["primary_test"]["name"]
+    terms = {c["term"]: c for c in result["coefficients"]}
+    assert terms["x1"]["estimate"] > 1.0 and terms["x2"]["estimate"] < -0.3
+    assert result["effect_size"]["value"] > 0.4
+    assert result["traceability"]["rate"] == 1.0
+    assert result["figure"]["audit_summary"]["compliance"] == 1.0
 
 
 def test_infer_design_requires_explicit_columns_when_ambiguous():

@@ -39,6 +39,7 @@ description: >-
 | 多组独立样本 | 一个分组列（≥3 水平）+ 一个数值列 | `--group G --outcome Y`（自动） |
 | 配对设计 | 同一受试者两次测量两列（前/后、t0/t1、pre/post） | `--paired-cols PRE,POST` |
 | 双变量相关 | 两列连续变量 | `--x-col X --y-col Y` |
+| 线性回归（OLS） | 一个连续结局 + 一个或多个连续预测变量 | `--design linear_regression --outcome Y --predictors X1,X2` |
 | 分类列联表 | 两列分类变量 | `--cat-cols A,B` |
 | 多结局比较 | 一个分组列 + 多个数值结局列 | `--group G --outcomes Y1,Y2,Y3` |
 
@@ -67,6 +68,7 @@ python scripts/paper_ready.py analyze \
 | ≥3 组，正态 + 方差不齐 | Welch ANOVA | η²、ω² | pairwise Welch t + Holm |
 | ≥3 组，非正态 | Kruskal-Wallis | ε² | Dunn + Holm |
 | 两个连续变量 | 正态→Pearson；否则→Spearman（另一个作敏感性分析） | r/ρ + Fisher z CI | — |
+| 线性回归（OLS） | 连续结局 + 预测变量 | 各系数 β + 95% CI、p；整体 F、R²、调整 R² | —（单个模型；VIF/残差诊断） |
 | 2×2 且最小期望频数 <5 | Fisher 精确检验 | Cramér's V、OR | — |
 | 列联表其他 | Pearson 卡方（不做 Yates 校正） | Cramér's V | — |
 | 多结局 | 各结局分别按独立组决策树；跨结局 Holm 校正 | 各结局效应量 | — |
@@ -99,7 +101,7 @@ python scripts/paper_ready.py analyze \
 
 ### 5. 遇到不支持的设计
 
-本 Skill v1 支持上表的设计；若用户需要回归模型（多元/Logistic/Cox）、重复测量混合模型、生存分析、贝叶斯、
+本 Skill v1 支持上表的设计；若用户需要 Logistic/Cox 回归、重复测量混合模型、生存分析、贝叶斯、
 多重插补、倾向性评分等：明确说明超出范围，不要用 t 检验硬凑；可给出 R/Python 方案建议。
 
 ## 铁律（不可违反）
@@ -124,6 +126,7 @@ python scripts/paper_ready.py analyze \
 | “A/B/C 三组有没有差异” | `--group dose --outcome yield`（自动 ANOVA/Welch/KW） |
 | “同一批人前后测” | `--paired-cols pre,post` |
 | “x 和 y 相关吗” | `--x-col x --y-col y` |
+| “用 x1、x2 预测 y” | `--design linear_regression --outcome y --predictors x1,x2` |
 | “男女患病率有差异吗” | `--cat-cols sex,disease` |
 | “这几个指标两组间有差异吗” | `--group group --outcomes y1,y2,y3` |
 | 不知道参数 | 先 `--design auto`（仍需能推断出列）；报错时按提示补参数 |

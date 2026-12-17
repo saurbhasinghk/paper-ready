@@ -300,6 +300,55 @@ def _correlation(result: Dict[str, Any], df: pd.DataFrame, title: Optional[str] 
     return fig, caption, used_colors, "pass", None
 
 
+def _linear_regression(result: Dict[str, Any], df: pd.DataFrame, title: Optional[str] = None, unit: Optional[str] = None):
+    _setup_style()
+    design = result["design"]
+    outcome = design["outcome"]
+    preds = design["predictors"]
+    pt = result["primary_test"]
+    es = result["effect_size"]
+    used_colors = [OKABE_ITO[0], "#000000"]
+    if len(preds) == 1:
+        xc = preds[0]
+        sub = df[[xc, outcome]].apply(pd.to_numeric, errors="coerce").dropna()
+        x, y = sub[xc].to_numpy(dtype=float), sub[outcome].to_numpy(dtype=float)
+        fig, ax = plt.subplots(figsize=(3.5, 3.1))
+        ax.scatter(x, y, s=20, color=OKABE_ITO[0], alpha=0.8, linewidths=0, zorder=3)
+        coef = {c["term"]: c for c in result.get("coefficients", [])}
+        b0 = coef.get("(Intercept)", {}).get("estimate") or 0.0
+        b1 = coef.get(xc, {}).get("estimate") or 0.0
+        xs = np.linspace(x.min(), x.max(), 100)
+        ax.plot(xs, b0 + b1 * xs, color="black", lw=1.0, zorder=2)
+        ax.set_xlabel(xc)
+        ax.set_ylabel(_outcome_label(outcome, unit))
+        ax.margins(0.06)
+        ax.set_title(f"OLS: R² = {fmt_num(es['value'])}; {fmt_p(pt['p_value'])}", loc="left", fontsize=8)
+        if title:
+            fig.suptitle(title, fontsize=8.5)
+        caption = (f"图 1. {outcome} 对 {xc} 的线性回归（n = {len(x)}；点为观测，直线为 OLS 拟合）。"
+                   f"整体 F 检验：{fmt_p(pt['p_value'])}；R² = {fmt_num(es['value'])}，调整 R² = {fmt_num(es.get('adjusted_r2'))}。")
+        return fig, caption, used_colors, "pass", None
+    coefs = [c for c in result.get("coefficients", []) if c["term"] != "(Intercept)"]
+    fig, ax = plt.subplots(figsize=(max(3.5, 1.15 * len(coefs) + 0.8), 3.1))
+    for i, c in enumerate(coefs):
+        est, lo, hi = c["estimate"], c["ci_low"], c["ci_high"]
+        if est is None or lo is None or hi is None:
+            continue
+        ax.errorbar(est, i, xerr=[[est - lo], [hi - est]], fmt="o", color=OKABE_ITO[0],
+                    ecolor="black", capsize=3, ms=5, lw=1.0)
+    ax.axvline(0, color="black", lw=0.8, ls="--", alpha=0.4)
+    ax.set_yticks(list(range(len(coefs))))
+    ax.set_yticklabels([c["term"] for c in coefs])
+    ax.set_xlabel("Coefficient (95% CI)")
+    ax.margins(y=0.15)
+    ax.set_title(f"OLS: R² = {fmt_num(es['value'])}; {fmt_p(pt['p_value'])}", loc="left", fontsize=8)
+    if title:
+        fig.suptitle(title, fontsize=8.5)
+    caption = (f"图 1. 多变量线性回归系数及 95% 置信区间（因变量 {outcome}；n = {design['n']}）。"
+               f"整体 F 检验：{fmt_p(pt['p_value'])}；R² = {fmt_num(es['value'])}，调整 R² = {fmt_num(es.get('adjusted_r2'))}。")
+    return fig, caption, used_colors, "pass", True
+
+
 def _categorical(result: Dict[str, Any], df: pd.DataFrame, title: Optional[str] = None, unit: Optional[str] = None):
     _setup_style()
     design = result["design"]
@@ -393,6 +442,8 @@ def make_figure(result: Dict[str, Any], df: pd.DataFrame, outdir: str | Path, *,
         fig, caption, colors, indiv, errbar = _multi_independent(result, df, title=title, unit=unit)
     elif dtype == "correlation":
         fig, caption, colors, indiv, errbar = _correlation(result, df, title=title, unit=unit)
+    elif dtype == "linear_regression":
+        fig, caption, colors, indiv, errbar = _linear_regression(result, df, title=title, unit=unit)
     elif dtype == "categorical":
         fig, caption, colors, indiv, errbar = _categorical(result, df, title=title, unit=unit)
     elif dtype == "multi_outcomes":
