@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as _dt
+import importlib
 import json
 import platform
 import shlex
@@ -29,7 +30,6 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-import pr_figures
 import pr_report
 import pr_stats
 import pr_verify
@@ -116,7 +116,58 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--y-label", help="直接覆盖 Y 轴标签")
     p.add_argument("--title", help="报告标题")
     p.add_argument("--no-figures", action="store_true", help="不生成图表")
+
+    d = sub.add_parser("doctor", help="检查 Python、依赖包与输出目录是否可用")
+    d.add_argument("--outdir", default="paper-ready-out", help="用于写入测试的目录")
+
+    sub.add_parser("list-designs", help="列出支持的研究设计及对应参数")
     return parser
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    checks = []
+
+    def add(name: str, ok: bool, detail: str, required: bool = True) -> None:
+        checks.append({"name": name, "pass": bool(ok), "detail": detail, "required": required})
+
+    add("python", sys.version_info >= (3, 10), platform.python_version())
+    for mod_name in ("numpy", "scipy", "pandas", "matplotlib", "openpyxl"):
+        try:
+            mod = importlib.import_module(mod_name)
+            add(mod_name, True, str(getattr(mod, "__version__", "installed")))
+        except Exception as exc:  # noqa: BLE001 - diagnostic records import failures
+            add(mod_name, False, str(exc))
+    outdir = Path(args.outdir)
+    try:
+        outdir.mkdir(parents=True, exist_ok=True)
+        probe = outdir / ".write-test"
+        probe.write_text("ok", encoding="utf-8")
+        probe.unlink()
+        add("outdir_writable", True, str(outdir))
+    except Exception as exc:  # noqa: BLE001 - diagnostic records write failures
+        add("outdir_writable", False, str(exc))
+    ok = all(c["pass"] for c in checks if c["required"])
+    print(json.dumps({"ok": ok, "tool": "paper-ready", "version": pr_stats.TOOL_VERSION, "checks": checks},
+                     ensure_ascii=False, indent=2))
+    return 0 if ok else 1
+
+
+DESIGN_HELP = [
+    ("two_independent", "2 个独立组比较", "--group G --outcome Y"),
+    ("multi_independent", "≥3 个独立组比较（自动 ANOVA/Welch/Kruskal）", "--group G --outcome Y"),
+    ("two_paired", "同一批受试者前后测（配对）", "--paired-cols pre,post"),
+    ("correlation", "两个连续变量相关", "--x-col X --y-col Y"),
+    ("categorical", "两个分类变量列联表", "--cat-cols A,B"),
+    ("multi_outcomes", "多个结局变量 + 跨结局 Holm 校正", "--group G --outcomes Y1,Y2,Y3"),
+]
+
+
+def cmd_list_designs(args: argparse.Namespace) -> int:
+    print("paper-ready 支持的统计设计：")
+    for key, desc, flags in DESIGN_HELP:
+        print(f"  {key:<18} {desc:<38} {flags}")
+    print("\n示例：paper-ready analyze --data data.csv --group treatment --outcome score --unit mg --outdir out")
+    return 0
 
 
 def cmd_analyze(args: argparse.Namespace) -> int:
@@ -148,6 +199,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
 
     if not args.no_figures:
         try:
+            import pr_figures
             fig = pr_figures.make_figure(result, df, outdir, title=args.title,
                                          unit=args.unit, y_label=args.y_label)
             result["figure"] = fig
@@ -186,6 +238,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
     if args.cmd == "analyze":
         return cmd_analyze(args)
+    if args.cmd == "doctor":
+        return cmd_doctor(args)
+    if args.cmd == "list-designs":
+        return cmd_list_designs(args)
     return 1
 
 

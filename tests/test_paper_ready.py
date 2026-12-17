@@ -60,6 +60,21 @@ def test_version_flag():
     assert "paper-ready" in (proc.stdout + proc.stderr)
 
 
+def test_doctor_command(tmp_path: Path):
+    proc = run_cli("doctor", "--outdir", str(tmp_path / "doctor"))
+    assert proc.returncode == 0, proc.stderr
+    data = json.loads(proc.stdout)
+    assert data["ok"] is True
+    assert any(c["name"] == "outdir_writable" for c in data["checks"])
+
+
+def test_list_designs_command():
+    proc = run_cli("list-designs")
+    assert proc.returncode == 0
+    for key in ("two_independent", "multi_independent", "two_paired", "correlation", "categorical", "multi_outcomes"):
+        assert key in proc.stdout
+
+
 @pytest.mark.parametrize("task_dir", sorted((ROOT / "benchmark" / "tasks").iterdir()), ids=lambda p: p.name)
 def test_all_benchmark_tasks(task_dir: Path, tmp_path: Path):
     if not task_dir.is_dir():

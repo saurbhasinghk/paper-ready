@@ -19,6 +19,7 @@ description: >-
 - Python ≥ 3.10，依赖：`numpy`、`scipy`、`pandas`、`matplotlib`、`openpyxl`
 - 安装：`pip install -e .`（推荐，安装后可直接运行 `paper-ready analyze ...`）；或 `pip install -r requirements.txt` 后运行 `python scripts/paper_ready.py analyze ...`
 - 自测：`pip install -e ".[dev]" && pytest -q`
+- 环境自检：`paper-ready doctor`；查看支持的设计：`paper-ready list-designs`
 - 无需 API Key、无需联网（生成本地文件）
 
 ## 何时使用
