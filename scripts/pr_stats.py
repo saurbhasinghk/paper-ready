@@ -25,7 +25,7 @@ from scipy import optimize, stats
 from scipy.special import expit
 
 TOOL_NAME = "paper-ready"
-TOOL_VERSION = "1.2.0"
+TOOL_VERSION = "1.3.0"
 RNG_SEED = 20261216
 BOOTSTRAP_N = 1000
 
@@ -920,8 +920,10 @@ def _auc_score(y: np.ndarray, prob: np.ndarray) -> Optional[float]:
 
 
 def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_cols: Sequence[str],
-                                alpha: float = 0.05) -> Dict[str, Any]:
+                                alpha: float = 0.05, robust_se: str = "classical") -> Dict[str, Any]:
     """Binary logistic regression with likelihood-ratio test, OR/95% CI, AUC and VIF."""
+    if robust_se not in ("classical", "hc3"):
+        raise ValueError("robust_se must be 'classical' or 'hc3'")
     predictors = [c for c in predictor_cols if c]
     if not predictors:
         raise ValueError("logistic_regression requires at least one predictor column")
@@ -974,23 +976,68 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
         cov = np.linalg.inv(hessian)
     except np.linalg.LinAlgError:
         cov = np.linalg.pinv(hessian)
-    se = np.sqrt(np.maximum(np.diag(cov), 0.0))
-    with np.errstate(divide="ignore", invalid="ignore"):
-        z_vals = beta / se
-    p_vals = 2.0 * stats.norm.sf(np.abs(z_vals))
+    se_classical = np.sqrt(np.maximum(np.diag(cov), 0.0))
+    warnings: List[str] = []
+    robust_info: Dict[str, Any] | None = None
+    if robust_se == "hc3":
+        try:
+            hat = w * np.einsum("ij,jk,ik->i", X, cov, X)
+            denom = 1.0 - hat
+            if bool(np.any(denom <= 1e-8)):
+                warnings.append("部分观测杠杆值接近 1，HC3 标准误可能不稳定")
+                denom = np.clip(denom, 1e-8, None)
+            meat = X.T @ (X * (((y - prob) ** 2) / (denom ** 2))[:, None])
+            cov_hc3 = cov @ meat @ cov
+            se_robust = np.sqrt(np.maximum(np.diag(cov_hc3), 0.0))
+            with np.errstate(divide="ignore", invalid="ignore"):
+                z_robust = beta / se_robust
+            p_robust = 2.0 * stats.norm.sf(np.abs(z_robust))
+            b_slope = beta[1:]
+            v_slope = cov_hc3[1:, 1:]
+            wald_stat = float(b_slope @ np.linalg.pinv(v_slope) @ b_slope) if k else float("nan")
+            wald_p = float(stats.chi2.sf(wald_stat, k)) if k else float("nan")
+            robust_info = {
+                "method": "HC3", "se": se_robust, "z": z_robust, "p": p_robust,
+                "wald_statistic": _f(wald_stat), "wald_df": k, "wald_p_value": _f(wald_p),
+            }
+        except Exception as exc:  # noqa: BLE001 - fall back to classical inference with a warning
+            warnings.append(f"HC3 稳健标准误计算失败，已回退经典 Logistic 推断: {exc}")
+    if robust_info is not None:
+        se = robust_info["se"]
+        z_vals = robust_info["z"]
+        p_vals = robust_info["p"]
+    else:
+        se = se_classical
+        with np.errstate(divide="ignore", invalid="ignore"):
+            z_vals = beta / se
+        p_vals = 2.0 * stats.norm.sf(np.abs(z_vals))
     zcrit = float(stats.norm.ppf(1.0 - alpha / 2.0))
     names = ["(Intercept)", *predictors]
     coefficients = []
     for i, term in enumerate(names):
         lo = beta[i] - zcrit * se[i]
         hi = beta[i] + zcrit * se[i]
-        coefficients.append({
+        entry = {
             "term": term, "estimate": _f(beta[i]), "se": _f(se[i]), "z": _f(z_vals[i]),
             "p_value": _f(p_vals[i]), "ci_low": _f(lo), "ci_high": _f(hi),
             "odds_ratio": _f(math.exp(beta[i])) if abs(beta[i]) < 700 else None,
             "or_ci_low": _f(math.exp(lo)) if abs(lo) < 700 else None,
             "or_ci_high": _f(math.exp(hi)) if abs(hi) < 700 else None,
-        })
+        }
+        if robust_se == "hc3":
+            with np.errstate(divide="ignore", invalid="ignore"):
+                classical_z = beta[i] / se_classical[i] if se_classical[i] else float("nan")
+            classical_p = 2.0 * stats.norm.sf(abs(classical_z)) if not math.isnan(classical_z) else float("nan")
+            c_lo = beta[i] - zcrit * se_classical[i]
+            c_hi = beta[i] + zcrit * se_classical[i]
+            entry.update({
+                "classical_se": _f(se_classical[i]), "classical_z": _f(classical_z),
+                "classical_p_value": _f(classical_p),
+                "classical_ci_low": _f(c_lo), "classical_ci_high": _f(c_hi),
+                "classical_or_ci_low": _f(math.exp(c_lo)) if abs(c_lo) < 700 else None,
+                "classical_or_ci_high": _f(math.exp(c_hi)) if abs(c_hi) < 700 else None,
+            })
+        coefficients.append(entry)
 
     vifs: Dict[str, Optional[float]] = {}
     if k > 1:
@@ -1013,6 +1060,13 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
                 "模型：logit(P(Y=1)) = β0 + Σβj·xj，最大似然估计；整体显著性使用似然比检验（LR χ²），"
                 "系数同时报告 log-odds β 与 OR（95% CI）。"]
     decision.append(f"模型收敛：{'是' if converged else '否（解释需谨慎）'}；事件数/预测变量数（EPV）= {epv:.1f}。")
+    if robust_se == "hc3":
+        if robust_info is not None:
+            decision.append("系数推断：HC3 异方差稳健标准误（sandwich）；稳健 Wald χ² = "
+                            f"{robust_info['wald_statistic']:.3f}（df = {k}），p = {robust_info['wald_p_value']:.3f}；"
+                            "经典最大似然系数推断同时保留在 results.json 的 classical_* 字段。")
+        else:
+            decision.append("系数推断：请求 HC3 稳健标准误但计算失败，已回退经典 Logistic 推断。")
     if vifs:
         decision.append("多重共线性（VIF）：" + "；".join(
             f"{c}: {v:.2f}" if v is not None else f"{c}: NA" for c, v in vifs.items()))
@@ -1029,8 +1083,9 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
     if encoded_predictors:
         caveats.append("部分预测变量为二分类文本编码（0 = 低/排序在前水平，1 = 高/排序在后水平）："
                        + "；".join(f"{c}: {m}" for c, m in encoded_predictors.items()))
+    if robust_se == "hc3" and robust_info is not None:
+        caveats.append("HC3 稳健标准误依赖大样本近似；小样本或完全分离时仍可能不稳定。")
 
-    warnings: List[str] = []
     if not converged:
         warnings.append(f"Logistic 回归优化未正常收敛：{opt.message}")
     if separation:
@@ -1044,7 +1099,12 @@ def analyze_logistic_regression(df: pd.DataFrame, outcome_col: str, predictor_co
         "descriptives": {outcome_col: describe(sub["__y"].to_numpy(dtype=float)),
                          **{c: describe(sub[c].to_numpy(dtype=float)) for c in predictors}},
         "assumptions": {"vif": vifs, "converged": converged, "separation_suspected": separation,
-                        "events_per_predictor": _f(epv)},
+                        "events_per_predictor": _f(epv), "covariance_method": robust_se,
+                        **({"robust_wald": {"test": "HC3 robust Wald",
+                                            "statistic": robust_info["wald_statistic"],
+                                            "df": robust_info["wald_df"],
+                                            "p_value": robust_info["wald_p_value"]}}
+                           if robust_se == "hc3" and robust_info is not None else {})},
         "primary_test": {"name": "Logistic regression (likelihood ratio test)", "short_name": "Logistic regression",
                          "statistic_name": "LR χ²", "statistic": _f(lr_stat), "df": k, "df1": k,
                          "p_value": _f(p_lr), "significant": bool(p_lr < alpha), "alpha": alpha},
@@ -1349,7 +1409,8 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
         body = analyze_linear_regression(df, spec["outcome"], spec["predictors"], alpha=alpha, robust_se=robust_se)
         design = body.pop("design")
     elif d == "logistic_regression":
-        body = analyze_logistic_regression(df, spec["outcome"], spec["predictors"], alpha=alpha)
+        body = analyze_logistic_regression(df, spec["outcome"], spec["predictors"], alpha=alpha,
+                                           robust_se=robust_se)
         design = body.pop("design")
     elif d == "categorical":
         body = analyze_categorical(df, spec["cat_cols"][0], spec["cat_cols"][1], alpha=alpha)

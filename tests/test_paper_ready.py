@@ -263,3 +263,34 @@ def test_linear_regression_hc3_robust_se(tmp_path: Path):
     assert (outdir / "report.html").exists()
     with pytest.raises(ValueError):
         pr_stats.analyze_linear_regression(pd.DataFrame({"x": x, "y": y}), "y", ["x"], robust_se="hc4")
+
+def test_logistic_regression_hc3_robust_se(tmp_path: Path):
+    rng = np.random.default_rng(21)
+    n = 320
+    x1 = rng.normal(0, 1, n)
+    x2 = rng.normal(0, 1, n)
+    eta = -0.2 + 0.9 * x1 - 0.5 * x2
+    y = (rng.random(n) < 1 / (1 + np.exp(-eta))).astype(int)
+    data = tmp_path / "logit_hc3.csv"
+    pd.DataFrame({"x1": x1, "x2": x2, "y": y}).to_csv(data, index=False)
+    outdir = tmp_path / "logit_hc3_out"
+    proc = run_cli("analyze", "--data", str(data), "--design", "logistic_regression",
+                   "--outcome", "y", "--predictors", "x1,x2", "--robust-se", "hc3",
+                   "--outdir", str(outdir), "--title", "Logistic HC3")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["assumptions"]["covariance_method"] == "hc3"
+    rw = result["assumptions"]["robust_wald"]
+    assert rw["df"] == 2 and rw["p_value"] < 0.05
+    coef = next(c for c in result["coefficients"] if c["term"] == "x1")
+    assert coef["se"] > 0 and coef["classical_se"] > 0
+    assert coef["se"] != coef["classical_se"]
+    assert coef["classical_z"] is not None
+    assert coef["classical_or_ci_low"] is not None
+    assert result["traceability"]["rate"] == 1.0
+    assert result["figure"]["audit_summary"]["fail"] == 0
+    md = (outdir / "report.md").read_text(encoding="utf-8")
+    assert "HC3" in md and "稳健" in md
+    assert (outdir / "report.html").exists()
+    with pytest.raises(ValueError):
+        pr_stats.analyze_logistic_regression(pd.DataFrame({"x": x1, "y": y}), "y", ["x"], robust_se="hc4")

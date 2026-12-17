@@ -1,6 +1,6 @@
 # 示例：两组独立样本比较
 
-> 由 **paper-ready v1.2.0** 生成 · 输入文件：`examples\demo\data.csv` · 生成时间：2026-12-17 13:44:28
+> 由 **paper-ready v1.3.0** 生成 · 输入文件：`examples\demo\data.csv` · 生成时间：2026-12-17 13:55:13
 
 ```bash
 python scripts/paper_ready.py analyze --data examples/demo/data.csv --outdir examples/demo/out --unit '分' --title '示例：两组独立样本比较'

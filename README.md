@@ -2,7 +2,7 @@
 
 > **一句话**：输入一份实验数据表，一条命令输出「选对检验、报全指标、能投稿的图、可直接写进论文的中英文方法/结果段」的统计报告；每个数字都可溯源到 `results.json`。
 >
-> 作者：牛旭东 ｜ 版本：1.2.0 ｜ 领域：科研数据分析 / 统计规范 / 科研绘图 ｜ 作品链接：`https://github.com/saurbhasinghk/paper-ready`
+> 作者：牛旭东 ｜ 版本：1.3.0 ｜ 领域：科研数据分析 / 统计规范 / 科研绘图 ｜ 作品链接：`https://github.com/saurbhasinghk/paper-ready`
 
 **结论先行**：12 个统计陷阱任务、同模型同环境对照——paper-ready 自动评分 **120/120**；白板 Agent 119/120、简单 Prompt 120/120、GitHub 同领域 Top SKILL（K-Dense-AI/scientific-agent-skills，~6 万★，MIT）120/120（人工复核其 2 处首选检验有偏差，严格为 118/120）。更大的差距在成本与可审计：三组 LLM 臂平均 **60–171 万 token / 140–466 秒**/任务，本 Skill **0 LLM token / 6.3 秒**，且输出确定性可复算、数字溯源 100%、图表自检 10 项。
 

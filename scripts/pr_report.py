@@ -302,6 +302,11 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
                 f"was used with a likelihood-ratio test (LR χ²) for the overall model; McFadden pseudo-R², AUC, and "
                 f"log-odds coefficients with ORs, 95% CIs and Wald p-values are reported. Multicollinearity was assessed "
                 f"with VIF. Tests were two-sided with α = {alpha}.")
+        cov_method = result.get("assumptions", {}).get("covariance_method", "classical")
+        robust_wald = result.get("assumptions", {}).get("robust_wald")
+        if cov_method == "hc3":
+            m_zh += "系数标准误采用 HC3 异方差稳健标准误（sandwich），并报告稳健 Wald 检验。"
+            m_en += " Heteroscedasticity-robust HC3 standard errors (sandwich) were used for coefficient inference, with a robust Wald test reported."
         coef_parts = []
         coef_parts_en = []
         for c in result.get("coefficients", []):
@@ -321,6 +326,15 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
                 f"{_stat_text(pt)}; {_effect_text_en(es)}; AUC = {fmt_num(es.get('auc'))}. At α = {alpha}, the overall "
                 f"model was {'statistically significant' if pt.get('significant') else 'not statistically significant'}. "
                 + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else ""))
+        if cov_method == "hc3":
+            if robust_wald:
+                r_zh += (f" 系数推断采用 HC3 稳健标准误；稳健 Wald χ²({robust_wald.get('df')}) = "
+                         f"{fmt_num(robust_wald.get('statistic'))}，{fmt_p(robust_wald.get('p_value'))}。")
+                r_en += (f" Coefficient inference used HC3 robust standard errors; robust Wald χ²({robust_wald.get('df')}) = "
+                         f"{fmt_num(robust_wald.get('statistic'))}, {fmt_p(robust_wald.get('p_value'))}.")
+            else:
+                r_zh += " 系数推断请求 HC3 稳健标准误但计算失败，回退经典 Logistic。"
+                r_en += " HC3 robust standard errors failed and classical logistic inference was used."
         return {"methods_zh": m_zh, "results_zh": r_zh, "methods_en": m_en, "results_en": r_en}
 
     if dtype == "categorical":
@@ -401,7 +415,7 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
         es = result["effect_size"]
         lines.append(f"- **主检验**：{pt['name']} → {_stat_text(pt)}")
         lines.append(f"- **效应量**：{_effect_text(es)}")
-        if dtype == "linear_regression" and result.get("assumptions", {}).get("covariance_method") == "hc3":
+        if dtype in ("linear_regression", "logistic_regression") and result.get("assumptions", {}).get("covariance_method") == "hc3":
             rw = result["assumptions"].get("robust_wald")
             if rw:
                 lines.append(f"- **稳健推断**：HC3 稳健标准误；稳健 Wald χ²({rw.get('df')}) = "
@@ -499,6 +513,12 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
             lines.append(f"- 完全分离迹象：{'疑似（系数/SE 异常偏大）' if asm.get('separation_suspected') else '未检测到'}")
             if asm.get("vif"):
                 lines.append("- 多重共线性 VIF：" + "；".join(f"{k} = {fmt_num(v)}" for k, v in asm["vif"].items()))
+            if asm.get("covariance_method") == "hc3":
+                rw = asm.get("robust_wald", {})
+                lines.append(f"- 系数标准误：HC3 异方差稳健标准误；稳健 Wald χ²({rw.get('df')}) = "
+                             f"{fmt_num(rw.get('statistic'))}, {fmt_p(rw.get('p_value'))}")
+            else:
+                lines.append("- 系数标准误：经典最大似然标准误")
         elif dtype == "categorical":
             lines.append(f"- 最小期望频数：{fmt_num(asm.get('expected_min'))}；期望频数 < 5 的格子占比：{fmt_num(asm.get('expected_lt5_fraction'))}")
     lines.append("")
@@ -594,13 +614,18 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
         lines.append(f"- **整体检验**：{pt['name']}，{_stat_text(pt)}（α = {alpha}）")
         lines.append(f"- **效应量**：{_effect_text(es)}；AUC = {fmt_num(es.get('auc'))}；Brier score = {fmt_num(es.get('brier'))}")
         lines.append("")
-        lines.append("| 项 | log-odds β | SE | z | p | OR (95% CI) |")
+        cov_method = result.get("assumptions", {}).get("covariance_method", "classical")
+        se_label = "SE (HC3)" if cov_method == "hc3" else "SE"
+        lines.append(f"| 项 | log-odds β | {se_label} | z | p | OR (95% CI) |")
         lines.append("|---|---:|---:|---:|---:|---|")
         for c in result.get("coefficients", []):
             or_ci = f"{fmt_num(c.get('odds_ratio'))} [{fmt_num(c.get('or_ci_low'))}, {fmt_num(c.get('or_ci_high'))}]"
             lines.append(f"| {c['term']} | {fmt_num(c.get('estimate'))} | {fmt_num(c.get('se'))} | {fmt_num(c.get('z'))} | "
                          f"{fmt_p_eq(c.get('p_value'))} | {or_ci} |")
         lines.append("")
+        if cov_method == "hc3":
+            lines.append("注：系数 SE / z / p / OR 95% CI 为 HC3 异方差稳健推断；经典最大似然结果保存在 results.json 的 classical_* 字段。")
+            lines.append("")
     elif dtype == "categorical":
         counts = result["descriptives"].get("counts", {})
         lines.append("**列联表（频数）**")

@@ -379,6 +379,7 @@ def _logistic_regression(result: Dict[str, Any], df: pd.DataFrame, title: Option
     outcome = design["outcome"]
     pt = result["primary_test"]
     es = result["effect_size"]
+    cov_note = "，OR 95% CI 为 HC3 稳健区间" if result.get("assumptions", {}).get("covariance_method") == "hc3" else ""
     coefs = [c for c in result.get("coefficients", []) if c["term"] != "(Intercept)"]
     fig, ax = plt.subplots(figsize=(max(3.5, 1.15 * len(coefs) + 0.8), 3.1))
     for i, c in enumerate(coefs):
@@ -391,7 +392,7 @@ def _logistic_regression(result: Dict[str, Any], df: pd.DataFrame, title: Option
     ax.set_xscale("log")
     ax.set_yticks(list(range(len(coefs))))
     ax.set_yticklabels([c["term"] for c in coefs])
-    ax.set_xlabel("Odds ratio (95% CI, log scale)")
+    ax.set_xlabel("Odds ratio (95% CI, log scale, HC3)" if cov_note else "Odds ratio (95% CI, log scale)")
     ax.set_ylabel("Predictor")
     ax.margins(y=0.15)
     ax.set_title(f"Logistic: AUC = {fmt_num(es.get('auc'))}; {fmt_p(pt['p_value'])}", loc="left", fontsize=8)
@@ -399,7 +400,7 @@ def _logistic_regression(result: Dict[str, Any], df: pd.DataFrame, title: Option
         fig.suptitle(title, fontsize=8.5)
     caption = (f"图 1. 二分类 Logistic 回归的 OR 及 95% 置信区间（因变量 {outcome}；n = {design['n']}，"
                f"事件 {design['events']} 例；横轴为对数刻度，虚线为 OR = 1）。整体 LR 检验：{fmt_p(pt['p_value'])}；"
-               f"McFadden 伪 R² = {fmt_num(es.get('value'))}，AUC = {fmt_num(es.get('auc'))}。")
+               f"McFadden 伪 R² = {fmt_num(es.get('value'))}，AUC = {fmt_num(es.get('auc'))}{cov_note}。")
     return fig, caption, [OKABE_ITO[0], "#000000"], "na", None
 
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.0] - 2026-12-17
+
+### Added
+- HC3 heteroscedasticity-robust standard errors for binary logistic regression (`--robust-se hc3`): robust SE/z/p/OR 95% CI, robust Wald chi-square test, classical MLE inference preserved in `classical_*` coefficient fields, report/HTML/figure captions updated.
+
+### Fixed
+- Logistic HC3 sandwich covariance matrix shape (validated against heteroscedastic binary simulation).
+
+### Tests
+- 26 tests passing locally and in GitHub Actions CI.
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
