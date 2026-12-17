@@ -294,3 +294,14 @@ def test_logistic_regression_hc3_robust_se(tmp_path: Path):
     assert (outdir / "report.html").exists()
     with pytest.raises(ValueError):
         pr_stats.analyze_logistic_regression(pd.DataFrame({"x": x1, "y": y}), "y", ["x"], robust_se="hc4")
+
+def test_regression_extension_tasks_suite(tmp_path: Path):
+    out = tmp_path / "regression_suite.json"
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "benchmark" / "run_regression_suite.py"), "--out", str(out)],
+        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", errors="replace",
+    )
+    assert proc.returncode == 0, proc.stdout[-1000:] + proc.stderr[-1000:]
+    summary = json.loads(out.read_text(encoding="utf-8"))
+    assert summary["total"] == 3 and summary["failed"] == 0
+    assert all(item["ok"] and item["score"] == item["max"] for item in summary["tasks"])

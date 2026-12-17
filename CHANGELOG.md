@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.4.0] - 2026-12-17
+
+### Added
+- Extension regression tasks t13–t15 (`benchmark/regression_tasks/`): Logistic + HC3, small-sample complete separation guard, and heteroscedastic OLS + HC3.
+- `benchmark/gen_regression_tasks.py` deterministic generator and `benchmark/run_regression_suite.py` runner with rubric + contract checks (3/3 tasks, 10/10 each).
+- `score.py` keyword/trap configs and numeric targets (`coefficient`, `robust_se`) for regression tasks.
+
+### Tests
+- 27 tests passing locally and in GitHub Actions CI.
+
 ## [1.3.0] - 2026-12-17
 
 ### Added

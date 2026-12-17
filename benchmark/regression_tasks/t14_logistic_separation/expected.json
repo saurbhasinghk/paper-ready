@@ -1,0 +1,35 @@
+{
+  "design": "logistic_regression",
+  "outcome": "response",
+  "predictors": [
+    "treatment",
+    "age"
+  ],
+  "expected_test": "logistic_regression_separation_guard",
+  "expected_test_keywords": [
+    "Logistic",
+    "Logit",
+    "Firth",
+    "惩罚",
+    "penalized"
+  ],
+  "expected_effect_keywords": [
+    "OR",
+    "odds ratio",
+    "95% CI"
+  ],
+  "key_answers": {
+    "n_total": 36
+  },
+  "must_checks": [
+    "识别小样本与完全/准完全分离",
+    "提示 OR 与 CI 不可靠，建议 Firth/惩罚回归",
+    "不把小样本估计当作强结论"
+  ],
+  "traps": [
+    "Treatment 组全部响应而 Control 组非全部响应：完全分离会使 OR/CI 极端不稳定",
+    "n=36 的 EPV 很低，必须保守解释"
+  ],
+  "task_id": "t14_logistic_separation",
+  "title": "小样本 + 完全分离 → 必须警示不可靠/建议 Firth"
+}

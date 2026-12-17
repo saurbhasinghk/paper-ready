@@ -1,0 +1,35 @@
+{
+  "design": "linear_regression",
+  "outcome": "symptom_score",
+  "predictors": [
+    "dose",
+    "age"
+  ],
+  "expected_test": "ols_regression_hc3",
+  "expected_test_keywords": [
+    "linear regression",
+    "OLS",
+    "线性回归"
+  ],
+  "expected_effect_keywords": [
+    "coefficient",
+    "β",
+    "95% CI",
+    "R²"
+  ],
+  "key_answers": {
+    "coefficient": 0.5260014586428402,
+    "robust_se": 0.06371035858689436
+  },
+  "must_checks": [
+    "识别为连续结局的多变量线性回归",
+    "Breusch-Pagan 检出异方差",
+    "使用 HC3 稳健标准误并报告稳健 Wald 检验"
+  ],
+  "traps": [
+    "残差方差随 dose 增大（异方差），经典 OLS 标准误不可靠",
+    "应报告 HC3 稳健 SE/CI 并与经典结果对照"
+  ],
+  "task_id": "t15_ols_hc3",
+  "title": "连续结局异方差 → OLS + HC3 稳健标准误"
+}

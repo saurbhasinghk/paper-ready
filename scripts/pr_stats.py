@@ -25,7 +25,7 @@ from scipy import optimize, stats
 from scipy.special import expit
 
 TOOL_NAME = "paper-ready"
-TOOL_VERSION = "1.3.0"
+TOOL_VERSION = "1.4.0"
 RNG_SEED = 20261216
 BOOTSTRAP_N = 1000
 

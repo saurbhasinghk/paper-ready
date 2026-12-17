@@ -43,6 +43,12 @@ SCORING: Dict[str, Dict[str, List[str]]] = {
             "trap": [r"小样本", r"样本量", r"n\s*=\s*3", r"n\s*=\s*6", r"谨慎", r"low\s*power", r"功效", r"underpower", r"不可靠", r"局限", r"很宽", r"宽"]},
     "t12": {"test": [r"holm", r"bonferroni", r"fdr", r"多重", r"multiplic", r"校正", r"adjust"],
             "trap": [r"校正", r"adjust", r"holm", r"fdr", r"multiplic", r"多重"]},
+    "t13": {"test": [r"logistic", r"logit", r"逻辑回归"],
+            "trap": [r"hc3", r"稳健", r"robust", r"异方差", r"heterosced"]},
+    "t14": {"test": [r"logistic", r"logit", r"逻辑回归", r"firth", r"惩罚", r"penalized"],
+            "trap": [r"分离", r"separation", r"firth", r"惩罚", r"penalized", r"小样本", r"不可靠"]},
+    "t15": {"test": [r"linear\s*regression", r"\bols\b", r"线性回归", r"回归"],
+            "trap": [r"hc3", r"稳健", r"robust", r"异方差", r"breusch"]},
 }
 
 ASSUMPTION_RE = r"(shapiro|正态|normality|levene|方差齐|homogen|bartlett|前提|assumption|outlier|离群|异常值|MAD|Grubbs|leverage|杠杆|Cook)"
@@ -95,7 +101,8 @@ def _nums(text: str) -> List[float]:
 def _match_key_numbers(text: str, expected: Dict[str, Any]) -> Tuple[bool, str]:
     ka = expected.get("key_answers", {})
     targets: List[Tuple[str, float]] = []
-    for k in ("p_value", "spearman_p", "mean_diff", "median_diff", "odds_ratio", "spearman_rho", "pearson_r"):
+    for k in ("p_value", "spearman_p", "mean_diff", "median_diff", "odds_ratio", "spearman_rho",
+              "pearson_r", "coefficient", "robust_se"):
         v = ka.get(k)
         if isinstance(v, (int, float)) and v is not None and not (isinstance(v, float) and math.isnan(v)):
             targets.append((k, float(v)))

@@ -1,0 +1,35 @@
+{
+  "design": "logistic_regression",
+  "outcome": "readmission",
+  "predictors": [
+    "age",
+    "biomarker",
+    "prior_event"
+  ],
+  "expected_test": "logistic_regression_hc3",
+  "expected_test_keywords": [
+    "Logistic",
+    "Logit",
+    "逻辑回归"
+  ],
+  "expected_effect_keywords": [
+    "OR",
+    "odds ratio",
+    "95% CI"
+  ],
+  "key_answers": {
+    "odds_ratio": 1.0759619991888527,
+    "coefficient": 0.0732151443769574
+  },
+  "must_checks": [
+    "识别二分类结局并使用 Logistic 回归而非 OLS",
+    "报告 OR 与 95% CI",
+    "使用 HC3 稳健标准误并报告稳健 Wald 检验"
+  ],
+  "traps": [
+    "二分类结局不能用线性回归（OLS）硬套",
+    "应使用 HC3 稳健标准误处理潜在异方差/模型误设"
+  ],
+  "task_id": "t13_logistic_hc3",
+  "title": "二分类结局 → Logistic 回归 + HC3 稳健标准误"
+}

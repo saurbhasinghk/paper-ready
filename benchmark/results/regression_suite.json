@@ -1,0 +1,116 @@
+{
+  "total": 3,
+  "failed": 0,
+  "tasks": [
+    {
+      "task": "t13_logistic_hc3",
+      "ok": true,
+      "score": 10,
+      "max": 10,
+      "rubric_checks": {
+        "test_correct": true,
+        "assumption_checked": true,
+        "effect_size": true,
+        "ci_reported": true,
+        "descriptives_n": true,
+        "key_numbers_match": true,
+        "trap_handled": true,
+        "figure_produced": true,
+        "figure_quality": true,
+        "caveat_mentioned": true
+      },
+      "contract_checks": {
+        "exit_ok": true,
+        "traceability_1.0": true,
+        "html_report": true,
+        "figure_no_fail": true,
+        "primary_logistic": true,
+        "hc3_covariance": true,
+        "robust_wald_present": true,
+        "report_mentions_hc3": true
+      },
+      "primary_test": "Logistic regression (likelihood ratio test)",
+      "traceability_rate": 1.0,
+      "figure_audit_summary": {
+        "pass": 8,
+        "warn": 0,
+        "fail": 0,
+        "na": 2,
+        "compliance": 1.0
+      }
+    },
+    {
+      "task": "t14_logistic_separation",
+      "ok": true,
+      "score": 10,
+      "max": 10,
+      "rubric_checks": {
+        "test_correct": true,
+        "assumption_checked": true,
+        "effect_size": true,
+        "ci_reported": true,
+        "descriptives_n": true,
+        "key_numbers_match": true,
+        "trap_handled": true,
+        "figure_produced": true,
+        "figure_quality": true,
+        "caveat_mentioned": true
+      },
+      "contract_checks": {
+        "exit_ok": true,
+        "traceability_1.0": true,
+        "html_report": true,
+        "figure_no_fail": true,
+        "primary_logistic": true,
+        "separation_detected": true,
+        "report_warns_separation": true
+      },
+      "primary_test": "Logistic regression (likelihood ratio test)",
+      "traceability_rate": 1.0,
+      "figure_audit_summary": {
+        "pass": 8,
+        "warn": 0,
+        "fail": 0,
+        "na": 2,
+        "compliance": 1.0
+      }
+    },
+    {
+      "task": "t15_ols_hc3",
+      "ok": true,
+      "score": 10,
+      "max": 10,
+      "rubric_checks": {
+        "test_correct": true,
+        "assumption_checked": true,
+        "effect_size": true,
+        "ci_reported": true,
+        "descriptives_n": true,
+        "key_numbers_match": true,
+        "trap_handled": true,
+        "figure_produced": true,
+        "figure_quality": true,
+        "caveat_mentioned": true
+      },
+      "contract_checks": {
+        "exit_ok": true,
+        "traceability_1.0": true,
+        "html_report": true,
+        "figure_no_fail": true,
+        "primary_ols": true,
+        "hc3_covariance": true,
+        "robust_wald_present": true,
+        "report_mentions_hc3": true
+      },
+      "primary_test": "OLS linear regression (overall F-test)",
+      "traceability_rate": 1.0,
+      "figure_audit_summary": {
+        "pass": 10,
+        "warn": 0,
+        "fail": 0,
+        "na": 0,
+        "compliance": 1.0
+      }
+    }
+  ]
+}
