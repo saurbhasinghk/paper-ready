@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-ready"
+version = "1.0.1"
+description = "科研数据统计体检 + 投稿级作图：决策树、效应量/CI、多重校正、图表自检与数字溯源"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "牛旭东"}]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "matplotlib>=3.7",
+  "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+paper-ready = "paper_ready:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+py-modules = ["paper_ready", "pr_stats", "pr_figures", "pr_report", "pr_verify", "pr_util"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

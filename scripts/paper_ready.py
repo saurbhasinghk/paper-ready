@@ -95,6 +95,7 @@ def _json_safe(obj: Any) -> Any:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="paper-ready", description="科研数据统计体检 + 投稿级作图 Skill")
+    parser.add_argument("--version", action="version", version=f"paper-ready {pr_stats.TOOL_VERSION}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("analyze", help="运行统计分析、生成图表与报告")

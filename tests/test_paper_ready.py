@@ -1,0 +1,116 @@
+"""Smoke/regression tests for the paper-ready CLI and all 12 benchmark tasks."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+import pr_stats  # noqa: E402
+import pr_verify  # noqa: E402
+
+TASK_ARGS = {
+    "t01_two_group_normal_equal": ["--unit", "分"],
+    "t02_two_group_unequal_var": [],
+    "t03_two_group_skewed_outliers": [],
+    "t04_paired_before_after": [],
+    "t05_paired_nonnormal": [],
+    "t06_three_group_anova": ["--unit", "kg"],
+    "t07_three_group_unequal_var": ["--unit", "ms"],
+    "t08_three_group_nonnormal": ["--unit", "s"],
+    "t09_correlation_outlier": [],
+    "t10_categorical_fisher": [],
+    "t11_small_n": ["--unit", "分"],
+    "t12_multiple_outcomes": ["--group", "group", "--outcomes", "il6,tnf,crp,bmi,heart_rate"],
+}
+
+EXPECTED_TEST = {
+    "t01": "Student",
+    "t02": "Welch",
+    "t03": "Mann-Whitney",
+    "t04": "Paired",
+    "t05": "Wilcoxon",
+    "t06": "One-way ANOVA",
+    "t07": "Welch's ANOVA",
+    "t08": "Kruskal-Wallis",
+    "t09": "Spearman",
+    "t10": "Fisher",
+    "t11": "t-test",
+    "t12": "multi_outcomes",
+}
+
+
+def run_cli(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, str(SCRIPTS / "paper_ready.py"), *args],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(ROOT),
+    )
+
+
+def test_version_flag():
+    proc = run_cli("--version")
+    assert proc.returncode == 0
+    assert "paper-ready" in (proc.stdout + proc.stderr)
+
+
+@pytest.mark.parametrize("task_dir", sorted((ROOT / "benchmark" / "tasks").iterdir()), ids=lambda p: p.name)
+def test_all_benchmark_tasks(task_dir: Path, tmp_path: Path):
+    if not task_dir.is_dir():
+        pytest.skip("not a task dir")
+    tid = task_dir.name.split("_")[0]
+    outdir = tmp_path / tid
+    proc = run_cli("analyze", "--data", str(task_dir / "data.csv"), "--outdir", str(outdir),
+                   "--no-figures", *TASK_ARGS.get(task_dir.name, []))
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    if tid == "t12":
+        assert result["design"]["type"] == "multi_outcomes"
+        assert len(result["outcomes"]) == 5
+    else:
+        assert EXPECTED_TEST[tid] in result["primary_test"]["name"]
+    assert result["traceability"]["rate"] == 1.0
+    assert (outdir / "report.md").exists()
+
+
+def test_demo_cli_with_figure_and_traceability(tmp_path: Path):
+    outdir = tmp_path / "demo"
+    proc = run_cli("analyze", "--data", str(ROOT / "examples" / "demo" / "data.csv"),
+                   "--outdir", str(outdir), "--unit", "分", "--title", "Test Demo")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["traceability"]["rate"] == 1.0
+    assert result["figure"]["audit_summary"]["compliance"] == 1.0
+    assert (outdir / "figure1.png").exists()
+    assert (outdir / "report.md").exists()
+
+
+def test_excel_input_and_missing_values(tmp_path: Path):
+    df = pd.read_csv(ROOT / "benchmark" / "tasks" / "t03_two_group_skewed_outliers" / "data.csv")
+    df.loc[0, "cortisol"] = None
+    path = tmp_path / "input.xlsx"
+    df.to_excel(path, index=False)
+    outdir = tmp_path / "xlsx_out"
+    proc = run_cli("analyze", "--data", str(path), "--outdir", str(outdir), "--design", "two_independent",
+                   "--group", "group", "--outcome", "cortisol", "--no-figures")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["primary_test"]["name"].startswith("Mann-Whitney")
+
+
+def test_traceability_rejects_fabricated_number():
+    tr = pr_verify.trace_check("Hedges' g = 9.99", {"value": 0.57})
+    assert tr["matched"] == 0
+    assert "9.99" in tr["unmatched"]
+
+
+def test_infer_design_requires_explicit_columns_when_ambiguous():
+    df = pd.DataFrame({"a": [1, 2, 3], "b": [2, 3, 4], "c": [3, 4, 5]})
+    with pytest.raises(ValueError):
+        pr_stats.infer_columns_and_design(df)

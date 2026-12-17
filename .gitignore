@@ -3,6 +3,8 @@ __pycache__/
 *.pyo
 .venv/
 .venv-*/
+.pytest_cache/
+.ruff_cache/
 paper-ready-out/
 *.egg-info/
 .DS_Store

@@ -17,7 +17,8 @@ description: >-
 ## 环境要求
 
 - Python ≥ 3.10，依赖：`numpy`、`scipy`、`pandas`、`matplotlib`、`openpyxl`
-- 安装：`pip install -r requirements.txt`
+- 安装：`pip install -e .`（推荐，安装后可直接运行 `paper-ready analyze ...`）；或 `pip install -r requirements.txt` 后运行 `python scripts/paper_ready.py analyze ...`
+- 自测：`pip install -e ".[dev]" && pytest -q`
 - 无需 API Key、无需联网（生成本地文件）
 
 ## 何时使用
