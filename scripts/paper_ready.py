@@ -117,6 +117,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--cat-cols", help="列联表两列，逗号分隔，如 sex,outcome")
     p.add_argument("--outcomes", help="多结局列名，逗号分隔，如 y1,y2,y3")
     p.add_argument("--alpha", type=float, default=0.05)
+    p.add_argument("--robust-se", default="classical", choices=["classical", "hc3"],
+                   help="线性回归系数标准误：classical（默认）或 hc3 异方差稳健标准误")
     p.add_argument("--unit", help="结局变量的单位（写入图轴与图注，如 mg/dL）")
     p.add_argument("--y-label", help="直接覆盖 Y 轴标签")
     p.add_argument("--title", help="报告标题")
@@ -168,7 +170,7 @@ DESIGN_HELP = [
     ("two_paired", "同一批受试者前后测（宽表两列）", "--paired-cols pre,post"),
     ("paired_long", "同一批受试者多次测量（长表）", "--subject-col id --condition-col time --outcome Y"),
     ("correlation", "两个连续变量相关", "--x-col X --y-col Y"),
-    ("linear_regression", "线性回归（OLS，多预测变量）", "--outcome Y --predictors X1,X2"),
+    ("linear_regression", "线性回归（OLS，多预测变量；可选 HC3 稳健 SE）", "--outcome Y --predictors X1,X2 [--robust-se hc3]"),
     ("logistic_regression", "二分类 Logistic 回归（OR/95% CI）", "--outcome Y --predictors X1,X2"),
     ("categorical", "两个分类变量列联表", "--cat-cols A,B"),
     ("multi_outcomes", "多个结局变量 + 跨结局 Holm 校正", "--group G --outcomes Y1,Y2,Y3"),
@@ -194,6 +196,7 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
         cat_cols=_split_cols(args.cat_cols), outcomes=_split_cols(args.outcomes),
         predictors=_split_cols(args.predictors), subject_col=args.subject_col,
         condition_col=args.condition_col, alpha=args.alpha,
+        robust_se=getattr(args, "robust_se", "classical"),
     )
 
     env = {"python": platform.python_version(), "numpy": np.__version__,
@@ -262,7 +265,8 @@ def cmd_analyze(args: argparse.Namespace, command_override: Optional[str] = None
 ANALYZE_DEFAULTS: dict[str, Any] = {
     "design": "auto", "outcome": None, "group": None, "paired_cols": None, "subject_col": None,
     "condition_col": None, "x_col": None, "y_col": None, "cat_cols": None, "outcomes": None,
-    "predictors": None, "alpha": 0.05, "unit": None, "y_label": None, "title": None, "no_figures": False,
+    "predictors": None, "alpha": 0.05, "robust_se": "classical",
+    "unit": None, "y_label": None, "title": None, "no_figures": False,
 }
 
 
@@ -291,6 +295,8 @@ def build_analyze_command(spec: dict[str, Any], data_path: Path, outdir: Path) -
     alpha = spec.get("alpha")
     if alpha is not None and float(alpha) != 0.05:
         argv += ["--alpha", str(alpha)]
+    if spec.get("robust_se") not in (None, "", "classical"):
+        argv += ["--robust-se", str(spec["robust_se"])]
     if spec.get("no_figures"):
         argv.append("--no-figures")
     return " ".join(shlex.quote(a) for a in argv)

@@ -82,14 +82,25 @@ def _audit_and_save(fig, outdir: Path, stem: str, *, caption: str, used_colors: 
     renderer = fig.canvas.get_renderer()
 
     texts: List[Tuple[str, Any]] = []
+
+    def _add_text(t: Any) -> None:
+        try:
+            if t.get_visible() and str(t.get_text()).strip():
+                texts.append((str(t.get_text()).replace("\n", " "), t.get_window_extent(renderer)))
+        except Exception:
+            pass
+
     for ax in fig.axes:
-        for t in list(ax.texts) + list(ax.get_xticklabels()) + list(ax.get_yticklabels()) + \
-                 [ax.xaxis.label, ax.yaxis.label, ax.title]:
-            try:
-                if t.get_visible() and str(t.get_text()).strip():
-                    texts.append((str(t.get_text()).replace("\n", " "), t.get_window_extent(renderer)))
-            except Exception:
-                pass
+        for t in list(ax.texts) + [ax.xaxis.label, ax.yaxis.label, ax.title]:
+            _add_text(t)
+        xlo, xhi = sorted(ax.get_xlim())
+        ylo, yhi = sorted(ax.get_ylim())
+        for tick, t in zip(ax.get_xticks(), ax.get_xticklabels()):
+            if xlo - 1e-9 <= float(tick) <= xhi + 1e-9:
+                _add_text(t)
+        for tick, t in zip(ax.get_yticks(), ax.get_yticklabels()):
+            if ylo - 1e-9 <= float(tick) <= yhi + 1e-9:
+                _add_text(t)
     overlaps: List[str] = []
     for i in range(len(texts)):
         for j in range(i + 1, len(texts)):
@@ -318,6 +329,7 @@ def _linear_regression(result: Dict[str, Any], df: pd.DataFrame, title: Optional
     preds = design["predictors"]
     pt = result["primary_test"]
     es = result["effect_size"]
+    cov_note = "，系数 95% CI 为 HC3 稳健区间" if result.get("assumptions", {}).get("covariance_method") == "hc3" else ""
     used_colors = [OKABE_ITO[0], "#000000"]
     if len(preds) == 1:
         xc = preds[0]
@@ -337,7 +349,7 @@ def _linear_regression(result: Dict[str, Any], df: pd.DataFrame, title: Optional
         if title:
             fig.suptitle(title, fontsize=8.5)
         caption = (f"图 1. {outcome} 对 {xc} 的线性回归（n = {len(x)}；点为观测，直线为 OLS 拟合）。"
-                   f"整体 F 检验：{fmt_p(pt['p_value'])}；R² = {fmt_num(es['value'])}，调整 R² = {fmt_num(es.get('adjusted_r2'))}。")
+                   f"整体 F 检验：{fmt_p(pt['p_value'])}；R² = {fmt_num(es['value'])}，调整 R² = {fmt_num(es.get('adjusted_r2'))}{cov_note}。")
         return fig, caption, used_colors, "pass", None
     coefs = [c for c in result.get("coefficients", []) if c["term"] != "(Intercept)"]
     fig, ax = plt.subplots(figsize=(max(3.5, 1.15 * len(coefs) + 0.8), 3.1))
@@ -350,13 +362,13 @@ def _linear_regression(result: Dict[str, Any], df: pd.DataFrame, title: Optional
     ax.axvline(0, color="black", lw=0.8, ls="--", alpha=0.4)
     ax.set_yticks(list(range(len(coefs))))
     ax.set_yticklabels([c["term"] for c in coefs])
-    ax.set_xlabel("Coefficient (95% CI)")
+    ax.set_xlabel("Coefficient (95% CI, HC3)" if cov_note else "Coefficient (95% CI)")
     ax.margins(y=0.15)
     ax.set_title(f"OLS: R² = {fmt_num(es['value'])}; {fmt_p(pt['p_value'])}", loc="left", fontsize=8)
     if title:
         fig.suptitle(title, fontsize=8.5)
     caption = (f"图 1. 多变量线性回归系数及 95% 置信区间（因变量 {outcome}；n = {design['n']}）。"
-               f"整体 F 检验：{fmt_p(pt['p_value'])}；R² = {fmt_num(es['value'])}，调整 R² = {fmt_num(es.get('adjusted_r2'))}。")
+               f"整体 F 检验：{fmt_p(pt['p_value'])}；R² = {fmt_num(es['value'])}，调整 R² = {fmt_num(es.get('adjusted_r2'))}{cov_note}。")
     return fig, caption, used_colors, "pass", True
 
 

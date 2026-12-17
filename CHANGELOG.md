@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- HC3 heteroscedasticity-robust standard errors for OLS linear regression (`--robust-se hc3`): robust SE/t/p/CI, robust Wald chi-square test, classical OLS inference preserved in `classical_*` coefficient fields, and report/figure captions.
+- Figure audit now ignores out-of-range tick labels when checking text overlap.
+
+### Fixed
+- Batch manifest reproducibility command includes `--robust-se` when set; README/SKILL/CHANGELOG synced.
+
+### Tests
+- 25 tests passing locally and in GitHub Actions CI.
+
 ## [1.1.0] - 2026-12-17
 
 ### Added

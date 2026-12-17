@@ -25,7 +25,7 @@ from scipy import optimize, stats
 from scipy.special import expit
 
 TOOL_NAME = "paper-ready"
-TOOL_VERSION = "1.1.0"
+TOOL_VERSION = "1.2.0"
 RNG_SEED = 20261216
 BOOTSTRAP_N = 1000
 
@@ -690,8 +690,10 @@ def analyze_correlation(df: pd.DataFrame, x_col: str, y_col: str, alpha: float =
 
 
 def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols: Sequence[str],
-                              alpha: float = 0.05) -> Dict[str, Any]:
+                              alpha: float = 0.05, robust_se: str = "classical") -> Dict[str, Any]:
     """OLS multiple linear regression with overall F-test, coefficient CIs and diagnostics."""
+    if robust_se not in ("classical", "hc3"):
+        raise ValueError("robust_se must be 'classical' or 'hc3'")
     predictors = [c for c in predictor_cols if c]
     if not predictors:
         raise ValueError("linear_regression requires at least one predictor column")
@@ -719,22 +721,68 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
         f_stat, p_f = float("nan"), float("nan")
     sigma2 = sse / df_res if df_res > 0 else float("nan")
     try:
-        cov = sigma2 * np.linalg.inv(X.T @ X)
-        se = np.sqrt(np.maximum(np.diag(cov), 0.0))
+        xtx_inv = np.linalg.inv(X.T @ X)
+        cov = sigma2 * xtx_inv
+        se_classical = np.sqrt(np.maximum(np.diag(cov), 0.0))
     except Exception:
-        se = np.full(k + 1, float("nan"))
-    with np.errstate(divide="ignore", invalid="ignore"):
-        t_vals = beta / se
-    p_vals = 2.0 * stats.t.sf(np.abs(t_vals), df_res)
+        xtx_inv = None
+        se_classical = np.full(k + 1, float("nan"))
+    warnings: List[str] = []
+    robust_info: Dict[str, Any] | None = None
+    if robust_se == "hc3":
+        try:
+            if xtx_inv is None:
+                raise ValueError("design matrix is singular")
+            leverage = np.einsum("ij,jk,ik->i", X, xtx_inv, X)
+            denom = 1.0 - leverage
+            if bool(np.any(denom <= 1e-8)):
+                warnings.append("部分观测杠杆值接近 1，HC3 标准误可能不稳定")
+                denom = np.clip(denom, 1e-8, None)
+            weights = (resid ** 2) / (denom ** 2)
+            cov_hc3 = xtx_inv @ (X.T * weights) @ X @ xtx_inv
+            se_robust = np.sqrt(np.maximum(np.diag(cov_hc3), 0.0))
+            with np.errstate(divide="ignore", invalid="ignore"):
+                t_robust = beta / se_robust
+            p_robust = 2.0 * stats.t.sf(np.abs(t_robust), df_res)
+            b_slope = beta[1:]
+            v_slope = cov_hc3[1:, 1:]
+            wald_stat = float(b_slope @ np.linalg.pinv(v_slope) @ b_slope) if k else float("nan")
+            wald_p = float(stats.chi2.sf(wald_stat, k)) if k else float("nan")
+            robust_info = {
+                "method": "HC3", "se": se_robust, "t": t_robust, "p": p_robust,
+                "wald_statistic": _f(wald_stat), "wald_df": k, "wald_p_value": _f(wald_p),
+            }
+        except Exception as exc:  # noqa: BLE001 - fall back to classical inference with a warning
+            warnings.append(f"HC3 稳健标准误计算失败，已回退经典 OLS 推断: {exc}")
+    if robust_info is not None:
+        se = robust_info["se"]
+        t_vals = robust_info["t"]
+        p_vals = robust_info["p"]
+    else:
+        se = se_classical
+        with np.errstate(divide="ignore", invalid="ignore"):
+            t_vals = beta / se
+        p_vals = 2.0 * stats.t.sf(np.abs(t_vals), df_res)
     tcrit = float(stats.t.ppf(0.975, df_res))
     names = ["(Intercept)", *predictors]
     coefficients = []
     for i, term in enumerate(names):
-        coefficients.append({
+        entry = {
             "term": term, "estimate": _f(beta[i]), "se": _f(se[i]), "t": _f(t_vals[i]),
             "p_value": _f(p_vals[i]), "ci_low": _f(beta[i] - tcrit * se[i]),
             "ci_high": _f(beta[i] + tcrit * se[i]),
-        })
+        }
+        if robust_se == "hc3":
+            with np.errstate(divide="ignore", invalid="ignore"):
+                classical_t = beta[i] / se_classical[i] if se_classical[i] else float("nan")
+            classical_p = 2.0 * stats.t.sf(abs(classical_t), df_res) if not math.isnan(classical_t) else float("nan")
+            entry.update({
+                "classical_se": _f(se_classical[i]), "classical_t": _f(classical_t),
+                "classical_p_value": _f(classical_p),
+                "classical_ci_low": _f(beta[i] - tcrit * se_classical[i]),
+                "classical_ci_high": _f(beta[i] + tcrit * se_classical[i]),
+            })
+        coefficients.append(entry)
     norm_res = normality_check(resid)
     # Breusch-Pagan test: regress squared residuals on the design matrix
     bp = {"test": "Breusch-Pagan", "statistic": None, "df": df_model, "p_value": None, "homoscedastic": None}
@@ -765,6 +813,13 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
 
     decision = [f"设计识别：线性回归（因变量 {outcome_col}；预测变量 {', '.join(predictors)}；n = {n}）",
                 "模型：y = β0 + Σβj·xj + ε，OLS 估计；整体显著性使用 F 检验，系数报告 95% CI。"]
+    if robust_se == "hc3":
+        if robust_info is not None:
+            decision.append("系数推断：HC3 异方差稳健标准误（sandwich）；稳健 Wald χ² = "
+                            f"{robust_info['wald_statistic']:.3f}（df = {k}），p = {robust_info['wald_p_value']:.3f}；"
+                            "经典 OLS 系数推断同时保留在 results.json 的 classical_* 字段。")
+        else:
+            decision.append("系数推断：请求 HC3 稳健标准误但计算失败，已回退经典 OLS 推断。")
     if norm_res.get("p_value") is None:
         decision.append("残差正态性无法检验（n 过小或残差为常数）；按需谨慎解释。")
     else:
@@ -783,14 +838,24 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
     if norm_res.get("normal") is False:
         caveats.append("残差偏离正态：小样本下系数 p 值和 CI 可能不稳健。")
     if bp.get("homoscedastic") is False:
-        caveats.append("Breusch-Pagan 提示异方差：考虑稳健标准误（HC3）或变量变换。")
+        if robust_se == "hc3" and robust_info is not None:
+            caveats.append("Breusch-Pagan 提示异方差；本报告系数推断使用 HC3 稳健标准误（经典 OLS 结果仍可对照）。")
+        else:
+            caveats.append("Breusch-Pagan 提示异方差：考虑稳健标准误（HC3）或变量变换。")
     if vifs and any(v is not None and v > 5 for v in vifs.values()):
         caveats.append("存在 VIF > 5 的预测变量，提示多重共线性；解释单个系数时应谨慎。")
 
+    assumptions: Dict[str, Any] = {"residual_normality": norm_res, "breusch_pagan": bp, "vif": vifs,
+                                  "covariance_method": robust_se}
+    if robust_se == "hc3" and robust_info is not None:
+        assumptions["robust_wald"] = {
+            "test": "HC3 robust Wald", "statistic": robust_info["wald_statistic"],
+            "df": robust_info["wald_df"], "p_value": robust_info["wald_p_value"],
+        }
     return {
         "design": {"type": "linear_regression", "outcome": outcome_col, "predictors": predictors, "n": n},
         "descriptives": {c: describe(sub[c].to_numpy(dtype=float)) for c in cols},
-        "assumptions": {"residual_normality": norm_res, "breusch_pagan": bp, "vif": vifs},
+        "assumptions": assumptions,
         "primary_test": {"name": "OLS linear regression (overall F-test)", "short_name": "OLS regression",
                          "statistic_name": "F", "statistic": _f(f_stat), "df1": df_model, "df2": df_res,
                          "p_value": _f(p_f), "significant": bool(p_f < alpha) if not math.isnan(p_f) else False,
@@ -802,7 +867,7 @@ def analyze_linear_regression(df: pd.DataFrame, outcome_col: str, predictor_cols
         "multiplicity": {"method": "none (single regression model)", "n_comparisons": 0},
         "decision_path": decision,
         "caveats": caveats,
-        "warnings": [],
+        "warnings": warnings,
     }
 
 
@@ -1252,7 +1317,7 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
             cat_cols: Optional[Sequence[str]] = None, outcomes: Optional[Sequence[str]] = None,
             predictors: Optional[Sequence[str]] = None,
             subject_col: Optional[str] = None, condition_col: Optional[str] = None,
-            alpha: float = 0.05) -> Dict[str, Any]:
+            alpha: float = 0.05, robust_se: str = "classical") -> Dict[str, Any]:
     """Top-level analysis entry: returns the complete result dict (minus figures)."""
     spec = infer_columns_and_design(df, design=design, outcome=outcome, group=group,
                                     paired_cols=paired_cols, x_col=x_col, y_col=y_col,
@@ -1281,7 +1346,7 @@ def analyze(df: pd.DataFrame, *, design: str = "auto", outcome: Optional[str] = 
         body = analyze_correlation(df, spec["x_col"], spec["y_col"], alpha=alpha)
         design = body.pop("design")
     elif d == "linear_regression":
-        body = analyze_linear_regression(df, spec["outcome"], spec["predictors"], alpha=alpha)
+        body = analyze_linear_regression(df, spec["outcome"], spec["predictors"], alpha=alpha, robust_se=robust_se)
         design = body.pop("design")
     elif d == "logistic_regression":
         body = analyze_logistic_regression(df, spec["outcome"], spec["predictors"], alpha=alpha)

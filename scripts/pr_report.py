@@ -259,6 +259,11 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
                 f"{', '.join(preds)}. The overall F-test, R², adjusted R², and coefficient estimates with 95% CIs and p-values are reported. "
                 f"Residual normality was assessed with Shapiro-Wilk, heteroscedasticity with Breusch-Pagan, and multicollinearity with VIF. "
                 f"Tests were two-sided with α = {alpha}.")
+        cov_method = result.get("assumptions", {}).get("covariance_method", "classical")
+        robust_wald = result.get("assumptions", {}).get("robust_wald")
+        if cov_method == "hc3":
+            m_zh += "系数标准误采用 HC3 异方差稳健标准误（sandwich），并报告稳健 Wald 检验。"
+            m_en += " Heteroscedasticity-robust HC3 standard errors (sandwich) were used for coefficient inference, with a robust Wald test reported."
         coef_parts = []
         for c in result.get("coefficients", []):
             coef_parts.append(f"{c['term']} β = {fmt_num(c.get('estimate'))}（95% CI [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}]），{fmt_p(c.get('p_value'))}")
@@ -272,6 +277,15 @@ def build_texts(result: Dict[str, Any]) -> Dict[str, str]:
                 f"adjusted R² = {fmt_num(es.get('adjusted_r2'))}. At α = {alpha}, the overall model was "
                 f"{'statistically significant' if pt.get('significant') else 'not statistically significant'}. "
                 + ("Coefficients: " + "; ".join(coef_parts_en) + "." if coef_parts_en else ""))
+        if cov_method == "hc3":
+            if robust_wald:
+                r_zh += (f" 系数推断采用 HC3 稳健标准误；稳健 Wald χ²({robust_wald.get('df')}) = "
+                         f"{fmt_num(robust_wald.get('statistic'))}，{fmt_p(robust_wald.get('p_value'))}。")
+                r_en += (f" Coefficient inference used HC3 robust standard errors; robust Wald χ²({robust_wald.get('df')}) = "
+                         f"{fmt_num(robust_wald.get('statistic'))}, {fmt_p(robust_wald.get('p_value'))}.")
+            else:
+                r_zh += " 系数推断请求 HC3 稳健标准误但计算失败，回退经典 OLS。"
+                r_en += " HC3 robust standard errors failed and classical OLS inference was used."
         return {"methods_zh": m_zh, "results_zh": r_zh, "methods_en": m_en, "results_en": r_en}
 
     if dtype == "logistic_regression":
@@ -387,6 +401,11 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
         es = result["effect_size"]
         lines.append(f"- **主检验**：{pt['name']} → {_stat_text(pt)}")
         lines.append(f"- **效应量**：{_effect_text(es)}")
+        if dtype == "linear_regression" and result.get("assumptions", {}).get("covariance_method") == "hc3":
+            rw = result["assumptions"].get("robust_wald")
+            if rw:
+                lines.append(f"- **稳健推断**：HC3 稳健标准误；稳健 Wald χ²({rw.get('df')}) = "
+                             f"{fmt_num(rw.get('statistic'))}, {fmt_p(rw.get('p_value'))}")
         if dtype == "correlation":
             concl = "相关有统计学意义" if pt.get("significant") else "相关无统计学意义（不拒绝 H0；不等于证明两变量无关）"
         elif dtype == "linear_regression":
@@ -468,6 +487,12 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
                          + f" → {'未见明显异方差' if bp.get('homoscedastic') else '存在异方差迹象/无法判定'}")
             if asm.get("vif"):
                 lines.append("- 多重共线性 VIF：" + "；".join(f"{k} = {fmt_num(v)}" for k, v in asm["vif"].items()))
+            if asm.get("covariance_method") == "hc3":
+                rw = asm.get("robust_wald", {})
+                lines.append(f"- 系数标准误：HC3 异方差稳健标准误；稳健 Wald χ²({rw.get('df')}) = "
+                             f"{fmt_num(rw.get('statistic'))}, {fmt_p(rw.get('p_value'))}")
+            else:
+                lines.append("- 系数标准误：经典 OLS 标准误")
         elif dtype == "logistic_regression":
             lines.append(f"- 模型收敛：{'是' if asm.get('converged') else '否'}")
             lines.append(f"- 事件数 / 预测变量数（EPV）：{fmt_num(asm.get('events_per_predictor'))}")
@@ -553,12 +578,17 @@ def render_report(result: Dict[str, Any], *, command: str = "", data_file: str =
         lines.append(f"- **整体检验**：{pt['name']}，{_stat_text(pt)}（α = {alpha}）")
         lines.append(f"- **效应量**：{_effect_text(es)}；调整 R² = {fmt_num(es.get('adjusted_r2'))}")
         lines.append("")
-        lines.append("| 项 | 估计值 | SE | t | p | 95% CI |")
+        cov_method = result.get("assumptions", {}).get("covariance_method", "classical")
+        se_label = "SE (HC3)" if cov_method == "hc3" else "SE"
+        lines.append(f"| 项 | 估计值 | {se_label} | t | p | 95% CI |")
         lines.append("|---|---:|---:|---:|---:|---|")
         for c in result.get("coefficients", []):
             lines.append(f"| {c['term']} | {fmt_num(c.get('estimate'))} | {fmt_num(c.get('se'))} | {fmt_num(c.get('t'))} | "
                          f"{fmt_p_eq(c.get('p_value'))} | [{fmt_num(c.get('ci_low'))}, {fmt_num(c.get('ci_high'))}] |")
         lines.append("")
+        if cov_method == "hc3":
+            lines.append("注：系数 SE / t / p / 95% CI 为 HC3 异方差稳健推断；经典 OLS 结果保存在 results.json 的 classical_* 字段。")
+            lines.append("")
     elif dtype == "logistic_regression":
         pt, es = result["primary_test"], result["effect_size"]
         lines.append(f"- **整体检验**：{pt['name']}，{_stat_text(pt)}（α = {alpha}）")

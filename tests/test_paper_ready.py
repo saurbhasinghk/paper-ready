@@ -235,3 +235,31 @@ def test_infer_design_requires_explicit_columns_when_ambiguous():
     df = pd.DataFrame({"a": [1, 2, 3], "b": [2, 3, 4], "c": [3, 4, 5]})
     with pytest.raises(ValueError):
         pr_stats.infer_columns_and_design(df)
+
+def test_linear_regression_hc3_robust_se(tmp_path: Path):
+    rng = np.random.default_rng(123)
+    n = 140
+    x = rng.uniform(1, 10, n)
+    y = 2.0 + 0.7 * x + rng.normal(0, 0.3 + 0.25 * x, n)
+    data = tmp_path / "hetero.csv"
+    pd.DataFrame({"x": x, "y": y}).to_csv(data, index=False)
+    outdir = tmp_path / "hc3_out"
+    proc = run_cli("analyze", "--data", str(data), "--design", "linear_regression",
+                   "--outcome", "y", "--predictors", "x", "--robust-se", "hc3",
+                   "--outdir", str(outdir), "--unit", "unit", "--title", "HC3 Demo")
+    assert proc.returncode == 0, proc.stderr[-1000:]
+    result = json.loads((outdir / "results.json").read_text(encoding="utf-8"))
+    assert result["assumptions"]["covariance_method"] == "hc3"
+    rw = result["assumptions"]["robust_wald"]
+    assert rw["df"] == 1 and rw["p_value"] < 0.05
+    coef = next(c for c in result["coefficients"] if c["term"] == "x")
+    assert coef["se"] > 0 and coef["classical_se"] > 0
+    assert coef["se"] != coef["classical_se"]
+    assert coef["classical_p_value"] is not None
+    assert result["traceability"]["rate"] == 1.0
+    assert result["figure"]["audit_summary"]["fail"] == 0
+    md = (outdir / "report.md").read_text(encoding="utf-8")
+    assert "HC3" in md and "稳健" in md
+    assert (outdir / "report.html").exists()
+    with pytest.raises(ValueError):
+        pr_stats.analyze_linear_regression(pd.DataFrame({"x": x, "y": y}), "y", ["x"], robust_se="hc4")
